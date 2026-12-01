@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { HomeSections } from "@/components/home-sections";
+import { HomePage } from "@/components/home-page";
 
-const title = "Rahul Singh — Machine Learning Engineer | Applied AI | LLM/RAG Systems";
-const description =
-  "Machine Learning Engineer with 4+ years of production experience building telemetry analytics, detection systems, recommendation systems, and applied AI workflows.";
+const title = "Rahul Singh | Machine Learning Engineer at Intangles";
+const description = "Rahul Singh is a Machine Learning Engineer at Intangles in Pune. He works with vehicle telemetry and builds independent projects in financial research, recommendation systems, and model fine-tuning.";
 
 export const metadata: Metadata = {
   title,
@@ -15,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomeSections />;
+  return <HomePage />;
 }

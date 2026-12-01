@@ -1,10 +1,8 @@
 export const site = {
   name: "Rahul Singh",
-  title: "Machine Learning Engineer | Applied AI | LLM/RAG Systems",
-  headline:
-    "Machine Learning Engineer building practical ML, recommendation, and RAG systems.",
+  title: "Machine Learning Engineer",
   summary:
-    "Machine Learning Engineer with 4+ years of production experience building telemetry analytics, detection systems, recommendation pipelines, and applied AI workflows.",
+    "Rahul Singh is a Machine Learning Engineer at Intangles in Pune. He works with vehicle telemetry and builds independent projects in financial research, recommendation systems, and model fine-tuning.",
   location: "Pune, India",
   openToRoles:
     "Open to Machine Learning Engineer, Applied AI Engineer, LLM/RAG Engineer, and Data Scientist roles.",
@@ -17,9 +15,8 @@ export const site = {
 };
 
 export const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Resume", href: "/resume" },
-  { label: "Contact", href: "/contact" },
+  { label: "home", href: "/" },
+  { label: "projects", href: "/projects" },
 ];
+
+export const techStack = ["Python", "SQL", "PyTorch", "TensorFlow/Keras", "FastAPI", "FAISS", "LightGBM", "Hugging Face", "Next.js", "AWS Lambda"];
