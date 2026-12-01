@@ -10,8 +10,8 @@ type FlowDiagramProps = {
 export function FlowDiagram({ title, caption, lanes }: FlowDiagramProps) {
   return (
     <SectionReveal>
-      <figure className="surface-card my-8 overflow-hidden p-5 md:p-6" aria-labelledby={`${title}-title`}>
-      <figcaption id={`${title}-title`} className="font-display text-2xl font-semibold tracking-[-0.04em]">{title}</figcaption>
+      <figure className="surface-card my-8 overflow-hidden p-5 md:p-6" aria-label={title}>
+      <figcaption className="font-display text-2xl font-semibold tracking-[-0.04em]">{title}</figcaption>
       <div className="mt-6 space-y-5">
         {lanes.map((lane) => (
           <div key={lane.label} className="grid gap-3 lg:grid-cols-[10rem_1fr]">

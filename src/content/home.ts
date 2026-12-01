@@ -71,37 +71,35 @@ export const expertiseAreas: ExpertiseArea[] = [
 
 export const homeProjects: HomeProject[] = [
   {
-    title: "Production ML Systems at Intangles",
-    category: "Production ML",
+    title: "FIN-AI",
+    category: "Financial research tooling",
     problem:
-      "Noisy OBD telemetry, sensor instability, missing signals, and operationally sensitive fuel alerts.",
+      "Explore Indian-market financial research through a local CLI with provider-backed evidence and deterministic analysis.",
     contribution:
-      "Extended DBSCAN + LOESS detection, built sub-threshold and data-loss detection, applied SMA smoothing, and improved analytics code.",
-    evidence: "95% alert accuracy maintained · 15% false-positive reduction",
-    stack: ["Python", "Pandas", "scikit-learn", "DBSCAN", "LOESS", "SMA"],
-    href: "/projects/production-ml-systems",
+      "Built a bounded agent loop, provider adapters, deterministic quant tools, and CLI/TUI research flows.",
+    evidence: "CLI-first prototype · financial calculations remain deterministic",
+    stack: ["Python", "Pydantic", "YFinance", "Upstox", "Textual"],
+    href: "/projects#fin-ai",
   },
   {
-    title: "FIN-AI",
-    category: "Applied AI / RAG",
-    problem:
-      "Support Indian-market financial research with retrieval-grounded, traceable multi-agent responses instead of single-prompt output.",
-    contribution:
-      "Designed the FastAPI boundary, LangGraph workflow, pgvector retrieval, local inference path, and observability flow.",
-    evidence: "13 workflow stages · 5 specialist agent roles · Local-first architecture",
-    stack: ["FastAPI", "LangGraph", "pgvector", "llama.cpp", "Opik"],
-    href: "/projects/fin-ai",
+    title: "LoRA Reproduction Study",
+    category: "Parameter-efficient fine-tuning",
+    problem: "Measure task quality and resource use for custom LoRA against fine-tuning baselines.",
+    contribution: "Implemented PyTorch adapters and evaluated RoBERTa-base on MRPC and SST-2 with saved run artifacts.",
+    evidence: "27 completed runs · three-seed core comparisons · local study",
+    stack: ["Python", "PyTorch", "Transformers", "RoBERTa", "CUDA"],
+    href: "/projects#lora-reproduction-study",
   },
   {
     title: "Movie Recommendation System",
     category: "Recommendation Systems",
     problem:
-      "Serve personalized movie recommendations through a practical retrieval-and-ranking pipeline.",
+      "Generate movie candidates from several signals, then rank them for a discovery interface.",
     contribution:
-      "Built FAISS candidate retrieval, LightGBM ranking, runtime features, FastAPI serving, and AWS deployment boundaries.",
-    evidence: "4 retrieval sources · 2-stage pipeline · Live deployed project",
-    stack: ["FAISS", "LightGBM", "FastAPI", "AWS Lambda", "DynamoDB"],
-    href: "/projects/movie-recommendation-system",
+      "Implemented four retrieval sources, reciprocal-rank fusion, LightGBM reranking, and a web application.",
+    evidence: "4 retrieval sources · NDCG@10 0.282 · offline evaluation",
+    stack: ["Python", "Next.js", "FastAPI", "LightGBM", "AWS Lambda"],
+    href: "/projects#movie-recommendation-system",
   },
 ];
 

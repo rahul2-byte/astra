@@ -78,8 +78,8 @@ export function Header() {
   return (
     <header className="site-header sticky top-0 z-50 border-b soft-divider bg-[color:color-mix(in_srgb,var(--background)_92%,transparent)] backdrop-blur-xl">
       <nav className="section-shell flex min-h-18 items-center justify-between gap-6" aria-label="Main navigation">
-        <Link className="group inline-flex items-center gap-3" href="/" onClick={closeMenu}>
-          <span className="grid h-9 w-9 place-items-center border border-[var(--foreground)] bg-[var(--primary)] font-technical text-xs font-semibold">RS</span>
+        <Link aria-label="Rahul Singh home" className="group inline-flex items-center gap-3" href="/" onClick={closeMenu}>
+          <span className="grid h-9 w-9 place-items-center border border-[var(--border)] bg-white font-technical text-xs font-semibold">RS</span>
           <span className="font-display text-lg font-semibold tracking-[-0.04em]">{site.name}</span>
         </Link>
         <div className="hidden items-center gap-6 md:flex">
@@ -98,11 +98,11 @@ export function Header() {
           })}
         </div>
         <a
-          className="btn-primary hidden lg:inline-flex"
+          className="text-link hidden lg:inline-flex"
           href={site.resume}
           download="Rahul-Singh-ML-Engineer-Resume.pdf"
         >
-          Download Resume
+          Résumé PDF
         </a>
         <button
           ref={triggerRef}

@@ -7,10 +7,10 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Header", () => {
-  it("offers a direct desktop resume download", () => {
+  it("offers direct access to the approved resume PDF", () => {
     render(<Header />);
 
-    expect(screen.getByRole("link", { name: /download resume/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /résumé pdf/i })).toHaveAttribute(
       "href",
       "/resume.pdf",
     );
@@ -34,7 +34,7 @@ describe("Header", () => {
   it("marks the current navigation item", () => {
     render(<Header />);
 
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "home" })).toHaveAttribute("aria-current", "page");
   });
 
   it("closes mobile navigation with Escape", () => {

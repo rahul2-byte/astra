@@ -7,8 +7,8 @@ type ArticleTableProps = {
 
 export function ArticleTable({ title, caption, columns, rows }: ArticleTableProps) {
   return (
-    <section className="surface-card my-8 p-5 md:p-6" aria-labelledby={`${title}-title`}>
-      <h3 id={`${title}-title`} className="font-display text-2xl font-semibold tracking-[-0.04em]">{title}</h3>
+    <section className="surface-card my-8 p-5 md:p-6" aria-label={title}>
+      <h3 className="font-display text-2xl font-semibold tracking-[-0.04em]">{title}</h3>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--muted)]">{caption}</p>
       <div className="mt-5 overflow-x-auto" tabIndex={0} aria-label={`${title} table`}>
         <table className="w-full min-w-[42rem] border-separate border-spacing-0 text-left text-sm">

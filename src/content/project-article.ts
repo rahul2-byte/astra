@@ -33,7 +33,7 @@ export type ProjectArticleCaseStudy = {
     summary: string;
     category: string;
     role: string;
-    duration: string;
+    duration?: string;
     status: string;
     stack: string[];
     resourcesTitle?: string;
@@ -47,6 +47,7 @@ export type ProjectArticleCaseStudy = {
   flows: { title: string; caption: string; lanes: FlowLane[] }[];
   tables: {
     api: ArticleTable;
+    evaluation?: ArticleTable;
     decisions: ArticleTable;
     skills: ArticleTable;
     agents?: ArticleTable;

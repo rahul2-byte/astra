@@ -7,13 +7,13 @@ export function Footer() {
   const footerLinks = navItems.filter((item) => item.href !== "/");
 
   return (
-    <footer className="site-footer border-t soft-divider bg-[var(--surface-elevated)]">
+    <footer className="site-footer border-t soft-divider bg-[var(--background)]">
       <div className="section-shell py-10">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
           <div>
             <Link className="font-display text-xl font-semibold tracking-[-0.04em]" href="/">{site.name}</Link>
             <p className="font-technical mt-2 text-xs text-[var(--muted)]">
-              Machine Learning Engineer · Applied AI · LLM/RAG Systems
+              Machine Learning Engineer · Applied AI · Pune, India
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-12">
@@ -34,7 +34,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-9 flex flex-col gap-3 border-t soft-divider pt-5 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>© <CurrentYear /> {site.name}. Recruiter-focused ML portfolio.</p>
+          <p>© <CurrentYear /> {site.name}</p>
           <a className="text-link" href={site.resume} download="Rahul-Singh-ML-Engineer-Resume.pdf">Download Resume</a>
         </div>
       </div>
