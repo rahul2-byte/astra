@@ -26,12 +26,5 @@ export const experience = {
         "Added physical-bound checks and output clipping, with deterministic fallbacks for missing inputs or degraded inference.",
       ],
     },
-    {
-      title: "Production monitoring",
-      points: [
-        "Monitored Fuel Analytics and Spec Tag production releases using OpenTelemetry traces and MLflow/S3 artifacts.",
-        "Debugged production releases using OpenTelemetry traces and MLflow/S3 artifacts.",
-      ],
-    },
   ],
 };

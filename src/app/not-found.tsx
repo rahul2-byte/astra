@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon } from "@/components/brand-icon";
 import Link from "next/link";
 
 export default function NotFound() {
@@ -8,7 +9,7 @@ export default function NotFound() {
       <p>That link may be old. Return home or browse the projects.</p>
       <div className="not-found-actions">
         <Link className="resume-link" href="/">Return home</Link>
-        <Link className="text-link" href="/projects">Browse projects <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" href="/projects">Browse projects <ArrowUpRightIcon className="icon" /></Link>
       </div>
     </main>
   );

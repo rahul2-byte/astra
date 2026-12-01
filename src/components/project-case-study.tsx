@@ -1,12 +1,17 @@
 import Image from "next/image";
 import type { Project } from "@/content/projects";
+import { ArrowUpRightIcon } from "@/components/brand-icon";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
+import { ProjectChart } from "@/components/project-chart";
+import { ProjectFlowchart } from "@/components/project-flowchart";
+import { diagrams } from "@/content/diagrams";
 
 export function ProjectCaseStudy({ project }: { project: Project }) {
   const titleId = `${project.slug}-title`;
   const workflowId = `${project.slug}-workflow-title`;
   const evidenceId = `${project.slug}-evidence-title`;
   const evidenceHintId = `${project.slug}-evidence-scroll-hint`;
+  const visuals = diagrams[project.slug];
 
   return (
     <article id={project.slug} className="project-page project-detail" aria-labelledby={titleId}>
@@ -19,9 +24,9 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
         </ul>
         <div className="project-actions">
-          <a className="text-link text-link-primary" href={project.repository} target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
-          {project.liveDemo ? <a className="text-link" href={project.liveDemo} target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a> : null}
-          <a className="text-link" href={project.evidenceLink} target="_blank" rel="noopener noreferrer">{project.evidenceLabel} <span aria-hidden="true">↗</span></a>
+          <a className="text-link text-link-primary" href={project.repository} target="_blank" rel="noopener noreferrer">Source code <ArrowUpRightIcon className="icon" /></a>
+          {project.liveDemo ? <a className="text-link" href={project.liveDemo} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRightIcon className="icon" /></a> : null}
+          <a className="text-link" href={project.evidenceLink} target="_blank" rel="noopener noreferrer">{project.evidenceLabel} <ArrowUpRightIcon className="icon" /></a>
         </div>
       </header>
 
@@ -33,6 +38,15 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         {project.approach.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </CaseSection>
 
+      {visuals ? (
+        <section className="case-content case-wide case-feature" aria-labelledby={`${project.slug}-flows-title`}>
+          <div className="case-copy">
+            <h3 id={`${project.slug}-flows-title`}>How it fits together</h3>
+            {visuals.flows.map((flow) => <ProjectFlowchart key={flow.title} flow={flow} />)}
+          </div>
+        </section>
+      ) : null}
+
       <section className="case-content" aria-labelledby={workflowId}>
         <div className="case-copy">
           <h3 id={workflowId}>How it works</h3>
@@ -41,6 +55,26 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </ol>
         </div>
       </section>
+
+      {visuals ? (
+        <section className="case-content case-feature" aria-labelledby={`${project.slug}-decisions-title`}>
+          <div className="case-copy">
+            <h3 id={`${project.slug}-decisions-title`}>Design decisions</h3>
+            <ul className="decision-list">
+              {visuals.decisions.map(({ title, detail }) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {visuals ? (
+        <section className="case-content case-wide case-feature" aria-labelledby={`${project.slug}-results-title`}>
+          <div className="case-copy">
+            <h3 id={`${project.slug}-results-title`}>Results at a glance</h3>
+            <ProjectChart title={`${project.title} results`} tabs={visuals.tabs} />
+          </div>
+        </section>
+      ) : null}
 
       {project.evidence ? (
         <section className="case-content" aria-labelledby={evidenceId}>

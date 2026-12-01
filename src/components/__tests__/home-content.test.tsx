@@ -18,10 +18,10 @@ describe("home page", () => {
     expect(screen.getByText(/97% of about 10,500 first requests over three months/i)).toBeInTheDocument();
     expect(screen.getByText(/cut monthly theft alerts from 7,500 to 6,375 \(15%\)/i)).toBeInTheDocument();
     expect(screen.getByText(/within ±5% per eligible event/i)).toBeInTheDocument();
-    expect(screen.getByText(/Monitored Fuel Analytics and Spec Tag production releases/i)).toBeInTheDocument();
-    expect(screen.getByText(/Debugged production releases using OpenTelemetry traces/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Monitored Fuel Analytics and Spec Tag production releases/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Debugged production releases using OpenTelemetry traces/i)).not.toBeInTheDocument();
     const workstreams = screen.getByRole("article", { name: "Machine Learning Engineer at Intangles" }).querySelectorAll(".experience-workstreams > li");
-    expect(workstreams.length).toBeGreaterThan(0);
+    expect(workstreams).toHaveLength(3);
     expect([...workstreams].every((workstream) => workstream.querySelectorAll(".experience-points > li").length === 2)).toBe(true);
     expect(screen.getByRole("heading", { name: "Education" })).toBeInTheDocument();
     expect(screen.getByText("Government Polytechnic Kashipur")).toBeInTheDocument();
