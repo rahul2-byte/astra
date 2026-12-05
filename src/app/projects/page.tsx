@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { siGithub } from "simple-icons";
+import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/content/projects";
-import { ArrowUpRightIcon, BrandIcon } from "@/components/brand-icon";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,40 +9,19 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="shell projects-page">
-      <header className="page-intro">
-        <h1>Projects</h1>
-        <p>Projects in financial research, model fine-tuning, and recommendation systems. Each write-up covers the implementation, available evidence, and known limitations.</p>
+    <main id="main-content" className="projects-page">
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><span aria-current="page">projects</span></nav>
+      <header className="cs-hero page-intro">
+        <p className="kicker">Independent projects</p>
+        <h1 className="cs-title">Projects</h1>
+        <p className="lede">Projects in financial research, model fine-tuning, and recommendation systems. Each write-up covers the implementation, available evidence, and known limitations.</p>
       </header>
-      <ol className="project-index" aria-label="All projects">
-        {projects.map((project) => (
-          <li key={project.slug}>
-            <div className="project-index-copy">
-              <p className="project-category">{project.category}</p>
-              <h2><Link href={`/projects/${project.slug}`}>{project.title}</Link></h2>
-              <p>{project.summary}</p>
-              <ul className="skill-list" aria-label={`${project.title} technologies`}>
-                {project.tools.slice(0, 5).map((tool) => <li key={tool}>{tool}</li>)}
-              </ul>
-            </div>
-            <div className="project-index-actions">
-              <Link className="project-link" href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`}>
-                Read case study <ArrowUpRightIcon className="icon" />
-              </Link>
-              <a
-                className="project-link"
-                href={project.repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} repository on GitHub`}
-              >
-                <BrandIcon className="icon" icon={siGithub} />
-                GitHub
-              </a>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="column">
+        <div className="rule" aria-hidden="true" />
+        <ol className="cards index-cards" aria-label="All projects">
+          {projects.map((project) => <ProjectCard key={project.slug} project={project} level={2} linkTitle />)}
+        </ol>
+      </div>
     </main>
   );
 }

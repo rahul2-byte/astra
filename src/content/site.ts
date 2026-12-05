@@ -10,9 +10,16 @@ export const site = {
   phone: "+91 9027537314",
   phoneHref: "tel:+919027537314",
   resume: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf",
+  role: "Applied AI / Machine Learning Engineer at Intangles",
+  intro:
+    "I have 4+ years of experience building production vehicle-telemetry models and an internal RAG recommender. My projects include a financial research agent with bounded tool execution, evidence checks, and replayable evaluation.",
 };
 
 export const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/#about", number: "01" },
+  { label: "Work", href: "/#experience", number: "02" },
+  { label: "Projects", href: "/#projects", number: "03" },
+  { label: "Skills", href: "/#skills", number: "04" },
+  { label: "Resume", href: "/#resume", number: "05" },
+  { label: "Contact", href: "/#contact", number: "06" },
 ];

@@ -124,8 +124,8 @@ function buildGraph(flow: Flow, vertical: boolean, selected: string, controls: s
           target: `${s + 1}-${j}`,
           type: "smoothstep",
           animated: active,
-          markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: active ? "#ffffff" : "#8aa2e6" },
-          style: { stroke: active ? "#ffffff" : "#8aa2e6", strokeWidth: active ? 2.25 : 1.75 },
+          markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, color: active ? "#00ef65" : "#6a696f" },
+          style: { stroke: active ? "#00ef65" : "#6a696f", strokeWidth: active ? 2.25 : 1.75 },
         });
       });
     });

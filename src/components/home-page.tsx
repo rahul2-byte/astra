@@ -1,142 +1,128 @@
 import Link from "next/link";
-import { siGithub } from "simple-icons";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { technologyGroups } from "@/content/technologies";
-import { CountUp } from "@/components/count-up";
-import { LocalTime } from "@/components/local-time";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { SignalTrace } from "@/components/signal-trace";
-import { ArrowUpRightIcon, BrandIcon, DownloadIcon, LinkedInIcon, MailIcon, PhoneIcon } from "@/components/brand-icon";
+import { CopyEmailButton } from "@/components/copy-email-button";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { ProjectCard } from "@/components/project-card";
+import { SectionHead } from "@/components/section-head";
+import { FlowDiagram } from "@/components/flow-diagram";
+import { ResumeSection } from "@/components/resume-section";
 
 export function HomePage() {
   return (
-    <main id="main-content" className="shell home-main">
-      <ScrollReveal />
-      <section id="about" className="hero" aria-labelledby="home-title">
+    <main id="main-content" className="home-main">
+      <section className="hero" aria-labelledby="home-title">
+        <HeroBackdrop />
         <div className="hero-copy">
-          <h1 id="home-title">Hi, I’m Rahul.</h1>
-          <p className="hero-role">Applied AI / Machine Learning Engineer at Intangles</p>
-          <p className="hero-meta"><span className="live-dot" aria-hidden="true" />Pune, India · <LocalTime /></p>
-          <p className="hero-intro">
-            I have 4+ years of experience building production vehicle-telemetry models and an internal RAG recommender. My projects include a financial research agent with bounded tool execution, evidence checks, and replayable evaluation.
-          </p>
-          <div className="hero-actions">
-            <a className="resume-link" href={site.resume} download="Rahul-Singh-Resume.pdf">
-              <DownloadIcon className="icon" />
-              Download resume
-            </a>
-            <nav className="social-links" aria-label="Social links">
-              <a href={site.github} target="_blank" rel="noopener noreferrer">
-                <BrandIcon className="icon" icon={siGithub} />
-                GitHub
-              </a>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                <LinkedInIcon className="icon" />
-                LinkedIn
-              </a>
-            </nav>
+          <p className="hero-pitch" data-hero-safe="text">{site.role}</p>
+          <div className="hero-cta" data-hero-safe>
+            <a className="pill pill-green" href={`mailto:${site.email}`}>Email me</a>
+            <a className="pill pill-dark" href={site.resume} download="Rahul-Singh-Resume.pdf">Download resume</a>
           </div>
-          <address className="contact-links" aria-label="Contact Rahul">
-            <a href={`mailto:${site.email}`}>
-              <MailIcon className="contact-icon" />
-              <span className="contact-copy"><small>Email</small><span>{site.email}</span></span>
-            </a>
-            <a href={site.phoneHref}>
-              <PhoneIcon className="contact-icon" />
-              <span className="contact-copy"><small>Phone</small><span>{site.phone}</span></span>
-            </a>
-          </address>
+          <nav className="hero-social" aria-label="Social links" data-hero-safe>
+            <a className="ul" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="ul" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </nav>
         </div>
-        <SignalTrace />
+        <h1 id="home-title" className="hero-title">
+          <span className="hero-hi" data-hero-safe="text">Hi, I’m Rahul.</span>
+          <span className="line" data-hero-safe="text"><span>applied ai /</span></span>
+          <span className="line" data-hero-safe="text"><span>ml engineer</span></span>
+        </h1>
       </section>
 
-      <section id="experience" className="reveal experience-section" aria-labelledby="experience-title">
-        <h2 id="experience-title" className="section-title">Experience</h2>
-        <article className="experience-card" aria-label="Machine Learning Engineer at Intangles">
-          <div className="experience-content">
-            <header className="experience-heading">
-              <div>
-                <h3>Intangles</h3>
-                <p>Machine Learning Engineer · Pune, India</p>
-              </div>
+      <div className="column">
+        <section id="about" className="sec" aria-labelledby="about-title">
+          <SectionHead id="about-title" number="01" title="About" action={<a className="pill pill-dark" href="#contact">Get in touch</a>} />
+          <p className="desc">Production vehicle-telemetry models and an internal RAG recommender, built at Intangles in {site.location}.</p>
+          <div className="about-grid">
+            <div className="about-main">
+              <p className="about-copy">{site.intro}</p>
+              <p className="about-where"><b>Location</b> {site.location}</p>
+            </div>
+            <div className="education">
+              <h3>Education</h3>
+              <p><span>Government Polytechnic Kashipur</span></p>
+              <p><span>Diploma in Computer Science and Engineering · Uttarakhand, India</span></p>
+              <p><time dateTime="2018-07">Jul 2018 – Sep 2021</time></p>
+            </div>
+          </div>
+          <ul className="metrics" aria-label="At a glance">
+            {experience.highlights.map(({ value, label }) => <li key={value}><b>{value}</b><span>{label}</span></li>)}
+          </ul>
+        </section>
+
+        <section id="experience" className="sec" aria-labelledby="experience-title">
+          <SectionHead id="experience-title" number="02" title="Experience" />
+          <article aria-label="Machine Learning Engineer at Intangles">
+            <header className="org">
+              <p>Intangles · Machine Learning Engineer · Pune, India</p>
               <time dateTime="2022-04">{experience.dates}</time>
             </header>
-            <ul className="experience-outcomes" aria-label="Fuel Analytics scale">
-              {experience.outcomes.map(({ value, label }) => (
-                <li key={value}>
-                  <strong><CountUp value={value} /></strong>
-                  <span>{label}</span>
-                </li>
-              ))}
+            <ul className="outcomes" aria-label="Fuel Analytics scale">
+              {/* The first outcome (150,000 vehicles) leads the at-a-glance strip above. */}
+              {experience.outcomes.slice(1).map(({ value, label }) => <li key={value}><strong>{value}</strong> {label}</li>)}
             </ul>
             <ul className="experience-workstreams">
-              {experience.workstreams.map(({ title, points }) => (
-                <li key={title}>
-                  <h4>{title}</h4>
-                  <ul className="experience-points">
-                    {points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
+              {experience.workstreams.map(({ title, points, tags, flow }) => (
+                <li className="card xp-card" key={title}>
+                  <div className="xp-body">
+                    <h3>{title}</h3>
+                    <ul className="experience-points">
+                      {points.map((point, index) => (
+                        <li key={point} className={index === points.length - 1 ? "result" : undefined}>
+                          <span className="lbl">{index === points.length - 1 ? "Result" : "Built"}</span>{point}
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="tags" aria-label={`${title} stack`}>{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+                  </div>
+                  <FlowDiagram title={title} nodes={flow} />
                 </li>
               ))}
             </ul>
+          </article>
+        </section>
+
+        <section id="projects" className="sec" aria-labelledby="projects-title">
+          <SectionHead id="projects-title" number="03" title="Independent projects" action={<Link className="pill pill-dark" href="/projects">Browse all projects</Link>} />
+          <p className="desc">Each project shows its numbers and its limits side by side.</p>
+          <ol className="cards" aria-label="Selected projects">
+            {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+          </ol>
+        </section>
+
+        <section id="skills" className="sec" aria-labelledby="technology-title">
+          <SectionHead id="technology-title" number="04" title="Skills & tools" />
+          <ul className="technology-groups">
+            {technologyGroups.map(({ title, items }) => (
+              <li className="row compact" key={title}>
+                <h3>{title}</h3>
+                <p className="technology-copy">{items.map(({ name }) => name).join(" · ")}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <ResumeSection />
+
+        <section id="contact" className="sec contact" aria-labelledby="contact-title">
+          <SectionHead id="contact-title" number="06" title="Contact" />
+          <p className="big" aria-hidden="true">let’s talk</p>
+          <p className="sub">About your ML team.</p>
+          <div className="mail-row">
+            <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
+            <CopyEmailButton email={site.email} />
           </div>
-        </article>
-      </section>
-
-      <section className="reveal technology-section" aria-labelledby="technology-title">
-        <h2 id="technology-title" className="section-title">Skills &amp; tools</h2>
-        <ul className="technology-groups">
-          {technologyGroups.map(({ title, items }) => (
-            <li className="technology-group" key={title}>
-              <h3>{title}</h3>
-              <p className="technology-copy">{items.map(({ name }) => name).join(" · ")}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="reveal personal-projects" aria-labelledby="projects-title">
-        <h2 id="projects-title" className="section-title">Independent projects</h2>
-        <ol className="home-project-list" aria-label="Selected projects">
-          {projects.map((project) => (
-            <li className="home-project" key={project.slug}>
-              <div className="home-project-copy">
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-              </div>
-              <div className="home-project-actions">
-                <Link className="home-project-case-study" href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`}>
-                  Case study <ArrowUpRightIcon className="icon" />
-                </Link>
-                <a
-                  className="home-project-source"
-                  href={project.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.title} repository on GitHub`}
-                >
-                  <BrandIcon className="icon" icon={siGithub} />
-                  GitHub
-                </a>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <Link className="all-projects-link" href="/projects">Browse all projects <ArrowUpRightIcon className="icon" /></Link>
-      </section>
-
-      <section className="reveal education-section" aria-labelledby="education-title">
-        <h2 id="education-title" className="section-title">Education</h2>
-        <article className="education-entry">
-          <div>
-            <h3>Government Polytechnic Kashipur</h3>
-            <p>Diploma in Computer Science and Engineering · Uttarakhand, India</p>
-          </div>
-          <time dateTime="2018-07">Jul 2018 – Sep 2021</time>
-        </article>
-      </section>
+          <ul className="clist">
+            <li><span className="k">Phone</span><a className="ul" href={site.phoneHref} aria-label={`Phone ${site.phone}`}>{site.phone}</a></li>
+            <li><span className="k">LinkedIn</span><a className="ul" href={site.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/-rahul-singh22</a></li>
+            <li><span className="k">GitHub</span><a className="ul" href={site.github} target="_blank" rel="noopener noreferrer">github.com/rahul2-byte</a></li>
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

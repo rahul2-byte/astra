@@ -23,6 +23,10 @@ export type Project = {
   evidence?: EvidenceTable;
   resultFigure?: { src: string; alt: string; caption: string; width: number; height: number };
   limitation: string;
+  /** Pixel word shown on the project's art panel. */
+  artWord: string;
+  /** Headline figures copied from the evidence table, for project cards. */
+  headline: { label: string; value: string }[];
 };
 
 export const projects: Project[] = [
@@ -61,6 +65,12 @@ export const projects: Project[] = [
       ],
       note: "The evaluation records execution outcomes and latency. Terminal success is not a measure of financial-answer accuracy or investment performance.",
     },
+    artWord: "FIN-AI",
+    headline: [
+      { label: "Terminal successes", value: "143 / 150" },
+      { label: "End-to-end p50", value: "45.7 s" },
+      { label: "End-to-end p95", value: "110.3 s" },
+    ],
     limitation:
       "This is a local command-line prototype, not an investment product. The public repository has no evaluation of answer accuracy, investment performance, or production reliability. FastAPI serves only the root and health endpoints; it does not expose the research workflow. Provider data may be incomplete or unavailable.",
   },
@@ -108,6 +118,12 @@ export const projects: Project[] = [
       note:
         "All methods used three epochs and the same learning rate. These are validation results, not official GLUE test scores. LoRA predictions on MRPC skewed heavily positive, so F1 alone overstates performance; read it alongside accuracy.",
     },
+    artWord: "LoRA",
+    headline: [
+      { label: "Trainable params", value: "887,042 vs 124,647,170" },
+      { label: "SST-2 accuracy", value: "0.9281 vs 0.9304" },
+      { label: "MRPC accuracy", value: "0.6928 vs 0.8717" },
+    ],
     limitation:
       "This is a small study: two tasks, one model, three seeds, and one laptop GPU. The MRPC ablations used one seed. Memory and timing depend on that hardware, and using the adapter still requires the matching base model and tokenizer.",
   },
@@ -148,10 +164,22 @@ export const projects: Project[] = [
       note:
         "The local benchmark sent 50 requests with five seed films. In-process p50/p95/p99 latency was 26.70/31.88/34.65 ms; HTTP with cached metadata was 32.02/35.35/37.38 ms. These figures do not include Lambda cold starts or production network overhead.",
     },
+    artWord: "RECSYS",
+    headline: [
+      { label: "NDCG@10, LightGBM", value: "0.281976" },
+      { label: "NDCG@10, popularity", value: "0.179199" },
+      { label: "p50 latency, local", value: "26.70 ms" },
+    ],
     limitation:
       "These are offline ranking metrics, not evidence that people liked the recommendations. The latency test covered 50 warm local requests; it does not capture Lambda cold starts, API Gateway, production throughput, or real usage. The ranker also cannot surface a film the retrieval stage missed.",
   },
 ];
+
+/** The first sentence of a project's limits, for cards. */
+export function shortLimit(project: Project) {
+  const end = project.limitation.indexOf(". ");
+  return end === -1 ? project.limitation : project.limitation.slice(0, end + 1);
+}
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
