@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project management workflow
 
-All agent work on this repo follows `/home/zeek/Project/plane-hub/docs/WORKFLOW.md`. In short:
+All agent work on this repo follows the maintainer's local workflow file (`~/Project/plane-hub/docs/WORKFLOW.md`, not part of this repo). In short:
 
 - Ticket first: every change starts from a Plane ticket (`ASTRA-<n>`); keep its state and comments current.
 - Work in a separate git worktree on a new branch `ASTRA-<n>-<slug>` off `main`, never in the main checkout.

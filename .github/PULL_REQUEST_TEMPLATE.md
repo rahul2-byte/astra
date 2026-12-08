@@ -1,7 +1,7 @@
 ## Ticket
 
-<!-- Plane link, e.g. http://localhost/solo-dev/browse/ASTRA-N/ -->
-http://localhost/solo-dev/browse/ASTRA-N/
+<!-- Plane ticket ID, e.g. ASTRA-12 -->
+ASTRA-N
 
 ## What / Why
 
