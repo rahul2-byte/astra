@@ -9,7 +9,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 ## Project workflow (Plane)
-All coding work follows the shared workflow in /home/zeek/.claude/WORKFLOW.md (Plane ticket → worktree branch → checks → cross-model review → merge, with human gates). Read it before any coding task or `git push`.
+All coding work follows the shared Plane workflow (ticket → worktree branch → checks → cross-model review → merge, with human gates); each agent's global instructions load it.
 - Plane project: `ASTRA`.
 - Remote: GitHub, public repo. Use the PR flow (WORKFLOW.md §3a). Never commit secrets.
 - Check command: `npm ci && npm test -- --run && npm run lint && npx tsc --noEmit && npm run build`.
