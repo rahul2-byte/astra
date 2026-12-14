@@ -1,11 +1,17 @@
+import { Button } from "@/components/ui";
 import { site } from "@/content/site";
+import styles from "./home/home.module.css";
 
-/** Fixed bottom bar, shown by CSS under 640px. */
+/** Fixed bottom bar, shown under 640px. */
 export function MobileBar() {
   return (
-    <div className="mobile-bar" role="group" aria-label="Quick contact">
-      <a className="pill pill-green" href={`mailto:${site.email}`}>Email</a>
-      <a className="pill pill-light" href={site.resume} download="Rahul-Singh-Resume.pdf">Resume</a>
+    <div className={styles.mobileBar} role="group" aria-label="Quick contact" data-bg-quiet>
+      <Button href={`mailto:${site.email}`} variant="primary">
+        Email
+      </Button>
+      <Button href={site.resume} variant="secondary" download>
+        Resume
+      </Button>
     </div>
   );
 }

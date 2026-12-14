@@ -1,34 +1,49 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { FooterFlowers } from "@/components/footer-flowers";
+import { navItems, site } from "@/content/site";
+import styles from "./home/home.module.css";
 
+const footerNav = navItems.filter((item) => ["About", "Work", "Projects", "Resume", "Contact"].includes(item.label));
+
+/** Compact solid footer: one row (wordmark, nav, socials, copyright) under an interactive pixel-flower strip. */
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-inner">
-        <nav aria-label="Sections">
-          <h2>Sections</h2>
+    <footer className={styles.siteFooter} data-bg-quiet>
+      <FooterFlowers />
+      <div className={styles.footerRow}>
+        <p className={styles.footerBrand}>{site.name.toLowerCase()}</p>
+        <nav className={`${styles.footerLinks} ${styles.footerNav}`} aria-label="Sections">
           <ul>
-            <li><Link href="/#about">About</Link></li>
-            <li><Link href="/#experience">Work</Link></li>
-            <li><Link href="/#projects">Projects</Link></li>
-            <li><Link href="/projects">Case studies</Link></li>
-            <li><Link href="/#contact">Contact</Link></li>
+            {footerNav.map((item) => (
+              <li key={item.href}>
+                <Link className={styles.footerLink} href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
-        <nav aria-label="Elsewhere">
-          <h2>Elsewhere</h2>
+        <nav className={styles.footerLinks} aria-label="Elsewhere">
           <ul>
-            <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href={`mailto:${site.email}`}>Email</a></li>
+            <li>
+              <a className={styles.footerLink} href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a className={styles.footerLink} href={site.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a className={styles.footerLink} href={`mailto:${site.email}`}>
+                Email
+              </a>
+            </li>
           </ul>
         </nav>
-        <nav aria-label="Page">
-          <h2>Page</h2>
-          <ul><li><a href="#top">Back to top</a></li></ul>
-        </nav>
+        <p className={styles.copyright}>© 2026 {site.name} · {site.location}</p>
       </div>
-      <p className="copyright">© {new Date().getFullYear()} {site.name} · {site.location}</p>
     </footer>
   );
 }

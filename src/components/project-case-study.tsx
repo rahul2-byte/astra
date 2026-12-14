@@ -1,122 +1,173 @@
-import Image from "next/image";
-import type { Project } from "@/content/projects";
+import Link from "next/link";
+import {
+  Button,
+  Caveat,
+  Chip,
+  DataTable,
+  Kicker,
+  KeyValueList,
+  SectionHeading,
+  StatStrip,
+  type DataTableCell,
+  type StatItem,
+} from "@/components/ui";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
 import { ProjectChart } from "@/components/project-chart";
 import { ProjectFlowchart } from "@/components/project-flowchart";
-import { SectionHead } from "@/components/section-head";
+import { ProjectPreview } from "@/components/case-study/project-preview";
+import { Toc, type TocSection } from "@/components/case-study/toc";
 import { diagrams } from "@/content/diagrams";
+import type { Project } from "@/content/projects";
+import styles from "@/components/case-study/case-study.module.css";
 
-export function ProjectCaseStudy({ project }: { project: Project }) {
+/** Headline stats, copied from each project's evidence table in src/content/projects.ts. */
+const STATS: Record<string, StatItem[]> = {
+  "fin-ai": [
+    { value: "143/150", label: "terminal success", accent: true },
+    { value: "45.7 s", label: "p50 latency" },
+    { value: "110.3 s", label: "p95 latency" },
+    { value: "9", label: "schema-defined tools" },
+  ],
+  "lora-reproduction": [
+    { value: "99.29%", label: "fewer trainable params", accent: true },
+    { value: "3.57 MB", label: "task artifact vs 498.7 MB full fine-tuning" },
+    { value: "0.83–0.92 GiB", label: "peak GPU memory" },
+    { value: "27", label: "runs in the study" },
+  ],
+  "movie-recommendation-system": [
+    { value: "0.281976", label: "NDCG@10 · LightGBM", accent: true },
+    { value: "4", label: "retrievers fused" },
+    { value: "26.70 ms", label: "p50 latency in-process" },
+    { value: "32.02 ms", label: "p50 latency over HTTP" },
+  ],
+};
+
+/** Evidence-table column highlighted in green: the project's own method. */
+const ACCENT_COLUMN: Record<string, number> = {
+  "fin-ai": 1,
+  "lora-reproduction": 1,
+  "movie-recommendation-system": 3,
+};
+
+function caseStudySections(slug: string): TocSection[] {
+  return [
+    { id: `${slug}-why`, num: "01", label: "Why" },
+    { id: `${slug}-what`, num: "02", label: "What" },
+    { id: `${slug}-how`, num: "03", label: "How it fits" },
+    { id: `${slug}-evidence`, num: "04", label: "Evidence" },
+    { id: `${slug}-limits`, num: "05", label: "Limits" },
+  ];
+}
+
+export function ProjectCaseStudy({ project, nextProject }: { project: Project; nextProject: Project }) {
   const titleId = `${project.slug}-title`;
-  const evidenceHintId = `${project.slug}-evidence-scroll-hint`;
+  const hintId = `${project.slug}-evidence-scroll-hint`;
   const visuals = diagrams[project.slug];
+  const sections = caseStudySections(project.slug);
+  const evidence = project.evidence;
+  const accentColumn = ACCENT_COLUMN[project.slug] ?? -1;
+  const evidenceRows: DataTableCell[][] | undefined = evidence?.rows.map((row) =>
+    row.map((cell, index) => (index === accentColumn ? { text: cell, accent: true } : cell)),
+  );
 
   return (
-    <article id={project.slug} className="project-page" aria-labelledby={titleId}>
-      <header className="cs-hero">
-        <p className="kicker">{project.category}</p>
-        <h1 id={titleId} className="cs-title">{project.title}</h1>
-        <div className="cs-grid">
-          <div>
-            <p className="one">{project.summary}</p>
-            <ul className="tags" aria-label={`${project.title} tools`}>
-              {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
-            </ul>
-            <div className="cs-actions">
-              <a className="pill pill-green" href={project.repository} target="_blank" rel="noopener noreferrer">View code</a>
-              <a className="pill pill-dark" href={project.evidenceLink} target="_blank" rel="noopener noreferrer">{project.evidenceLabel}</a>
-              {project.liveDemo ? <a className="pill pill-light" href={project.liveDemo} target="_blank" rel="noopener noreferrer">Live demo</a> : null}
-            </div>
-          </div>
-          <div className="cs-art" aria-hidden="true"><span className="chip">{project.role}</span><b>{project.artWord}</b></div>
-        </div>
-      </header>
-
-      <div className="column">
-        <section className="sec tight" aria-labelledby={`${project.slug}-context-title`}>
-          <SectionHead id={`${project.slug}-context-title`} number="01" title="Why I built it" />
-          <div className="row single"><h3>Motivation</h3><p>{project.problem}</p></div>
-        </section>
-
-        <section className="sec tight" aria-labelledby={`${project.slug}-build-title`}>
-          <SectionHead id={`${project.slug}-build-title`} number="02" title="What I built" />
-          {project.approach.map((paragraph, index) => (
-            <div className="row single" key={paragraph}><h3>{`Part ${index + 1}`}</h3><p>{paragraph}</p></div>
-          ))}
-          {visuals ? (
-            <div className="subsection">
-              <h3 className="sub-title">How it fits together</h3>
-              {visuals.flows.map((flow) => <ProjectFlowchart key={flow.title} flow={flow} />)}
-              <h3 className="sub-title">Design decisions</h3>
-              <ul className="decision-list">
-                {visuals.decisions.map(({ title, detail }) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
+    <article id={project.slug} className={styles.article} aria-labelledby={titleId}>
+      <div className={styles.layout}>
+        <Toc sections={sections} />
+        <div className={styles.content}>
+          <header className={styles.hero}>
+            <div>
+              <Kicker>{project.category}</Kicker>
+              <h1 id={titleId} className={styles.heroTitle}>{project.title}</h1>
+              <p className={styles.heroOne}>{project.summary}</p>
+              <ul className={styles.chipRow} aria-label={`${project.title} tools`}>
+                {project.tools.map((tool) => (
+                  <li key={tool}>
+                    <Chip>{tool}</Chip>
+                  </li>
+                ))}
               </ul>
-            </div>
-          ) : null}
-        </section>
-
-        <section className="sec tight" aria-labelledby={`${project.slug}-workflow-title`}>
-          <SectionHead id={`${project.slug}-workflow-title`} number="03" title="How it works" />
-          <ol className="pipe">
-            {project.workflow.map((step, index) => (
-              <li key={step.title}>
-                <span className="node" aria-hidden="true">{index + 1}</span>
-                <strong>{step.title}</strong>
-                <span className="step-detail">{step.detail}</span>
-                {index < project.workflow.length - 1 ? (
-                  <>
-                    <svg className="seg seg-h" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                      <line x1="0" y1="1" x2="100" y2="1" /><line className="pulse" pathLength={100} x1="0" y1="1" x2="100" y2="1" style={{ animationDelay: `${-index}s` }} />
-                    </svg>
-                    <svg className="seg seg-v" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                      <line x1="1" y1="0" x2="1" y2="100" /><line className="pulse" pathLength={100} x1="1" y1="0" x2="1" y2="100" style={{ animationDelay: `${-index}s` }} />
-                    </svg>
-                  </>
+              <div className={styles.heroActions}>
+                <Button href={project.repository} external variant="primary">View code ↗</Button>
+                <Button href={project.evidenceLink} external variant="secondary">{project.evidenceLabel}</Button>
+                {project.liveDemo ? (
+                  <Button href={project.liveDemo} external variant="secondary">Try live demo ↗</Button>
                 ) : null}
-              </li>
+              </div>
+            </div>
+            <div className={styles.heroPreview}>
+              <ProjectPreview slug={project.slug} />
+            </div>
+          </header>
+
+          <StatStrip items={STATS[project.slug] ?? []} />
+
+          <section className={styles.section} id={sections[0].id} aria-labelledby={`${sections[0].id}-title`}>
+            <SectionHeading index="01" title="Why" id={`${sections[0].id}-title`} copyLinkId={sections[0].id} />
+            <p className={styles.prose}>{project.problem}</p>
+          </section>
+
+          <section className={styles.section} id={sections[1].id} aria-labelledby={`${sections[1].id}-title`}>
+            <SectionHeading index="02" title="What" id={`${sections[1].id}-title`} copyLinkId={sections[1].id} />
+            <div style={{ marginTop: "1rem" }}>
+              <KeyValueList rows={project.what} />
+            </div>
+          </section>
+
+          <section className={styles.section} id={sections[2].id} aria-labelledby={`${sections[2].id}-title`}>
+            <SectionHeading index="03" title="How it fits" id={`${sections[2].id}-title`} copyLinkId={sections[2].id} />
+            {visuals.flows.map((flow) => (
+              <ProjectFlowchart key={flow.title} flow={flow} />
             ))}
-          </ol>
-        </section>
+            <h3 className={styles.subTitle}>Design decisions</h3>
+            <ul className={styles.decisionGrid}>
+              {visuals.decisions.map((decision) => (
+                <li className={styles.decisionCard} key={decision.title}>
+                  <p className={styles.decisionText}>{decision.detail}</p>
+                  <span className={styles.decisionTag}>{decision.title}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        {project.evidence ? (
-          <section className="sec tight" aria-labelledby={`${project.slug}-evidence-title`}>
-            <SectionHead id={`${project.slug}-evidence-title`} number="04" title="Evaluation and evidence" />
-            <p className="evidence-caption">{project.evidence.caption}</p>
-            {visuals ? <ProjectChart title={`${project.title} results`} tabs={visuals.tabs} /> : null}
-            {project.resultFigure ? (
-              <figure className="project-figure">
-                <Image
-                  src={project.resultFigure.src}
-                  alt={project.resultFigure.alt}
-                  width={project.resultFigure.width}
-                  height={project.resultFigure.height}
-                  sizes="(max-width: 48rem) calc(100vw - 2rem), 67rem"
-                />
-                <figcaption>{project.resultFigure.caption}</figcaption>
-              </figure>
+          <section className={styles.section} id={sections[3].id} aria-labelledby={`${sections[3].id}-title`}>
+            <SectionHeading index="04" title="Evidence" id={`${sections[3].id}-title`} copyLinkId={sections[3].id} />
+            {evidence ? <p className={styles.caption}>{evidence.caption}</p> : null}
+            <ProjectChart title={`${project.title} results`} tabs={visuals.tabs} />
+            {evidence && evidenceRows ? (
+              <>
+                <p id={hintId} className="table-hint">Scroll horizontally to see every column.</p>
+                <div style={{ marginTop: "1rem" }}>
+                  <EvidenceTableScroll title={project.title} hintId={hintId} bare>
+                    <DataTable columns={evidence.headings} rows={evidenceRows} caption={evidence.caption} />
+                  </EvidenceTableScroll>
+                </div>
+                <p className={styles.note}>{evidence.note}</p>
+              </>
             ) : null}
-            <p id={evidenceHintId} className="table-hint">Scroll horizontally to see every column.</p>
-            <EvidenceTableScroll title={project.title} hintId={evidenceHintId}>
-              <table className="evidence-table">
-                <caption className="sr-only">{project.evidence.caption}</caption>
-                <thead><tr>{project.evidence.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-                <tbody>{project.evidence.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody>
-              </table>
-            </EvidenceTableScroll>
-            <p className="caveat">{project.evidence.note}</p>
           </section>
-        ) : (
-          <section className="sec tight" aria-labelledby={`${project.slug}-evidence-title`}>
-            <SectionHead id={`${project.slug}-evidence-title`} number="04" title="What the repo shows" />
-            <p className="caveat">There is no published evaluation of financial-answer accuracy or investment performance. The repository shows how the workflow works, not whether its conclusions are right.</p>
-          </section>
-        )}
 
-        <section className="sec tight" aria-labelledby={`${project.slug}-scope-title`}>
-          <SectionHead id={`${project.slug}-scope-title`} number="05" title="Limits" />
-          <p className="limits-box">{project.limitation}</p>
-        </section>
+          <section className={styles.section} id={sections[4].id} aria-labelledby={`${sections[4].id}-title`}>
+            <SectionHeading index="05" title="Limits" id={`${sections[4].id}-title`} copyLinkId={sections[4].id} />
+            <div style={{ marginTop: "1.5rem" }}>
+              <Caveat>{project.limitation}</Caveat>
+            </div>
+          </section>
+
+          <NextProjectLink project={nextProject} />
+        </div>
       </div>
     </article>
+  );
+}
+
+function NextProjectLink({ project }: { project: Project }) {
+  return (
+    <Link href={`/projects/${project.slug}`} className={styles.nextLink} aria-label={`Next project: ${project.title}`}>
+      <span className={styles.nextLabel}>next project</span>
+      <span className={styles.nextTitle}>
+        {project.title} <span className={styles.nextArrow} aria-hidden="true">→</span>
+      </span>
+    </Link>
   );
 }

@@ -15,6 +15,15 @@ export const site = {
     "I have 4+ years of experience building production vehicle-telemetry models and an internal RAG recommender. My projects include a financial research agent with bounded tool execution, evidence checks, and replayable evaluation.",
 };
 
+export const education = {
+  school: "Government Polytechnic Kashipur",
+  degree: "Diploma in Computer Science and Engineering",
+  place: "Uttarakhand, India",
+  dates: "Jul 2018 – Sep 2021",
+  startDate: "2018-07",
+  endDate: "2021-09",
+};
+
 export const navItems = [
   { label: "About", href: "/#about", number: "01" },
   { label: "Work", href: "/#experience", number: "02" },

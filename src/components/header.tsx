@@ -1,21 +1,20 @@
 import Link from "next/link";
 import { navItems, site } from "@/content/site";
+import { HeaderNav } from "@/components/header-nav";
 import { MobileMenu } from "@/components/mobile-menu";
+import styles from "./home/home.module.css";
 
+/** Full-bleed sticky bar (solid, hairline border); its content aligns to the page container. */
 export function Header() {
   return (
-    <header className="site-header" data-hero-safe>
-      <Link href="/" className="brand ul">{site.name.toLowerCase()}</Link>
-      <nav className="main-nav" aria-label="Main navigation">
-        <ul>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="ul"><span className="num" aria-hidden="true">{item.number}.</span>{item.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <MobileMenu items={navItems} />
+    <header className={styles.siteHeader} data-bg-quiet>
+      <div className={styles.headerInner}>
+        <Link href="/" className={styles.brand}>
+          {site.name.toLowerCase()}
+        </Link>
+        <HeaderNav items={navItems} />
+        <MobileMenu items={navItems} />
+      </div>
     </header>
   );
 }

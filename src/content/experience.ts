@@ -21,6 +21,7 @@ export const experience = {
   workstreams: [
     {
       title: "Spec Tag recommender",
+      metric: { value: "97%", label: "of about 10,500 first requests kept at least one suggestion" },
       tags: ["LangGraph", "FastAPI", "sentence-transformers", "PyTorch", "pgvector", "MMR", "RabbitMQ"],
       flow: [
         { label: "Requests", detail: "RabbitMQ consumers and FastAPI" },
@@ -39,6 +40,7 @@ export const experience = {
     },
     {
       title: "Fuel Analytics",
+      metric: { value: "15%", label: "fewer monthly theft alerts (7,500 → 6,375)" },
       tags: ["DBSCAN", "LOESS", "OBD data"],
       flow: [
         { label: "OBD data", detail: "150,000 vehicles and about 530,000 monthly refill events" },
@@ -52,6 +54,7 @@ export const experience = {
     },
     {
       title: "EV battery coolant temperature",
+      metric: { value: "contextual + forecast", label: "health states, with physical-bound checks and fallbacks" },
       tags: ["TensorFlow / Keras", "LSTM", "OBD/CAN"],
       flow: [
         { label: "OBD/CAN data", detail: "irregular telemetry and ambient-temperature features" },

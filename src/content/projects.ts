@@ -10,6 +10,8 @@ export type Project = {
   number: string;
   title: string;
   category: string;
+  /** Index-page filter group: "LLM agents" | "Fine-tuning" | "Recommenders". */
+  group: string;
   summary: string;
   role: string;
   tools: string[];
@@ -19,6 +21,8 @@ export type Project = {
   liveDemo?: string;
   problem: string;
   approach: string[];
+  /** "What I built" rows for the case-study key/value list; values restate the facts. */
+  what: { label: string; value: string }[];
   workflow: { title: string; detail: string }[];
   evidence?: EvidenceTable;
   resultFigure?: { src: string; alt: string; caption: string; width: number; height: number };
@@ -27,6 +31,8 @@ export type Project = {
   artWord: string;
   /** Headline figures copied from the evidence table, for project cards. */
   headline: { label: string; value: string }[];
+  /** Single green metric shown on the project card. */
+  cardMetric: { value: string; label: string };
 };
 
 export const projects: Project[] = [
@@ -35,6 +41,7 @@ export const projects: Project[] = [
     number: "01",
     title: "FIN-AI",
     category: "Financial research · applied AI",
+    group: "LLM agents",
     summary:
       "A CLI-first NSE/BSE financial research agent with deterministic lookup routes, bounded LLM tool execution, fail-closed evidence checks, and replayable evaluation.",
     role: "CLI and research workflow",
@@ -48,6 +55,13 @@ export const projects: Project[] = [
       "The CLI uses deterministic lookup routes and bounded LLM tool execution across nine schema-defined tools. Financial calculations run in Python, not as LLM-generated arithmetic.",
       "Fail-closed publication checks reject reports with missing citations, unsupported major claims, or numeric facts without verified data; failed checks return limited-evidence results.",
       "A 150-case live/replay evaluation uses provider snapshots and transcripts to inspect tool decisions and replay failures without live provider calls.",
+    ],
+    what: [
+      { label: "Lookup routes", value: "deterministic" },
+      { label: "Tool execution", value: "9 tools · bounded" },
+      { label: "Calculations", value: "python, not llm" },
+      { label: "Publication checks", value: "fail-closed" },
+      { label: "Evaluation", value: "150-case live/replay" },
     ],
     workflow: [
       { title: "Choose a stock", detail: "Resolve the NSE/BSE stock request through deterministic lookup routes." },
@@ -71,6 +85,7 @@ export const projects: Project[] = [
       { label: "End-to-end p50", value: "45.7 s" },
       { label: "End-to-end p95", value: "110.3 s" },
     ],
+    cardMetric: { value: "143/150", label: "terminal success" },
     limitation:
       "This is a local command-line prototype, not an investment product. The public repository has no evaluation of answer accuracy, investment performance, or production reliability. FastAPI serves only the root and health endpoints; it does not expose the research workflow. Provider data may be incomplete or unavailable.",
   },
@@ -79,6 +94,7 @@ export const projects: Project[] = [
     number: "02",
     title: "LoRA Reproduction",
     category: "Parameter-efficient fine-tuning · research engineering",
+    group: "Fine-tuning",
     summary:
       "I implemented LoRA adapters for RoBERTa and ran 27 experiments. They used far fewer trainable parameters; SST-2 stayed close to full fine-tuning, while MRPC accuracy fell.",
     role: "LoRA implementation and evaluation",
@@ -91,6 +107,12 @@ export const projects: Project[] = [
     approach: [
       "I implemented custom PyTorch LoRA adapters for RoBERTa query/value projections, with frozen base weights, rank/alpha scaling, adapter dropout, paper-style initialization, safe module injection, and merged-inference export. Tests validate forward parity with PEFT.",
       "The reproducible 27-run GLUE study includes 18 core MRPC/SST-2 runs across three seeds, one PEFT reference run, and eight rank, scaling, and module-placement ablations. Reports come from saved run artifacts.",
+    ],
+    what: [
+      { label: "Custom LoRA adapters", value: "q/v projections" },
+      { label: "Base weights", value: "frozen" },
+      { label: "Parity tests", value: "peft forward parity" },
+      { label: "The study", value: "27 runs · 3 seeds" },
     ],
     workflow: [
       { title: "Set the protocol", detail: "Pin model and data revisions; use GLUE validation only for evaluation." },
@@ -124,6 +146,7 @@ export const projects: Project[] = [
       { label: "SST-2 accuracy", value: "0.9281 vs 0.9304" },
       { label: "MRPC accuracy", value: "0.6928 vs 0.8717" },
     ],
+    cardMetric: { value: "99.29%", label: "fewer trainable params" },
     limitation:
       "This is a small study: two tasks, one model, three seeds, and one laptop GPU. The MRPC ablations used one seed. Memory and timing depend on that hardware, and using the adapter still requires the matching base model and tokenizer.",
   },
@@ -132,6 +155,7 @@ export const projects: Project[] = [
     number: "03",
     title: "Movie Recommendation System",
     category: "Recommendation systems · full-stack ML",
+    group: "Recommenders",
     summary:
       "A movie recommender seeded with up to five films. Four retrieval models generate candidates; rank fusion combines their lists, and LightGBM reranks the shortlist.",
     role: "Data pipeline, models, and web app",
@@ -146,6 +170,13 @@ export const projects: Project[] = [
       "MovieLens and TMDB data feed a two-stage pipeline. ALS, item-graph, two-tower, and content models retrieve films; reciprocal-rank fusion combines their lists, and LightGBM reranks the shortlist.",
       "Models, indexes, and feature data ship in an immutable bundle. FastAPI serves requests locally or in Docker on AWS Lambda. The Next.js interface lets people search, choose up to five films, and review recommendations.",
       "The interface includes mood labels, but they do not affect ranking yet. Recommendations use the selected films, and no account is needed.",
+    ],
+    what: [
+      { label: "Pipeline", value: "retrieve → rerank" },
+      { label: "Retrievers", value: "4 models" },
+      { label: "Rank fusion", value: "reciprocal rank" },
+      { label: "Bundle", value: "immutable" },
+      { label: "Serving + UI", value: "fastapi · next.js" },
     ],
     workflow: [
       { title: "Choose films", detail: "Pick up to five titles from the catalog." },
@@ -170,6 +201,7 @@ export const projects: Project[] = [
       { label: "NDCG@10, popularity", value: "0.179199" },
       { label: "p50 latency, local", value: "26.70 ms" },
     ],
+    cardMetric: { value: "0.281976", label: "NDCG@10 · LightGBM" },
     limitation:
       "These are offline ranking metrics, not evidence that people liked the recommendations. The latency test covered 50 warm local requests; it does not capture Lambda cold starts, API Gateway, production throughput, or real usage. The ranker also cannot surface a film the retrieval stage missed.",
   },

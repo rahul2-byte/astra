@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./home/home.module.css";
 
 export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -26,8 +27,8 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="pill pill-dark" onClick={copy} aria-label="Copy email address">
-        {copied ? "Copied" : "Copy email"}
+      <button type="button" className={styles.copyButton} onClick={copy} aria-label="Copy email address">
+        {copied ? "copied" : "copy"}
       </button>
       <span className="sr-only" role="status" aria-live="polite">{copied ? "Email copied" : ""}</span>
     </>

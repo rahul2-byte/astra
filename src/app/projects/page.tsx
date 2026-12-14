@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/project-card";
-import { projects } from "@/content/projects";
+import { Kicker } from "@/components/ui";
+import { ProjectsGrid } from "@/components/case-study/projects-grid";
+import styles from "@/components/case-study/case-study.module.css";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -9,19 +10,13 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="projects-page">
-      <nav className="breadcrumbs" aria-label="Breadcrumb"><span aria-current="page">projects</span></nav>
-      <header className="cs-hero page-intro">
-        <p className="kicker">Independent projects</p>
-        <h1 className="cs-title">Projects</h1>
-        <p className="lede">Projects in financial research, model fine-tuning, and recommendation systems. Each write-up covers the implementation, available evidence, and known limitations.</p>
+    <main id="main-content" className={styles.page}>
+      <header>
+        <Kicker>03 / Projects</Kicker>
+        <h1 className={styles.indexTitle}>Projects</h1>
+        <p className={styles.indexSub}>Three case studies, each with its evaluation and its limits.</p>
       </header>
-      <div className="column">
-        <div className="rule" aria-hidden="true" />
-        <ol className="cards index-cards" aria-label="All projects">
-          {projects.map((project) => <ProjectCard key={project.slug} project={project} level={2} linkTitle />)}
-        </ol>
-      </div>
+      <ProjectsGrid />
     </main>
   );
 }

@@ -1,0 +1,132 @@
+/* Interactive layer: every effect is pointer-gated, fast, and static under reduced motion. */
+
+/* 1. Cursor spotlight. Host needs a background and border-radius of its own. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  --spot-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--spot-ease);
+}
+/* Soft glow, under the content. */
+.spotlight::before {
+  z-index: -1;
+  background: radial-gradient(
+    220px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 70%
+  );
+}
+/* 1px ring that brightens near the pointer. */
+.spotlight::after {
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(
+    140px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in srgb, var(--accent) 70%, transparent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before,
+  .spotlight:hover::after { opacity: 1; }
+}
+
+/* 4. Skill to project linking. */
+.skillButton {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.skillButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skillButton[aria-pressed="true"] > * {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .skillButton:hover > * { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+}
+
+.row { transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms ease; }
+.row[data-skill="match"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.row[data-skill="dim"] { opacity: 0.55; }
+
+/* 5. Previews. Final state is the default; animation classes are added by script only. */
+.grow {
+  transform-origin: left center;
+  animation: grow 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes grow {
+  from { transform: scaleX(0.02); }
+  to { transform: scaleX(1); }
+}
+
+/* Home row seed squares fill one by one while the row is hovered or focused. */
+.seedCascade > span { transition: background-color 140ms ease-out; transition-delay: 0ms; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .seedHost:hover .seedCascade > span,
+  .seedHost:focus-visible .seedCascade > span {
+    background: color-mix(in srgb, var(--accent) 70%, transparent);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+/* Case study seeds (state-driven so the "seeds n/5" label can follow). */
+.seedFilled {
+  background: color-mix(in srgb, var(--accent) 70%, var(--surface)) !important;
+  transition: background-color 140ms ease-out;
+}
+
+/* 6. Copy-link button on headings. */
+.copyLink {
+  align-self: center;
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 140ms ease-out, color 140ms ease-out;
+}
+.copyLink:focus-visible,
+.copyLink[data-copied] { opacity: 1; outline-offset: 2px; }
+.copyLink[data-copied] { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  :is(h1, h2, h3):hover .copyLink { opacity: 1; }
+  .copyLink:hover { color: var(--accent); }
+}
+@media (hover: none) { .copyLink { opacity: 0.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight::before,
+  .spotlight::after { display: none; }
+  .grow { animation: none; }
+  .row, .seedCascade > span, .seedFilled, .copyLink { transition: none; }
+}

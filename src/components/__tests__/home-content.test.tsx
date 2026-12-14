@@ -1,108 +1,130 @@
 import { render, screen, within } from "@testing-library/react";
 import Home from "@/app/page";
-import { site } from "@/content/site";
+import { metadata } from "@/app/page";
+import { education, site } from "@/content/site";
 import { technologyGroups } from "@/content/technologies";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
-import { metadata } from "@/app/page";
 
-describe("home page", () => {
-  it("introduces Rahul and includes his Intangles experience on the homepage", () => {
+describe("home page content", () => {
+  it("renders the hero from the site facts", () => {
     render(<Home />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /hi, i’m rahul/i })).toBeInTheDocument();
-    expect(screen.getByText(/applied ai \/ machine learning engineer at intangles/i)).toBeInTheDocument();
-    expect(screen.getByText(/4\+ years.*production vehicle-telemetry models.*internal RAG recommender/i)).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Experience" })).toBeInTheDocument();
-    expect(screen.getByText("150,000")).toBeInTheDocument();
-    expect(screen.getByText("530,000")).toBeInTheDocument();
-    expect(screen.getByText(/97% of about 10,500 first requests over three months/i)).toBeInTheDocument();
-    expect(screen.getByText(/cut monthly theft alerts from 7,500 to 6,375 \(15%\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/within ±5% per eligible event/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Monitored Fuel Analytics and Spec Tag production releases/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Debugged production releases using OpenTelemetry traces/i)).not.toBeInTheDocument();
-    const workstreams = screen.getByRole("article", { name: "Machine Learning Engineer at Intangles" }).querySelectorAll(".experience-workstreams > li");
-    expect(workstreams).toHaveLength(3);
-    expect([...workstreams].every((workstream) => workstream.querySelectorAll(".experience-points > li").length === 2)).toBe(true);
-    expect(screen.getByRole("heading", { name: "Education" })).toBeInTheDocument();
-    expect(screen.getByText("Government Polytechnic Kashipur")).toBeInTheDocument();
-    expect(screen.getByText("Diploma in Computer Science and Engineering · Uttarakhand, India")).toBeInTheDocument();
-    for (const link of screen.getAllByRole("link", { name: /download resume/i })) {
-      expect(link).toHaveAttribute("href", site.resume);
-      expect(link).toHaveAttribute("download", "Rahul-Singh-Resume.pdf");
+    const hero = screen.getByRole("region", { name: /hi, i’m rahul/i });
+    const h1 = within(hero).getByRole("heading", { level: 1 });
+    expect(h1).toHaveTextContent(/hi, i’m rahul/i);
+    expect(h1).toHaveTextContent(/applied ai \/ ml engineer/i);
+    expect(within(hero).getByText(site.intro)).toBeInTheDocument();
+    expect(within(hero).getByRole("link", { name: /see projects/i })).toHaveAttribute("href", "#projects");
+    expect(within(hero).getByRole("link", { name: "Resume" })).toHaveAttribute("href", site.resume);
+    for (const stat of ["4+", "150,000", "3", "Pune, India"]) {
+      expect(within(hero).getByText(stat)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole("link", { name: /rahulchand4299@gmail\.com/ }).some((link) => link.getAttribute("href") === `mailto:${site.email}`)).toBe(true);
-    expect(screen.getAllByRole("link", { name: /phone/i }).some((link) => link.getAttribute("href") === site.phoneHref)).toBe(true);
-    expect(screen.queryAllByRole("img").every((img) => img.closest("#resume"))).toBe(true);
-    expect(document.querySelector(".technology-item")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Skills & tools" })).toBeInTheDocument();
-    expect(screen.getByRole("main").textContent).toMatch(/LangGraph|pgvector|DBSCAN|LOESS|OBD telemetry|sub-threshold|OBD\/CAN|LSTM/i);
-    for (const group of technologyGroups) {
-      expect(screen.getByRole("heading", { name: group.title, level: 3 })).toBeInTheDocument();
-      expect(screen.getByText(group.items.map(({ name }) => name).join(" · "))).toBeInTheDocument();
-    }
-    expect(screen.getByRole("heading", { name: /independent projects/i })).toBeInTheDocument();
-    expect(screen.getByRole("main").textContent).toMatch(/Education[\s\S]*Experience[\s\S]*Independent projects[\s\S]*Skills & tools[\s\S]*Resume[\s\S]*Contact/);
-    for (const project of projects) {
-      expect(screen.getByRole("heading", { name: project.title, level: 3 })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: `Read ${project.title} case study` })).toHaveAttribute("href", `/projects/${project.slug}`);
-    }
-    expect(screen.getByRole("link", { name: /browse all projects/i })).toHaveAttribute("href", "/projects");
-    const socials = within(screen.getByRole("navigation", { name: "Social links" }));
-    expect(socials.getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", site.linkedin);
-    expect(socials.getByRole("link", { name: /github/i })).toHaveAttribute("href", site.github);
-    for (const project of projects) {
-      const repositoryLink = screen.getByRole("link", { name: `View ${project.title} repository on GitHub` });
-      expect(repositoryLink).toHaveAttribute("href", project.repository);
-      expect(repositoryLink).toHaveAttribute("rel", "noopener noreferrer");
-      expect(repositoryLink).toHaveAttribute("target", "_blank");
-    }
-    expect(screen.getByRole("heading", { name: /spec tag recommender/i })).toBeInTheDocument();
   });
 
-  it("shows each Intangles workstream as a card with a labelled pipeline", () => {
+  it("keeps the About section to the facts: intro, education, location", () => {
     render(<Home />);
-    const cards = document.querySelectorAll(".experience-workstreams > li.xp-card");
-    expect(cards).toHaveLength(experience.workstreams.length);
+    const about = screen.getByRole("region", { name: /about/i });
 
-    for (const { title, flow } of experience.workstreams) {
-      expect(flow.length).toBeGreaterThanOrEqual(3);
-      const diagram = screen.getByRole("list", { name: `${title} pipeline` });
+    expect(within(about).getByText(site.intro)).toBeInTheDocument();
+    expect(within(about).getByRole("heading", { name: "Education" })).toBeInTheDocument();
+    expect(within(about).getByText(education.school)).toBeInTheDocument();
+    expect(within(about).getByText(/Diploma in Computer Science and Engineering/)).toBeInTheDocument();
+    expect(within(about).getByText(/Jul 2018 – Sep 2021/)).toBeInTheDocument();
+    expect(within(about).getByText(site.location)).toBeInTheDocument();
+  });
+
+  it("renders the three Intangles workstreams in the Work section, each expandable to its pipeline", () => {
+    render(<Home />);
+    const work = screen.getByRole("region", { name: /work/i });
+
+    expect(within(work).getByText(/Machine Learning Engineer · Intangles/i)).toBeInTheDocument();
+    expect(within(work).getByText(experience.dates)).toBeInTheDocument();
+    expect(within(work).getAllByText("Pipeline")).toHaveLength(experience.workstreams.length);
+
+    for (const workstream of experience.workstreams) {
+      expect(within(work).getByRole("heading", { name: workstream.title })).toBeInTheDocument();
+      expect(within(work).getByText(workstream.metric.value)).toBeInTheDocument();
+      for (const tag of workstream.tags) expect(within(work).getAllByText(tag).length).toBeGreaterThan(0);
+      const diagram = within(work).getByRole("list", { name: `${workstream.title} pipeline` });
       const nodes = diagram.querySelectorAll(":scope > li");
-      expect(nodes).toHaveLength(flow.length);
-      for (const [index, node] of flow.entries()) {
-        expect(node.label.trim()).not.toBe("");
-        expect(node.detail.trim()).not.toBe("");
+      expect(nodes).toHaveLength(workstream.flow.length);
+      for (const [index, node] of workstream.flow.entries()) {
         expect(nodes[index].querySelector("strong")).toHaveTextContent(node.label);
       }
     }
   });
 
-  it("keeps every pipeline label grounded in the experience copy", () => {
-    const skills = technologyGroups.flatMap(({ title, items }) => [title, ...items.map(({ name }) => name)]).join(" ");
-    const copy = (experience.workstreams.map(({ points, tags }) => [...points, ...tags].join(" ")).join(" ") + " " + skills).toLowerCase();
-    for (const { flow } of experience.workstreams) {
-      for (const { detail } of flow) {
-        // Each detail names at least one term from the source points, tags, or the skills list.
-        const terms = detail.toLowerCase().split(/[^a-z0-9/±.–,]+/).filter((word) => word.length > 3);
-        expect(terms.some((word) => copy.includes(word.replace(/[,.]$/, "")))).toBe(true);
+  it("links every project row to its case study and shows its key metric", () => {
+    render(<Home />);
+    const projectsSection = screen.getByRole("region", { name: /projects/i });
+
+    for (const project of projects) {
+      expect(within(projectsSection).getByRole("link", { name: new RegExp(project.title, "i") })).toHaveAttribute(
+        "href",
+        `/projects/${project.slug}`,
+      );
+      expect(within(projectsSection).getByRole("heading", { name: project.title })).toBeInTheDocument();
+    }
+    expect(within(projectsSection).getByText("143/150")).toBeInTheDocument();
+    expect(within(projectsSection).getByText("99.29%")).toBeInTheDocument();
+    expect(within(projectsSection).getByText("0.281976")).toBeInTheDocument();
+    expect(within(projectsSection).getByText(/live demo/i)).toBeInTheDocument();
+    expect(within(projectsSection).getByRole("link", { name: /browse all projects/i })).toHaveAttribute("href", "/projects");
+  });
+
+  it("shows the five resume skill groups with their chips", () => {
+    render(<Home />);
+    const skills = screen.getByRole("region", { name: /skills/i });
+
+    expect(technologyGroups).toHaveLength(5);
+    for (const group of technologyGroups) {
+      expect(within(skills).getByRole("heading", { name: group.title })).toBeInTheDocument();
+      for (const item of group.items) {
+        expect(within(skills).getAllByText(item.name).length).toBeGreaterThan(0);
       }
     }
   });
 
-  it("offers the resume as an inline viewer with download and new-tab links", () => {
+  it("resume section links the PDF with download and keeps the inline preview", () => {
     render(<Home />);
-    const section = screen.getByRole("region", { name: "Resume" });
+    const resume = screen.getByRole("region", { name: /resume/i });
 
-    expect(within(section).getByTitle("Resume PDF viewer")).toHaveAttribute("src", expect.stringContaining(site.resume));
-    expect(within(section).getByRole("link", { name: "Download resume" })).toHaveAttribute("download", "Rahul-Singh-Resume.pdf");
-    expect(within(section).getByRole("link", { name: "Open in new tab" })).toHaveAttribute("href", site.resume);
-    expect(within(section).getByRole("img", { name: /page 1 of rahul singh's resume/i })).toBeInTheDocument();
+    const download = within(resume).getByRole("link", { name: /download pdf/i });
+    expect(download).toHaveAttribute("href", site.resume);
+    expect(download).toHaveAttribute("download");
+    const view = within(resume).getByRole("link", { name: /view online/i });
+    expect(view).toHaveAttribute("href", site.resume);
+    expect(view).toHaveAttribute("target", "_blank");
+    expect(within(resume).getByText("Preview")).toBeInTheDocument();
+    expect(within(resume).getByTitle("Resume PDF viewer")).toHaveAttribute("src", expect.stringContaining(site.resume));
+    expect(within(resume).getByRole("img", { name: /page 1 of rahul singh's resume/i })).toBeInTheDocument();
   });
 
-  it("no longer renders the fuel-level signal chart", () => {
+  it("contact section has the mailto link, copy button, socials and phone", () => {
     render(<Home />);
-    expect(screen.queryByText(/raw sensor/i)).not.toBeInTheDocument();
+    const contact = screen.getByRole("region", { name: /contact/i });
+
+    expect(within(contact).getByRole("link", { name: site.email })).toHaveAttribute("href", `mailto:${site.email}`);
+    expect(within(contact).getByRole("button", { name: /copy email/i })).toBeInTheDocument();
+    expect(within(contact).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", site.linkedin);
+    expect(within(contact).getByRole("link", { name: /github/i })).toHaveAttribute("href", site.github);
+    expect(within(contact).getByRole("link", { name: site.phone })).toHaveAttribute("href", site.phoneHref);
+    expect(within(contact).getByText(/measurable/i)).toBeInTheDocument();
+  });
+
+  it("orders the six numbered sections", () => {
+    render(<Home />);
+    const main = screen.getByRole("main");
+    expect(main.textContent).toMatch(/About[\s\S]*Work[\s\S]*Projects[\s\S]*Skills[\s\S]*Resume[\s\S]*Contact/);
+  });
+
+  it("contains none of the design's invented text", () => {
+    render(<Home />);
+    const text = (document.body.textContent ?? "").toLowerCase();
+    for (const banned of ["quillstack", "kaveri", "northgrid", "48h", "freelancer"]) {
+      expect(text).not.toContain(banned);
+    }
   });
 
   it("publishes concise, current homepage metadata", () => {

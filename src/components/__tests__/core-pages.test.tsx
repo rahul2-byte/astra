@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import Home from "@/app/page";
 import ProjectsPage from "@/app/projects/page";
 import ProjectDetailPage, { generateStaticParams } from "@/app/projects/[slug]/page";
@@ -7,14 +7,15 @@ import sitemap from "@/app/sitemap";
 import { projects } from "@/content/projects";
 
 describe("site structure", () => {
-  it("keeps the profile and Intangles experience on the home page", () => {
+  it("keeps the profile and the Intangles workstreams on the home page", () => {
     render(<Home />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/hi, i’m rahul/i);
-    expect(screen.getByRole("region", { name: "Experience" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /fuel analytics/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /spec tag recommender/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /ev battery coolant temperature/i })).toBeInTheDocument();
+    const work = screen.getByRole("region", { name: /work/i });
+    for (const title of ["Spec Tag recommender", "Fuel Analytics", "EV battery coolant temperature"]) {
+      expect(within(work).getByRole("heading", { name: title })).toBeInTheDocument();
+    }
+    expect(within(work).getByText(/Machine Learning Engineer · Intangles/i)).toBeInTheDocument();
   });
 
   it("lists all projects and links each to its own case-study page", () => {

@@ -17,7 +17,10 @@ for (const [path, content] of [
   const html = await response.text();
   assert.ok(html.includes(content), `${path} should include ${content}`);
   if (path.startsWith("/projects/") && path !== "/projects") {
-    assert.ok(html.includes("Why I built it"), `${path} should include its case study`);
+    const slug = path.split("/").pop();
+    for (const section of ["why", "what", "how", "evidence", "limits"]) {
+      assert.ok(html.includes(`id="${slug}-${section}"`), `${path} should include its ${section} section`);
+    }
   }
 }
 

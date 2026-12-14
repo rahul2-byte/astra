@@ -1,0 +1,294 @@
+/* Shared arrow-connected flow chart: Work pipelines and case-study diagrams. */
+
+.root { min-width: 0; }
+
+.chart {
+  --w: 132px;
+  --gx: 40px;
+  --gy: 48px;
+  --gap: 10px;
+  --stub: 14px;
+  --line: rgb(255 255 255 / 0.3);
+  --pulse: rgb(0 239 101 / 0.9);
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), var(--w));
+  column-gap: var(--gx);
+  row-gap: var(--gy);
+  margin: 0;
+  padding: 32px 8px 12px;
+  list-style: none;
+}
+
+.chart[data-orient="v"] { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Stages and lanes ---------- */
+
+.stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stage[data-lane] {
+  display: grid;
+  grid-template-rows: repeat(var(--n), 1fr);
+  row-gap: var(--gap);
+  align-content: stretch;
+}
+
+.chart[data-orient="v"] .stage[data-lane] {
+  grid-template-rows: none;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/* The dashed group box bleeds past the nodes so node edges stay on the connector grid. */
+.stage[data-lane]::before {
+  content: "";
+  position: absolute;
+  inset: -30px -6px -10px;
+  border: 1px dashed rgb(255 255 255 / 0.16);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.025);
+  pointer-events: none;
+}
+
+.laneCap {
+  position: absolute;
+  top: -23px;
+  left: 6px;
+  color: var(--ink-muted, #a3a3a8);
+  font-family: var(--font-mono-stack, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Nodes ---------- */
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--ink, #f2f2f3);
+  font-family: var(--font-mono-stack, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out, ease-out), border-color 200ms var(--ease-out, ease-out),
+    color 200ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out);
+}
+
+.node strong { font-weight: inherit; }
+
+.chart[data-orient="v"] .stage:not([data-lane]) .node { max-width: 20rem; margin-inline: auto; }
+
+.node:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .node:hover { border-color: rgb(255 255 255 / 0.4); }
+}
+
+.node[aria-pressed="true"] {
+  border-color: var(--accent, #00ef65);
+  background: var(--accent, #00ef65);
+  color: var(--accent-ink, #04140a);
+  font-weight: 600;
+}
+
+/* ---------- Connectors ---------- */
+
+.conn {
+  position: absolute;
+  display: grid;
+  pointer-events: none;
+  --c: var(--line);
+}
+
+.conn[data-active] { --c: var(--accent, #00ef65); }
+
+/* Horizontal: sits in the column gap to the right of its stage. */
+.conn[data-orient="h"] {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--gx);
+  grid-template-rows: repeat(var(--k), 1fr);
+  row-gap: var(--gap);
+}
+
+/* Rows that run right to left mirror the whole connector, arrowheads included. */
+.conn[data-orient="h"][data-rev] { left: auto; right: 100%; transform: scaleX(-1); }
+
+/* Vertical: sits in the row gap below its stage. */
+.conn[data-orient="v"] {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--gy);
+  grid-template-columns: repeat(var(--k), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.edge { position: relative; display: block; min-width: 0; min-height: 0; }
+
+.edge::before,
+.edge::after,
+.conn::before,
+.conn::after { content: ""; position: absolute; }
+
+/* Horizontal edge: a line with a pulse travelling along it, and an arrowhead. */
+.conn[data-orient="h"] .edge::before {
+  top: 50%;
+  left: 0;
+  right: 4px;
+  height: 2px;
+  margin-top: -1px;
+  background-color: var(--c);
+  background-image: linear-gradient(90deg, transparent, var(--pulse), transparent);
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  background-position: -100% 0;
+  animation: pulseH 2.2s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+.conn[data-orient="h"] .edge::after {
+  top: 50%;
+  right: 0;
+  width: 0;
+  height: 0;
+  margin-top: -5px;
+  border-block: 5px solid transparent;
+  border-left: 7px solid var(--c);
+}
+
+/* Vertical edge. */
+.conn[data-orient="v"] .edge::before {
+  left: 50%;
+  top: 0;
+  bottom: 4px;
+  width: 2px;
+  margin-left: -1px;
+  background-color: var(--c);
+  background-image: linear-gradient(180deg, transparent, var(--pulse), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 40%;
+  background-position: 0 -100%;
+  animation: pulseV 2.2s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+.conn[data-orient="v"] .edge::after {
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  margin-left: -5px;
+  border-inline: 5px solid transparent;
+  border-top: 7px solid var(--c);
+}
+
+/* Fork: a stub from the source splits into one arrow per outcome. */
+.conn[data-kind="fork"][data-orient="h"] .edge { margin-left: var(--stub); }
+.conn[data-kind="fork"][data-orient="h"]::before {
+  top: 50%;
+  left: 0;
+  width: var(--stub);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--c);
+}
+.conn[data-kind="fork"][data-orient="h"]::after {
+  left: calc(var(--stub) - 1px);
+  width: 2px;
+  top: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  bottom: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  background: var(--c);
+}
+
+/* Merge: each branch runs into a rail that carries one arrow on. Only the shared arrow has a head. */
+.conn[data-kind="merge"][data-orient="h"] .edge { margin-right: var(--stub); }
+.conn[data-kind="merge"][data-orient="h"] .edge::before { right: 0; animation-name: none; }
+.conn[data-kind="merge"] .edge:not(.out)::after { display: none; }
+.conn[data-kind="merge"][data-orient="h"]::after {
+  right: calc(var(--stub) - 1px);
+  width: 2px;
+  top: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  bottom: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  background: var(--c);
+}
+.conn[data-kind="merge"][data-orient="h"] .out {
+  position: absolute;
+  inset: 0 0 0 calc(100% - var(--stub));
+  margin: 0;
+}
+.conn[data-kind="merge"][data-orient="h"] .out::before { animation-name: pulseH; }
+
+.conn[data-kind="fork"][data-orient="v"] .edge { margin-top: var(--stub); }
+.conn[data-kind="fork"][data-orient="v"]::before {
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: var(--stub);
+  margin-left: -1px;
+  background: var(--c);
+}
+.conn[data-kind="fork"][data-orient="v"]::after {
+  top: calc(var(--stub) - 1px);
+  height: 2px;
+  left: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  right: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  background: var(--c);
+}
+
+.conn[data-kind="merge"][data-orient="v"] .edge { margin-bottom: var(--stub); }
+.conn[data-kind="merge"][data-orient="v"] .edge::before { bottom: 0; animation-name: none; }
+.conn[data-kind="merge"][data-orient="v"]::after {
+  bottom: calc(var(--stub) - 1px);
+  height: 2px;
+  left: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  right: calc((100% - (var(--k) - 1) * var(--gap)) / (2 * var(--k)));
+  background: var(--c);
+}
+.conn[data-kind="merge"][data-orient="v"] .out {
+  position: absolute;
+  inset: calc(100% - var(--stub)) 0 0 0;
+  margin: 0;
+}
+.conn[data-kind="merge"][data-orient="v"] .out::before { animation-name: pulseV; }
+
+@keyframes pulseH { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+@keyframes pulseV { from { background-position: 0 -100%; } to { background-position: 0 200%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .conn .edge::before { animation: none !important; background-image: none; }
+  .node { transition: none; }
+  .node:active { transform: none; }
+}
+
+/* ---------- Selected step description ---------- */
+
+.detail {
+  margin: 0.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
+  color: var(--muted-2, #c4c4c8);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.detail strong { margin-right: 0.5rem; color: var(--ink, #f2f2f3); font-weight: 600; }

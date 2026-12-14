@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import styles from "./home/home.module.css";
 
 type Item = { label: string; href: string; number: string };
 
-/** Under 768px the nav collapses into one pill that opens a full-screen overlay. */
+/** Under 768px the nav collapses into one Menu button that opens a full-screen overlay. */
 export function MobileMenu({ items }: { items: Item[] }) {
   const [open, setOpen] = useState(false);
   const overlay = useRef<HTMLDivElement>(null);
@@ -38,15 +39,31 @@ export function MobileMenu({ items }: { items: Item[] }) {
 
   return (
     <>
-      <button ref={button} type="button" className="pill pill-dark menu-button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>Menu</button>
+      <button
+        ref={button}
+        type="button"
+        className={styles.menuButton}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        onClick={() => setOpen(true)}
+      >
+        Menu
+      </button>
       {open ? (
-        <div id="mobile-menu" ref={overlay} className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site menu">
-          <button type="button" className="pill pill-light menu-close" onClick={() => setOpen(false)}>Close</button>
-          <nav aria-label="Mobile navigation">
+        <div id="mobile-menu" ref={overlay} className={styles.menuOverlay} role="dialog" aria-modal="true" aria-label="Site menu">
+          <button type="button" className={styles.menuClose} onClick={() => setOpen(false)}>
+            Close
+          </button>
+          <nav className={styles.menuNav} aria-label="Mobile navigation">
             <ul>
               {items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={() => setOpen(false)}><span className="num" aria-hidden="true">{item.number}.</span>{item.label}</Link>
+                  <Link href={item.href} className={styles.menuLink} onClick={() => setOpen(false)}>
+                    <span className={styles.menuNum} aria-hidden="true">
+                      {item.number}.
+                    </span>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

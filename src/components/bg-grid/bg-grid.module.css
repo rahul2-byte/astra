@@ -1,0 +1,110 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.switcher {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #16171a;
+  border: 1px solid #2a2b30;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1;
+  transition: opacity 160ms ease;
+}
+
+.option {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: #9a9ba3;
+  font: inherit;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: #e8e8ec;
+}
+
+.option[aria-checked="true"] {
+  color: #00ef65;
+  background: rgba(0, 239, 101, 0.08);
+}
+
+.option:focus-visible {
+  outline: 2px solid #00ef65;
+  outline-offset: 1px;
+}
+
+/* Under 768px the switcher becomes a compact pill in the top-right corner, just
+   below the sticky header (72px). It stays in the top half of the screen, so it
+   never covers page content and never reaches the fixed mobile bar at the bottom. */
+@media (max-width: 767px) {
+  .switcher {
+    top: 72px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    max-width: calc(100vw - 24px);
+    padding: 2px;
+    border-radius: 999px;
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  .switcher:hover,
+  .switcher:focus-within {
+    opacity: 1;
+  }
+
+  .option {
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+}
+
+/* Demo page (/bg-lab) sample content above the fixed canvas. */
+.lab {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  max-width: 720px;
+  padding: 96px 24px 160px;
+}
+
+.labKicker {
+  margin: 0 0 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00ef65;
+}
+
+.labTitle {
+  margin: 0 0 16px;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.labBody {
+  margin: 0;
+  max-width: 56ch;
+  color: #c9c9d1;
+  line-height: 1.6;
+}
