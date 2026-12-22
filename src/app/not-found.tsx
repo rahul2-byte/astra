@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { robot } from "@/components/pixel/sprites";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

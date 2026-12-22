@@ -103,10 +103,10 @@ describe("case study pages", () => {
     await renderStudy("movie-recommendation-system");
     const main = screen.getByRole("main");
 
-    expect(main.textContent).toContain("0.213656");
+    expect(main.textContent).toContain("0.2137");
     expect(main.textContent).not.toContain("0.4037");
-    expect(screen.getByRole("cell", { name: "0.281976" })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "0.195100" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "0.2820" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "0.1951" })).toBeInTheDocument();
     expect(main.textContent).not.toMatch(/placeholder|illustrative/i);
     expect(main.textContent).not.toContain("Children of Men");
     expect(screen.getByRole("link", { name: /live demo/i })).toHaveAttribute(

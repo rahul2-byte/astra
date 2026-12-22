@@ -61,7 +61,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
     ],
     decisions: [
       { title: "Every call gets an opponent", detail: "A random market is drawn at the same moment and judged by the same rules, so there is always a score to beat." },
-      { title: "The line was drawn first", detail: "I fixed the 80% threshold before reading any result." },
+      { title: "The threshold came first", detail: "I fixed the 80% threshold before reading any result." },
       { title: "One set of code", detail: "The live system and the research share the code for moves and features, so their numbers agree." },
       { title: "The chain’s clock decides", detail: "When the public data disagreed with itself, I took the time from the blockchain." },
     ],
@@ -270,9 +270,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.179199, display: "0.179199" },
-              { label: "Rank fusion", value: 0.276502, display: "0.276502" },
-              { label: "LightGBM", value: 0.281976, display: "0.281976", highlight: true },
+              { label: "Popularity", value: 0.179199, display: "0.1792" },
+              { label: "Rank fusion", value: 0.276502, display: "0.2765" },
+              { label: "LightGBM", value: 0.281976, display: "0.2820", highlight: true },
             ],
           },
         ],
@@ -287,9 +287,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.118712, display: "0.118712" },
-              { label: "Rank fusion", value: 0.192482, display: "0.192482" },
-              { label: "LightGBM", value: 0.1951, display: "0.195100", highlight: true },
+              { label: "Popularity", value: 0.118712, display: "0.1187" },
+              { label: "Rank fusion", value: 0.192482, display: "0.1925" },
+              { label: "LightGBM", value: 0.1951, display: "0.1951", highlight: true },
             ],
           },
         ],
@@ -304,9 +304,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.125135, display: "0.125135" },
-              { label: "Rank fusion", value: 0.21094, display: "0.210940" },
-              { label: "LightGBM", value: 0.213656, display: "0.213656", highlight: true },
+              { label: "Popularity", value: 0.125135, display: "0.1251" },
+              { label: "Rank fusion", value: 0.21094, display: "0.2109" },
+              { label: "LightGBM", value: 0.213656, display: "0.2137", highlight: true },
             ],
           },
         ],
@@ -340,7 +340,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Rank 300, not 86,007", detail: "The slower model only orders the shortlist. The median request takes about 27 ms on one machine." },
+      { title: "Rank only the best 300", detail: "The slower model only orders the shortlist. The median request takes about 27 ms on one machine." },
       { title: "Smaller indexes", detail: "Storing the indexes as INT8 cut the bundle by 41% and kept the same top 300 as the reference." },
       { title: "One file set", detail: "Models and indexes are versioned together, so a request never mixes old and new parts." },
     ],

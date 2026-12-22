@@ -41,6 +41,7 @@ export function Footer() {
           </ul>
         </nav>
         <p className={styles.copyright}>© 2026 {site.name} · {site.location}</p>
+        <p className={styles.footerNote}>This site records visits, with Vercel Analytics and Orion, to see which pages are useful.</p>
       </div>
     </footer>
   );

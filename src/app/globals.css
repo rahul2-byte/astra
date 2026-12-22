@@ -134,6 +134,8 @@ html {
   -webkit-font-smoothing: antialiased;
   scrollbar-color: var(--border-strong) var(--bg);
 }
+p, li, figcaption { text-wrap: pretty; }
+
 body {
   margin: 0;
   overflow-x: clip;

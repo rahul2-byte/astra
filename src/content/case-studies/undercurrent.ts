@@ -27,7 +27,7 @@ export const undercurrent: CaseStudy = {
   ],
   tables: [
     {
-      title: "Against the simple way",
+      title: "Compared with simple rules",
       caption: "Each part next to the simplest rule that could do the same job.",
       headings: ["Test", "Undercurrent", "Simple rule"],
       rows: [
@@ -40,7 +40,7 @@ export const undercurrent: CaseStudy = {
       accentColumn: 1,
     },
     {
-      title: "The engine",
+      title: "Reading the trades",
       caption: "Measured on one laptop.",
       headings: ["Measure", "Result"],
       rows: [

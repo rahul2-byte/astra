@@ -20,7 +20,7 @@ export const experience = {
       tags: ["LangGraph", "FastAPI", "PyTorch", "pgvector", "AWS Bedrock", "RabbitMQ"],
       flow: [
         { label: "Request", detail: "A request for tags comes in through FastAPI or a RabbitMQ queue." },
-        { label: "Workflow", detail: "LangGraph runs the steps that follow and keeps track of where each request is." },
+        { label: "Workflow", detail: "LangGraph runs the steps that follow." },
         { label: "Embedding", detail: "Sentence-transformer embeddings and a small PyTorch projection network turn the request into a vector." },
         { label: "Search", detail: "pgvector finds the closest tags that people assigned by hand in the past." },
         { label: "Rerank", detail: "Results are sorted into confidence tiers, and MMR reranking keeps them varied." },
@@ -65,7 +65,7 @@ export const experience = {
       ] as FlowNode[],
       points: [
         "I prepared uneven sensor data and outside-temperature features for an existing TensorFlow/Keras LSTM that rates the health of an electric vehicle’s battery cooling.",
-        "I also added limits based on what is physically possible, and fixed fallbacks for when readings are missing or the model does badly.",
+        "I also added limits based on what is physically possible, and fixed fallbacks for when readings are missing or the model is unreliable.",
       ],
     },
   ],

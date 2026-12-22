@@ -49,7 +49,7 @@ export const projects: Project[] = [
         ["Came true", "70.0%", "3.4%"],
         ["95% range", "64–76%", "1.5–5.5%"],
       ],
-      note: "It predicts that a price will jump within six hours. It doesn’t predict the direction.",
+      note: "A call comes true if the price jumps, up or down, within six hours.",
     },
   },
   {
@@ -161,9 +161,9 @@ export const projects: Project[] = [
       caption: "Offline ranking metrics. Latency was measured across 50 warm requests on a local machine.",
       headings: ["Measure", "Popularity", "Rank fusion", "LightGBM"],
       rows: [
-        ["NDCG@10", "0.179199", "0.276502", "0.281976"],
-        ["MAP@10", "0.118712", "0.192482", "0.195100"],
-        ["MRR@10", "0.125135", "0.210940", "0.213656"],
+        ["NDCG@10", "0.1792", "0.2765", "0.2820"],
+        ["MAP@10", "0.1187", "0.1925", "0.1951"],
+        ["MRR@10", "0.1251", "0.2109", "0.2137"],
       ],
       note:
         "Offline validation on 198,935 held-out queries. Speed was measured on one machine with 50 warm requests of five films each.",

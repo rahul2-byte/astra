@@ -157,7 +157,7 @@ function NextProjectLink({ project }: { project: Project }) {
       <span className={styles.nextScreen}><Scene slug={project.slug} /></span>
       <span className={styles.nextText}>
         <span>Next project</span>
-        <strong>{project.title} <span aria-hidden="true">→</span></strong>
+        <strong>{project.title}{"\u00a0"}<span aria-hidden="true">→</span></strong>
         <span>{showcase[project.slug].tagline}</span>
       </span>
     </Link>

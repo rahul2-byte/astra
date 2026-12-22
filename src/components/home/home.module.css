@@ -344,7 +344,7 @@
   color: var(--ink);
 }
 
-.contactAccent { color: var(--accent-text); }
+.contactAccent { display: inline-block; color: var(--accent-text); }
 
 .emailRow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
@@ -429,6 +429,8 @@
 
 .footerLinks ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .footerNav { margin-left: auto; }
+
+.footerNote { width: 100%; padding-block: 0.25rem 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted); }
 
 .footerLink {
   display: inline-flex;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { ChartTab } from "@/content/diagrams";
 import styles from "@/components/case-study/case-study.module.css";
 
@@ -49,8 +49,10 @@ export function ProjectChart({ title, tabs }: { title: string; tabs: ChartTab[] 
 }
 
 function BarChart({ tab }: { tab: Extract<ChartTab, { kind: "bars" }> }) {
+  // Same room for every value, so all the tracks end on one line.
+  const longest = Math.max(...tab.groups.flatMap(({ bars }) => bars.map(({ display }) => display.length)));
   return (
-    <div className={styles.bars}>
+    <div className={styles.bars} style={{ "--value-w": `${longest}ch` } as CSSProperties}>
       {tab.groups.map((group, g) => (
         <div className={styles.barGroup} key={g} role="group" aria-label={group.label}>
           {group.label ? <p className={styles.barGroupLabel}>{group.label}</p> : null}

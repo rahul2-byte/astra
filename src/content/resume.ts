@@ -75,8 +75,8 @@ export const resume = {
     { label: "Since", value: "April 2022" },
     { label: "Based in", value: site.location },
     { label: "Builds", value: "RAG and LLM workflows, vehicle-telemetry models, recommenders" },
-    { label: "Reach", value: "Fuel analytics across 150,000 vehicles" },
-    { label: "Proof", value: "97% of about 10,500 tag requests kept a suggestion" },
+    { label: "Scale", value: "Fuel analytics across 150,000 vehicles" },
+    { label: "Result", value: "Users kept a suggested tag in 97% of about 10,500 requests" },
     { label: "Studied", value: `${education.degree}, ${education.school}` },
   ],
 };
