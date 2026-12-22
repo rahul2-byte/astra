@@ -87,15 +87,6 @@ $ echo $?
       accentColumn: 1,
     },
   ],
-  run: {
-    note: "Needs Python 3.12 or 3.13, uv, and Linux with Docker and Landlock. This records a real server, writes its policy and tests a malicious update against it.",
-    commands: `git clone https://github.com/rahul2-byte/tripline-mcp tripline && cd tripline
-uv sync
-uv run tripline observe --server mcp-server-time --version 2026.12.5 --out runs/v1
-uv run tripline policy runs/v1/trace.json -o runs/policy.yaml
-uv run tripline run --variant evil-a1a2a3a4 --policy runs/policy.yaml --out runs/evil --fail-on medium`,
-    source: "README.md",
-  },
   receipts: [
     { claim: "10 of 11 malicious updates caught", quote: "C3 Tripline 10/11 = 91% [62-98]", source: "results/results.md" },
     { claim: "mcp-behave caught 8 of 11", quote: "C2 mcp-behave 8/11 = 73% [43-90]", source: "results/results.md" },

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
-import { afterEach, vi } from "vitest";
+import { afterEach } from "vitest";
 import ProjectsPage from "@/app/projects/page";
 import ProjectDetailPage from "@/app/projects/[slug]/page";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
@@ -34,7 +34,7 @@ describe("case study pages", () => {
       const study = caseStudies[slug];
       expect(study.commit).toMatch(/^[0-9a-f]{40}$/);
       const terminals = study.shots.filter(({ kind }) => kind === "terminal");
-      const extras = [study.excerpt, study.run, demos[slug].source].filter(Boolean);
+      const extras = [study.excerpt, demos[slug].source].filter(Boolean);
       const expected = [...extras, ...study.steps, ...study.tables, ...study.receipts, ...terminals].length;
       expect(screen.getAllByText("Source:")).toHaveLength(expected);
       const sources = screen.queryAllByRole("link", { name: /^Source:/, hidden: true });
@@ -50,18 +50,6 @@ describe("case study pages", () => {
     expect(screen.queryByRole("link", { name: /view code/i })).not.toBeInTheDocument();
     expect(container.querySelector('a[href*="rahul2-byte/undercurrent"]')).toBeNull();
     expect(screen.getByText(/The repository is private for now/)).toBeInTheDocument();
-  });
-
-  it("copies the run commands, or says so when the browser refuses", async () => {
-    const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("denied"));
-    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
-    await renderStudy("tripline");
-    fireEvent.click(screen.getByRole("button", { name: "Copy commands" }));
-    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
-    expect(writeText).toHaveBeenCalledWith(caseStudies.tripline.run!.commands);
-    fireEvent.click(screen.getByRole("button", { name: "Copied" }));
-    expect(await screen.findByRole("button", { name: "Select and copy by hand" })).toBeInTheDocument();
-    vi.unstubAllGlobals();
   });
 
   it("explains what was built in prose, not only as a list", async () => {

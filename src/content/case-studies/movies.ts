@@ -61,15 +61,6 @@ export const movies: CaseStudy = {
       source: "docs/wiki/06-evaluation-and-experiments.md",
     },
   ],
-  run: {
-    note: "The script installs the dependencies and checks the MovieLens data. Starting the service also needs a trained model bundle.",
-    commands: `git clone https://github.com/rahul2-byte/movie-recommendation-system && cd movie-recommendation-system
-./start.sh
-MODEL_BUNDLE_DIR="$PWD/backend/model_bundle/<bundle-id>" \\
-PYTHONPATH=backend uv run --frozen python -m uvicorn main:app \\
-  --host 0.0.0.0 --port 8080`,
-    source: "README.md",
-  },
   receipts: [
     { claim: "NDCG@10 of 0.281976 with LightGBM", quote: "LightGBM 0.281976 0.195100 0.213656", source: "docs/wiki/06-evaluation-and-experiments.md" },
     { claim: "57% better than popularity", quote: "NDCG@10 +0.102777 +57.38%", source: "docs/wiki/06-evaluation-and-experiments.md" },

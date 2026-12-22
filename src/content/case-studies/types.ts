@@ -28,7 +28,5 @@ export type CaseStudy = {
   excerpt?: Excerpt;
   shots: Shot[];
   tables: DetailTable[];
-  /** Left out for a project whose repository is private. */
-  run?: { note: string; commands: string; source: SourcePath };
   receipts: Receipt[];
 };

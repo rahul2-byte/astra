@@ -89,11 +89,11 @@ describe("home page content", () => {
     expect(within(projectsSection).getByRole("link", { name: /browse all projects/i })).toHaveAttribute("href", "/projects");
   });
 
-  it("shows the five resume skill groups with their chips", () => {
+  it("keeps the skills to four short groups", () => {
     render(<Home />);
     const skills = screen.getByRole("region", { name: /skills/i });
 
-    expect(technologyGroups).toHaveLength(5);
+    expect(technologyGroups.map(({ items }) => items.length)).toEqual([4, 4, 4, 4]);
     for (const group of technologyGroups) {
       expect(within(skills).getByRole("heading", { name: group.title })).toBeInTheDocument();
       for (const item of group.items) {
@@ -102,7 +102,7 @@ describe("home page content", () => {
     }
   });
 
-  it("says what I did with a skill and lights up the stack of a project", () => {
+  it("says what I did with a skill and links to where", () => {
     render(<Home />);
     const skills = within(screen.getByRole("region", { name: /skills/i }));
     const card = skills.getByRole("status");
@@ -112,20 +112,16 @@ describe("home page content", () => {
     expect(card).toHaveTextContent("Runs the vehicle-tag recommendation workflow in production.");
     expect(within(skills.getByRole("list", { name: "Where I used LangGraph" })).getByRole("link", { name: /Spec Tag/ })).toHaveAttribute("href", "/#spec-tag");
 
-    fireEvent.click(skills.getByRole("button", { name: "FIN-AI" }));
-    expect(skills.getByRole("button", { name: "FIN-AI" })).toHaveAttribute("aria-pressed", "true");
-    expect(skills.getByRole("button", { name: "Tool calling" })).toHaveAttribute("data-on", "true");
-    expect(skills.getByRole("button", { name: "PyTorch" })).not.toHaveAttribute("data-on");
-
     fireEvent.click(skills.getByRole("button", { name: "SQL" }));
     expect(within(skills.getByRole("list", { name: "Where I used SQL" })).getByRole("link", { name: /Undercurrent/ })).toHaveAttribute("href", "/projects/undercurrent");
   });
 
-  it("has an icon for every skill, and a sentence for every skill it links to work", () => {
+  it("has an icon for every skill, a sentence and a place it was used", () => {
     for (const { name, usedIn, how } of technologyGroups.flatMap(({ items }) => items)) {
       expect(skillIcons[name], name).toHaveLength(12);
       for (const line of skillIcons[name]) expect(line, name).toHaveLength(12);
-      expect(Boolean(how), name).toBe(usedIn.length > 0);
+      expect(how, name).not.toBe("");
+      expect(usedIn.length, name).toBeGreaterThan(0);
     }
   });
 

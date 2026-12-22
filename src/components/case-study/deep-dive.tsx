@@ -3,7 +3,6 @@ import Image from "next/image";
 import { DataTable, type DataTableCell } from "@/components/ui";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
 import type { CaseStudy, DetailTable, Excerpt, Shot, SourcePath } from "@/content/case-studies";
-import { CopyCommandsButton } from "./copy-commands-button";
 import styles from "./deep-dive.module.css";
 
 /** Where the files live: the repository at one fixed commit. A private repository has no address to link to. */
@@ -105,38 +104,25 @@ export function DetailTables({ tables, origin }: { tables: DetailTable[]; origin
 export function Receipt({ study, origin, title }: { study: CaseStudy; origin: Origin; title: string }) {
   const files = new Set(study.receipts.map(({ source }) => source)).size;
   return (
-    <div className={styles.checkIt}>
-      <div className={styles.receiptShadow}>
-        <div className={styles.receipt}>
-          <p className={styles.receiptHead}>{title}</p>
-          <ol aria-label={`${title}: claims and their sources`}>
-            {study.receipts.map(({ claim, quote, source }) => (
-              <li key={claim}>
-                <strong>{claim}</strong>
-                <q>{quote}</q>
-                <SourceLink source={source} origin={origin} />
-              </li>
-            ))}
-          </ol>
-          <p className={styles.receiptTotal}>
-            <span>{study.receipts.length} claims, {files} files</span>
-            {origin.repository
-              ? <a href={`${origin.repository}/tree/${origin.commit}`} target="_blank" rel="noopener noreferrer">commit {origin.commit.slice(0, 7)} <span aria-hidden="true">↗</span></a>
-              : <span>commit {origin.commit.slice(0, 7)}</span>}
-          </p>
-        </div>
+    <div className={styles.receiptShadow}>
+      <div className={styles.receipt}>
+        <p className={styles.receiptHead}>{title}</p>
+        <ol aria-label={`${title}: claims and their sources`}>
+          {study.receipts.map(({ claim, quote, source }) => (
+            <li key={claim}>
+              <strong>{claim}</strong>
+              <q>{quote}</q>
+              <SourceLink source={source} origin={origin} />
+            </li>
+          ))}
+        </ol>
+        <p className={styles.receiptTotal}>
+          <span>{study.receipts.length} claims, {files} files</span>
+          {origin.repository
+            ? <a href={`${origin.repository}/tree/${origin.commit}`} target="_blank" rel="noopener noreferrer">commit {origin.commit.slice(0, 7)} <span aria-hidden="true">↗</span></a>
+            : <span>commit {origin.commit.slice(0, 7)}</span>}
+        </p>
       </div>
-      {study.run ? (
-        <div className={styles.run}>
-          <h3 className={styles.blockTitle}>Run it yourself</h3>
-          <p>{study.run.note}</p>
-          <Transcript text={study.run.commands} label="Commands to run the project" />
-          <div className={styles.runFoot}>
-            <CopyCommandsButton commands={study.run.commands} />
-            <SourceLink source={study.run.source} origin={origin} />
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

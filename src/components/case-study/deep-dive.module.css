@@ -65,9 +65,7 @@
 
 /* The receipt: a strip of till paper with a zigzag end, above the commands. */
 .receiptIntro { max-width: 44rem; color: var(--ink-muted); line-height: 1.6; }
-.checkIt { display: grid; gap: 2.75rem; margin-top: 1.75rem; }
-@media (min-width: 1100px) { .checkIt:has(.run) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; } }
-.receiptShadow { filter: drop-shadow(5px 7px 0 var(--shade)); }
+.receiptShadow { max-width: 58rem; margin-top: 1.75rem; filter: drop-shadow(5px 7px 0 var(--shade)); }
 .receipt {
   --tooth: 8px;
   padding: 1.75rem clamp(1.125rem, 3vw, 1.75rem) calc(1.5rem + var(--tooth));
@@ -91,12 +89,5 @@
 .receipt .source { justify-self: start; }
 .receiptTotal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-top: 1rem; font-weight: 700; }
 .receiptTotal a { text-decoration: underline; text-underline-offset: 0.25em; }
-
-.run { min-width: 0; }
-.run > p { margin: 0.75rem 0 1.25rem; font-size: 1rem; line-height: 1.6; color: var(--muted-2); }
-.runFoot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; }
-.copy { min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--paper-last-accent); color: var(--paper-last); font: 600 0.875rem/1 var(--font-mono-stack); cursor: pointer; }
-.copy:active { translate: 1px 1px; }
-.copy:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
 
 @media (forced-colors: active) { .receipt { border: 1px solid CanvasText; } }

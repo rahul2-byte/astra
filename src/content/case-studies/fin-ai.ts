@@ -51,13 +51,6 @@ export const finAi: CaseStudy = {
       accentColumn: 1,
     },
   ],
-  run: {
-    note: "Needs uv and a model API key in the environment. The setup section of the README lists the variables.",
-    commands: `git clone https://github.com/rahul2-byte/financial-analyst-system && cd financial-analyst-system
-uv sync
-PYTHONPATH=backend uv run python -m finai --plain "Analyze RELIANCE.NS"`,
-    source: "README.md",
-  },
   receipts: [
     { claim: "143 of 150 runs finished", quote: "Terminal success 143/150 (95.3%)", source: "docs/evaluation.md" },
     { claim: "45.7 s median, 110.3 s p95", quote: "End-to-end latency 45.7 s p50, 110.3 s p95", source: "docs/evaluation.md" },

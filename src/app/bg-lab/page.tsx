@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { LabGridSwitcher } from "@/components/bg-grid/grid-switcher";
 import styles from "@/components/bg-grid/bg-grid.module.css";
 
@@ -7,7 +8,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** A drawing board for local work; visitors to the live site get the 404 page. */
 export default function BgLabPage() {
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className={styles.lab}>
       <LabGridSwitcher />

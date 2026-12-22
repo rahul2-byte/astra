@@ -60,15 +60,6 @@ export const docQa: CaseStudy = {
       accentColumn: 1,
     },
   ],
-  run: {
-    note: "Needs uv and an API key for a model. The search and its index run locally.",
-    commands: `git clone https://github.com/rahul2-byte/rag-document-chatbot.git && cd rag-document-chatbot
-uv sync
-cp .env.example .env    # then put your OPENROUTER_API_KEY in .env
-uv run python -m src.ingest
-uv run --env-file .env python -m src.app      # open http://127.0.0.1:7860`,
-    source: "README.md",
-  },
   receipts: [
     { claim: "10 of 10 questions passed", quote: "TOTAL: 10/10", source: "eval/results/latest.txt" },
     { claim: "8 of 8 answers cited an expected page", quote: "Answerable with correct citations: 8/8", source: "eval/results/latest.txt" },

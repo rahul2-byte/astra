@@ -64,14 +64,6 @@ export const lora: CaseStudy = {
       accentColumn: 1,
     },
   ],
-  run: {
-    note: "Needs Python 3.12 and uv. The first install downloads several GB of PyTorch and CUDA packages. The tests cover the layer, the injection and the checkpoints.",
-    commands: `git clone https://github.com/rahul2-byte/lora-reproduction && cd lora-reproduction
-UV_CACHE_DIR=.uv-cache uv sync --locked --python 3.12 --group dev
-UV_CACHE_DIR=.uv-cache uv run --locked pytest tests -q
-UV_CACHE_DIR=.uv-cache uv run --locked pipeline run --smoke --resume`,
-    source: "README.md",
-  },
   receipts: [
     { claim: "887,042 trained parameters", quote: "The rank-8 query/value configuration trained 887,042 parameters: 294,912", source: "docs/results.md" },
     { claim: "SST-2: 0.9281 against 0.9304", quote: "SST-2 Accuracy 0.7867 ± 0.0284 0.9304 ± 0.0024 0.9281 ± 0.0046", source: "docs/results.md" },
