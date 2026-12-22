@@ -15,7 +15,7 @@ const IN = 64;
 const HIDDEN = net.hidden;
 const OUT = 10;
 
-/** Handwritten digits from the held-out test set, never seen in training. */
+/** Handwritten digits from the held-out test split made in scripts/train-digit-net.py, so never seen in training. */
 export const SAMPLES = net.samples.map(({ label, rows }) => ({
   label,
   cells: Array.from({ length: GRID * GRID }, (_, i) => {

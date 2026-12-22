@@ -108,3 +108,7 @@
   color: #c9c9d1;
   line-height: 1.6;
 }
+
+/* The lab was drawn for a dark page, so it keeps one in either theme. */
+:global(body):has(.lab) { background: #0f1012; }
+.lab { color: #f2f2f3; }
