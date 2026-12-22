@@ -60,7 +60,7 @@ function BarChart({ tab }: { tab: Extract<ChartTab, { kind: "bars" }> }) {
               <span className={styles.barTrack}>
                 <span
                   className={bar.highlight ? `${styles.barFill} ${styles.barFillAccent}` : styles.barFill}
-                  style={{ width: `${Math.max(0.6, (bar.value / tab.max) * 100)}%` }}
+                  style={{ width: `${bar.value === 0 ? 0 : Math.max(0.6, (bar.value / tab.max) * 100)}%` }}
                 />
               </span>
               <span className={bar.highlight ? `${styles.barValue} ${styles.barValueAccent}` : styles.barValue}>{bar.display}</span>

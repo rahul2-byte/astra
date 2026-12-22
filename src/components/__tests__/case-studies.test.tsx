@@ -3,7 +3,9 @@ import { afterEach } from "vitest";
 import ProjectsPage from "@/app/projects/page";
 import ProjectDetailPage from "@/app/projects/[slug]/page";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
+import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
+import { ProjectVisual } from "@/components/projects/project-visual";
 import { showcase } from "@/content/showcase";
 
 afterEach(cleanup);
@@ -13,14 +15,29 @@ async function renderStudy(slug: string) {
 }
 
 describe("case study pages", () => {
-  it("renders all five sections with a table of contents on every case study", async () => {
+  it("renders every section, numbered in order, with a table of contents that points at each one", async () => {
     for (const { slug } of projects) {
       const { unmount } = await renderStudy(slug);
-      for (const label of ["Why", "What", "How it fits", "Evidence", "Limits"]) {
-        expect(screen.getByRole("heading", { name: new RegExp(label, "i") })).toBeInTheDocument();
-      }
-      const toc = screen.getByRole("navigation", { name: /table of contents/i });
-      expect(within(toc).getAllByRole("link")).toHaveLength(5);
+      const labels = ["Why", "What I built", "How it works", "See it", "Evidence", "Hard parts", "Limits", "Receipts"]
+        .filter((label) => label !== "See it" || caseStudies[slug].shots.length > 0);
+      const links = within(screen.getByRole("navigation", { name: /table of contents/i })).getAllByRole("link");
+      expect(links.map((link) => link.textContent)).toEqual(labels.map((label, i) => `0${i + 1} ${label}`));
+      for (const link of links) expect(document.querySelector(link.getAttribute("href")!)).toHaveRole("region");
+      unmount();
+    }
+  });
+
+  it("links every step, table, hard part and receipt to a file at one fixed commit", async () => {
+    for (const { slug, repository } of projects) {
+      const { unmount } = await renderStudy(slug);
+      const study = caseStudies[slug];
+      expect(study.commit).toMatch(/^[0-9a-f]{40}$/);
+      const terminals = study.shots.filter(({ kind }) => kind === "terminal");
+      const expected = [study.excerpt, study.run, ...study.steps, ...study.tables, ...study.hardParts, ...study.receipts, ...terminals].length;
+      const sources = screen.getAllByRole("link", { name: /^Source:/ });
+      expect(sources).toHaveLength(expected);
+      for (const link of sources) expect(link.getAttribute("href")).toMatch(new RegExp(`^${repository}/blob/${study.commit}/[\\w./-]+(#L\\d+-L\\d+)?$`));
+      for (const { claim } of study.receipts) expect(screen.getByText(claim)).toBeInTheDocument();
       unmount();
     }
   });
@@ -65,9 +82,11 @@ describe("case study pages", () => {
 
     expect(main.textContent).toContain("0.83–0.92 GiB");
     expect(main.textContent).toContain("0.83");
-    expect(main.textContent).not.toContain("592,130");
-    expect(screen.getByRole("cell", { name: /0\.6928 ± 0\.0086/ })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: /0\.9281 ± 0\.0046/ })).toBeInTheDocument();
+    // docs/results.md: 294,912 adapter values plus 592,130 for the classifier.
+    expect(294_912 + 592_130).toBe(887_042);
+    expect(main.textContent).toContain("592,130");
+    expect(screen.getAllByRole("cell", { name: "0.6928 ± 0.0086" })).toHaveLength(2);
+    expect(screen.getAllByRole("cell", { name: "0.9281 ± 0.0046" })).toHaveLength(2);
     expect(screen.getAllByText(/99\.29% fewer trainable values/i).length).toBeGreaterThan(0);
   });
 
@@ -118,16 +137,28 @@ describe("project showcase", () => {
     expect(showcase["movie-recommendation-system"].stats[0].value).toBe(`+${Math.round((lightgbm / popularity - 1) * 100)}%`);
 
     expect(row("fin-ai", "Terminal successes")[1]).toContain("143 / 150");
+    const caught = row("tripline", "Malicious updates caught").slice(1).map((cell) => Number(cell.split(" / ")[0]));
+    const alarms = row("tripline", "False alarms on real upgrades").slice(1).map((cell) => Number(cell.split(" / ")[0]));
+    expect(showcase.tripline.result).toBe(
+      `It caught ${caught[0]} of 11 malicious updates with ${alarms[0]} false alarm in 19 real upgrades. The closest existing tool caught ${caught[1]}, with ${alarms[1]} false alarms.`,
+    );
+    render(<ProjectVisual project={projects.find(({ slug }) => slug === "tripline")!} />);
+    expect(screen.getAllByText(/^\d+ \/ 11$/).map((el) => el.textContent)).toEqual(caught.map((n) => `${n} / 11`));
+
+    const questions = caseStudies["document-qa-chatbot"].tables[0].rows;
+    const refused = questions.filter(([, outcome]) => outcome === "Refused").length;
+    expect([questions.length - refused, refused].map(String)).toEqual(projects.find(({ slug }) => slug === "document-qa-chatbot")!.evidence!.rows.map((cells) => cells[2]));
+
     expect(row("fin-ai", "End-to-end p50 latency")[1]).toBe(showcase["fin-ai"].stats[2].value);
   });
 });
 
 describe("projects index", () => {
-  it("lists the three case studies and no smaller-experiments table", () => {
+  it("lists all five case studies and no smaller-experiments table", () => {
     render(<ProjectsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
-    expect(screen.getByText("Three case studies, each with its evaluation and its limits.")).toBeInTheDocument();
+    expect(screen.getByText(/^Five case studies\./)).toBeInTheDocument();
     expect(screen.queryByText(/smaller experiments/i)).not.toBeInTheDocument();
     const list = screen.getByRole("list", { name: /all projects/i });
     expect(list.querySelectorAll(":scope > li")).toHaveLength(projects.length);
@@ -152,8 +183,13 @@ describe("projects index", () => {
     expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
     expect(within(list).getByRole("link", { name: /live demo/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "LLM agents" }));
+    fireEvent.click(screen.getByRole("button", { name: "Document search" }));
     expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
+    expect(within(list).getByRole("heading", { name: "Document Q&A Chatbot" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "AI agents" }));
+    expect(list.querySelectorAll(":scope > li")).toHaveLength(2);
+    expect(within(list).getByRole("heading", { name: "Tripline" })).toBeInTheDocument();
     expect(within(list).getByRole("heading", { name: "FIN-AI" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "All" }));

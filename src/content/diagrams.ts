@@ -1,7 +1,7 @@
 /**
  * Diagram and chart data for each case study.
- * Every number is copied from the project's published evidence table, and every flow step
- * or decision restates wording that already appears in src/content/projects.ts.
+ * Every number is copied from the project's published evidence, and every flow step or decision
+ * restates something in src/content/projects.ts or src/content/case-studies/.
  */
 
 export type FlowNode = { label: string; detail: string };
@@ -25,6 +25,88 @@ export type ProjectDiagrams = {
 };
 
 export const diagrams: Record<string, ProjectDiagrams> = {
+  tripline: {
+    flows: [
+      {
+        title: "From a trusted version to a checked update",
+        intro: "Select a step to see what it does. The last step has two possible outcomes.",
+        stages: [
+          { nodes: [{ label: "Trusted version", detail: "The server version you already use, taken from npm or PyPI. Its install scripts never run." }] },
+          { nodes: [{ label: "Record", detail: "It runs once in a sealed Docker container while strace and a fake network record what it does." }] },
+          { nodes: [{ label: "Policy", detail: "The recording becomes a policy file: allowed files, programs, hosts, ports and variables." }] },
+          { nodes: [{ label: "Run the update", detail: "The new version runs under the old version’s policy, with fake secrets planted for it to find." }] },
+          { nodes: [{ label: "Compare", detail: "New behaviour is ranked by severity, with evidence and whether it was blocked." }] },
+          {
+            caption: "Outcome",
+            nodes: [
+              { label: "Nothing new", detail: "The update does what the old version did. The command exits with 0." },
+              { label: "Stop and look", detail: "Something of medium severity or higher turned up. The command exits with 1, so a build can stop." },
+            ],
+          },
+        ],
+      },
+    ],
+    tabs: [
+      {
+        id: "caught",
+        label: "Caught",
+        kind: "bars",
+        heading: "Malicious updates caught, out of 11",
+        max: 11,
+        groups: [
+          {
+            bars: [
+              { label: "Tripline", value: 10, display: "10 / 11", highlight: true },
+              { label: "mcp-behave", value: 8, display: "8 / 11" },
+              { label: "Pinning", value: 1, display: "1 / 11" },
+              { label: "No defence", value: 0, display: "0 / 11" },
+            ],
+          },
+        ],
+        note: "Pinning means warning when a tool’s description changes. mcp-behave is the closest existing tool.",
+      },
+      {
+        id: "false-alarms",
+        label: "False alarms",
+        kind: "bars",
+        heading: "Harmless real upgrades flagged by mistake, out of 19. Lower is better.",
+        max: 19,
+        groups: [
+          {
+            bars: [
+              { label: "Tripline", value: 1, display: "1 / 19", highlight: true },
+              { label: "mcp-behave", value: 3, display: "3 / 19" },
+              { label: "Pinning", value: 5, display: "5 / 19" },
+            ],
+          },
+        ],
+        note: "The one false alarm was an upgrade of mcp-server-fetch that started Python in a new way.",
+      },
+      {
+        id: "secrets",
+        label: "Secrets leaked",
+        kind: "bars",
+        heading: "Fake secrets that got out, over 33 runs of the malicious updates",
+        max: 18,
+        groups: [
+          {
+            bars: [
+              { label: "Tripline", value: 0, display: "0", highlight: true },
+              { label: "No defence", value: 18, display: "18" },
+            ],
+          },
+        ],
+        note: "With no defence, all 18 attempts to send a fake secret out succeeded.",
+      },
+    ],
+    decisions: [
+      { title: "Compare behaviour, not descriptions", detail: "The postmark-mcp attack changed what the code did and left its description alone, so Tripline looks at what a server does." },
+      { title: "Let the kernel do the blocking", detail: "The server is untrusted, so the limits sit outside it, in Linux Landlock and a closed network." },
+      { title: "Learn the policy, don’t write it", detail: "Nobody writes a file-by-file policy by hand. It comes from a recording, and stays short enough to read: 25 rules in the middle case." },
+      { title: "Fix the alarm rule first", detail: "What counts as an alarm was written down before any results existed, so it couldn’t be adjusted to look better." },
+    ],
+  },
+
   "fin-ai": {
     flows: [
       {
@@ -214,7 +296,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
     decisions: [
       { title: "Same settings for every method", detail: "All methods used three epochs and the same learning rate." },
       { title: "Only adapters are trained", detail: "Base weights stay frozen; adapters sit on the query and value projections." },
-      { title: "Reports come from saved artifacts", detail: "Reports come from saved run artifacts." },
+      { title: "Reports come from saved artifacts", detail: "Tables and figures are rebuilt from the files each run saved, and each run’s settings are saved with it." },
       { title: "Weak results are reported", detail: "LoRA's MRPC scores are weak and its predictions skewed positive, so F1 alone would overstate performance. Accuracy is shown alongside it." },
     ],
   },
@@ -337,6 +419,70 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       { title: "One immutable bundle", detail: "Models, indexes, and feature data ship together in one immutable bundle." },
       { title: "Mood labels are not ranking signals", detail: "The interface shows mood labels, but they do not affect ranking yet. Recommendations use only the selected films." },
       { title: "The ranker cannot add what retrieval missed", detail: "Reranking only reorders the shortlist, so a film the retrieval stage missed cannot be surfaced." },
+    ],
+  },
+
+  "document-qa-chatbot": {
+    flows: [
+      {
+        title: "From a question to a cited answer",
+        intro: "Select a step to see what it does. Two searches run for every question.",
+        stages: [
+          { nodes: [{ label: "Question", detail: "A follow-up is first rewritten so it makes sense alone. Greetings and obvious prompt injections get a built-in reply and never reach the model." }] },
+          {
+            caption: "Two searches",
+            nodes: [
+              { label: "Keyword search", detail: "BM25 finds exact terms, such as the category code RC.RP." },
+              { label: "Meaning search", detail: "Embeddings in a FAISS index find passages that say the same thing in other words." },
+            ],
+          },
+          { nodes: [{ label: "Merge", detail: "The lists are merged by position. The best 8 passages go on, or 4 for a brief answer." }] },
+          { nodes: [{ label: "Write", detail: "The model answers from those passages only and cites a file and page." }] },
+          { nodes: [{ label: "Check citations", detail: "Code compares each citation with the passages retrieved and removes any that don’t match." }] },
+          {
+            caption: "Outcome",
+            nodes: [
+              { label: "Cited answer", detail: "At least one citation is valid. Each one opens the PDF at that page." },
+              { label: "Refusal", detail: "No valid citation, or nothing found: it says it couldn’t find this in the documents." },
+            ],
+          },
+        ],
+      },
+    ],
+    tabs: [
+      {
+        id: "questions",
+        label: "Questions",
+        kind: "units",
+        heading: "10 of 10 evaluation questions passed",
+        total: 10,
+        filled: 10,
+        filledLabel: "Passed",
+        restLabel: "Failed",
+        note: "8 answers cited an expected page and 2 trap questions were refused. One run, ten questions.",
+      },
+      {
+        id: "first-token",
+        label: "First word",
+        kind: "bars",
+        heading: "Time to the first word, seconds (each bar ends at the top of the range)",
+        max: 4,
+        groups: [
+          {
+            bars: [
+              { label: "Now", value: 1.3, display: "1.2–1.3 s", highlight: true },
+              { label: "Before", value: 3.9, display: "3.4–3.9 s" },
+            ],
+          },
+        ],
+        note: "The difference is the model’s silent reasoning step, which is now off by default.",
+      },
+    ],
+    decisions: [
+      { title: "Two searches are better than one", detail: "Meaning-based search is weak on codes and exact names. Keyword search is weak on paraphrases. Together they cover both." },
+      { title: "Refuse rather than guess", detail: "A missing answer costs a minute. A confident wrong one can cost far more." },
+      { title: "No agent framework", detail: "The pipeline is a few hundred lines of plain Python, so every step can be read and tested." },
+      { title: "The model can be swapped", detail: "It sits behind one function that works with OpenRouter, Anthropic or OpenAI." },
     ],
   },
 };

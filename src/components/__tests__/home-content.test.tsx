@@ -84,7 +84,7 @@ describe("home page content", () => {
     }
     expect(within(projectsSection).getByText("143/150")).toBeInTheDocument();
     expect(within(projectsSection).getByText("99.29%")).toBeInTheDocument();
-    expect(within(projectsSection).getByText("+57%")).toBeInTheDocument();
+    expect(within(projectsSection).getByText(/rose 57% over a popularity baseline/)).toBeInTheDocument();
     expect(within(projectsSection).getByRole("link", { name: /live demo/i })).toHaveAttribute("href", projects.find(({ liveDemo }) => liveDemo)?.liveDemo);
     expect(within(projectsSection).getByRole("link", { name: /browse all projects/i })).toHaveAttribute("href", "/projects");
   });

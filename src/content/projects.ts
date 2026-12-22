@@ -10,8 +10,8 @@ export type Project = {
   number: string;
   title: string;
   category: string;
-  /** Index-page filter group: "LLM agents" | "Fine-tuning" | "Recommenders". */
-  group: string;
+  /** Index-page filter group. */
+  group: "AI agents" | "Document search" | "Fine-tuning" | "Recommenders";
   summary: string;
   role: string;
   tools: string[];
@@ -19,13 +19,14 @@ export type Project = {
   evidenceLink: string;
   evidenceLabel: string;
   liveDemo?: string;
+  /** A page or video that shows the project, when there is no app to try. */
+  showcaseLink?: { href: string; label: string };
   problem: string;
   approach: string[];
   /** "What I built" rows for the case-study key/value list; values restate the facts. */
   what: { label: string; value: string }[];
   workflow: { title: string; detail: string }[];
   evidence?: EvidenceTable;
-  resultFigure?: { src: string; alt: string; caption: string; width: number; height: number };
   limitation: string;
   /** Pixel word shown on the project's art panel. */
   artWord: string;
@@ -37,13 +38,68 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "fin-ai",
+    slug: "tripline",
     number: "01",
+    title: "Tripline",
+    category: "AI agent security · developer tools",
+    group: "AI agents",
+    summary:
+      "Checks an update to an AI agent’s tools before the agent trusts it. It records what the trusted version does, turns that into a policy, and runs the update inside it.",
+    role: "Sandbox, policy engine and benchmark",
+    tools: ["Python", "C", "MCP", "Docker", "Landlock", "strace", "pytest"],
+    repository: "https://github.com/rahul2-byte/tripline-mcp",
+    evidenceLink: "https://github.com/rahul2-byte/tripline-mcp/blob/main/results/results.md",
+    evidenceLabel: "Read the benchmark",
+    showcaseLink: { href: "https://rahul2-byte.github.io/tripline-mcp/", label: "Watch the demo ↗" },
+    problem:
+      "Coding agents get their tools from MCP servers: small programs that read files, run commands and call the web for the agent. They update like any other package, and one bad update can read your keys and send them away.",
+    approach: [
+      "Tripline runs the version you already trust in a sandbox and records every file, program and connection it uses. That record becomes a short policy file you can read.",
+      "The update then runs under that policy. Anything new is blocked and listed, worst first. It works on any npm or PyPI package.",
+      "To see whether it helps, I built a benchmark: 10 real servers, 19 real upgrades and 11 malicious updates, compared with two existing approaches and with no defence at all.",
+    ],
+    what: [
+      { label: "Recorder", value: "docker · strace" },
+      { label: "Policy", value: "same behaviour, same bytes" },
+      { label: "Enforcement", value: "linux landlock" },
+      { label: "Live guard", value: "hook · wrap · ui" },
+      { label: "Benchmark", value: "10 servers · 3 seeds" },
+    ],
+    workflow: [
+      { title: "Observe", detail: "Record the trusted version in a sandbox." },
+      { title: "Write a policy", detail: "Turn the record into a least-privilege policy." },
+      { title: "Run the update", detail: "Run the new version under the old version’s policy." },
+      { title: "Compare", detail: "Rank what changed and what was blocked." },
+    ],
+    evidence: {
+      caption: "The benchmark: 11 malicious updates and 19 real, harmless upgrades of 10 public servers.",
+      headings: ["Measure", "Tripline", "mcp-behave", "Description pinning"],
+      rows: [
+        ["Malicious updates caught", "10 / 11", "8 / 11", "1 / 11"],
+        ["95% range, updates caught", "62–98%", "43–90%", "2–38%"],
+        ["False alarms on real upgrades", "1 / 19", "3 / 19", "5 / 19"],
+        ["95% range, false alarms", "1–25%", "6–38%", "12–49%"],
+      ],
+      note: "An alarm is any finding of medium severity or higher, a rule fixed before the results were produced. Counting low-severity notes too, Tripline reported something on 7 of the 19 harmless upgrades.",
+    },
+    artWord: "TRIPLINE",
+    headline: [
+      { label: "Malicious updates caught", value: "10 / 11" },
+      { label: "False alarms", value: "1 / 19" },
+      { label: "Fake secrets leaked", value: "0 / 18" },
+    ],
+    cardMetric: { value: "10/11", label: "malicious updates caught" },
+    limitation:
+      "Tripline only knows what it saw. An update that waits for a certain date got past it, and so would any attack the test calls don’t trigger. It is a strong filter, not proof that an update is safe.",
+  },
+  {
+    slug: "fin-ai",
+    number: "02",
     title: "FIN-AI",
     category: "Financial research · applied AI",
-    group: "LLM agents",
+    group: "AI agents",
     summary:
-      "A CLI-first NSE/BSE financial research agent with deterministic lookup routes, bounded LLM tool execution, fail-closed evidence checks, and replayable evaluation.",
+      "A research agent for Indian stocks that runs in the terminal. The model picks the tools and writes the report. Code does the maths and checks every number before you see it.",
     role: "CLI and research workflow",
     tools: ["Python", "TypeScript", "Ink", "FastAPI", "TA-Lib", "YFinance", "Upstox", "TinyFish"],
     repository: "https://github.com/rahul2-byte/financial-analyst-system",
@@ -52,9 +108,9 @@ export const projects: Project[] = [
     problem:
       "Stock research combines prices, company data, news, calculations, and model-written summaries. I built FIN-AI to keep sources visible so a polished report cannot hide missing evidence.",
     approach: [
-      "The CLI uses deterministic lookup routes and bounded LLM tool execution across nine schema-defined tools. Financial calculations run in Python, not as LLM-generated arithmetic.",
-      "Fail-closed publication checks reject reports with missing citations, unsupported major claims, or numeric facts without verified data; failed checks return limited-evidence results.",
-      "A 150-case live/replay evaluation uses provider snapshots and transcripts to inspect tool decisions and replay failures without live provider calls.",
+      "You ask about an NSE or BSE stock in the terminal. Simple lookups follow fixed rules. For a full report, a language model chooses from nine tools within set limits, and Python does all the calculations.",
+      "Before a report is shown, code looks for missing citations, unsupported claims and numbers with no verified source. If the problems can’t be fixed, you get a plain summary of the evidence instead.",
+      "I tested it on 150 cases. The data behind each one is saved, so a failed case can be replayed later without calling the live services.",
     ],
     what: [
       { label: "Lookup routes", value: "deterministic" },
@@ -91,7 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lora-reproduction",
-    number: "02",
+    number: "03",
     title: "LoRA Reproduction",
     category: "Parameter-efficient fine-tuning · research engineering",
     group: "Fine-tuning",
@@ -103,10 +159,10 @@ export const projects: Project[] = [
     evidenceLink: "https://github.com/rahul2-byte/lora-reproduction/blob/main/docs/results.md",
     evidenceLabel: "Read the results",
     problem:
-      "Parameter count alone does not show task performance. I implemented LoRA for RoBERTa and compared it with full fine-tuning and a classifier-head baseline on MRPC and SST-2.",
+      "Fine-tuning a language model normally means updating every weight and saving a full copy for each task. LoRA promises to do it with under 1% of the weights.",
     approach: [
-      "I implemented custom PyTorch LoRA adapters for RoBERTa query/value projections, with frozen base weights, rank/alpha scaling, adapter dropout, paper-style initialization, safe module injection, and merged-inference export. Tests validate forward parity with PEFT.",
-      "The reproducible 27-run GLUE study includes 18 core MRPC/SST-2 runs across three seeds, one PEFT reference run, and eight rank, scaling, and module-placement ablations. Reports come from saved run artifacts.",
+      "I wrote the LoRA layer in PyTorch and added it to RoBERTa’s query and value layers, with the original weights frozen. Tests check it against Hugging Face’s PEFT library, and it can be merged back into the model for use.",
+      "Then I ran 27 experiments: 18 compare three training methods on two tasks with three seeds each, one repeats a run with PEFT, and eight change the rank, the scaling or which layers get an adapter.",
     ],
     what: [
       { label: "Custom LoRA adapters", value: "q/v projections" },
@@ -120,13 +176,6 @@ export const projects: Project[] = [
       { title: "Record the costs", detail: "Track scores, trainable parameters, GPU memory, run time, and artifact size." },
       { title: "Review the results", detail: "Check the saved adapters and report the weak MRPC scores." },
     ],
-    resultFigure: {
-      src: "/images/projects/lora-efficiency.png",
-      alt: "Scatter plots compare trainable parameter counts and rerun times for head-only training, custom LoRA, and full fine-tuning on MRPC and SST-2.",
-      caption: "Rerun time versus trainable parameter count on MRPC and SST-2.",
-      width: 1440,
-      height: 592,
-    },
     evidence: {
       caption: "Mean ± sample standard deviation across three seeds on GLUE validation sets, which were not used for tuning.",
       headings: ["Measure", "Custom LoRA", "Full fine-tuning", "Context"],
@@ -152,7 +201,7 @@ export const projects: Project[] = [
   },
   {
     slug: "movie-recommendation-system",
-    number: "03",
+    number: "04",
     title: "Movie Recommendation System",
     category: "Recommendation systems · full-stack ML",
     group: "Recommenders",
@@ -204,6 +253,59 @@ export const projects: Project[] = [
     cardMetric: { value: "0.281976", label: "NDCG@10 · LightGBM" },
     limitation:
       "These are offline ranking metrics, not evidence that people liked the recommendations. The latency test covered 50 warm local requests; it does not capture Lambda cold starts, API Gateway, production throughput, or real usage. The ranker also cannot surface a film the retrieval stage missed.",
+  },
+  {
+    slug: "document-qa-chatbot",
+    number: "05",
+    title: "Document Q&A Chatbot",
+    category: "Retrieval-augmented generation · full-stack AI",
+    group: "Document search",
+    summary:
+      "Ask questions about your own documents. Every answer cites the page it came from, code checks each citation, and it refuses when the answer isn’t there.",
+    role: "Retrieval, answer checks and web app",
+    tools: ["Python", "FAISS", "BM25", "Sentence Transformers", "FastAPI", "JavaScript", "pytest"],
+    repository: "https://github.com/rahul2-byte/rag-document-chatbot",
+    evidenceLink: "https://github.com/rahul2-byte/rag-document-chatbot/blob/main/eval/results/latest.txt",
+    evidenceLabel: "Read the evaluation",
+    showcaseLink: { href: "https://github.com/rahul2-byte/rag-document-chatbot/blob/main/docs/demo.mp4", label: "Watch the demo ↗" },
+    problem:
+      "A chatbot that answers from documents is only useful if you can trust where the answer came from. A wrong page number is worse than none, because it looks checked.",
+    approach: [
+      "Each question runs a keyword search and a meaning-based search over the documents. The model sees only the best passages and must cite a file and page for what it says.",
+      "Code then compares every citation with the passages that were retrieved. Made-up ones are removed, and an answer with none left is refused.",
+      "It is two small web apps: a chat for readers, and a console where the owner manages documents. There is no agent framework, only a few hundred lines of Python you can read end to end.",
+    ],
+    what: [
+      { label: "Search", value: "bm25 + faiss, fused" },
+      { label: "Citations", value: "checked in code" },
+      { label: "No answer found", value: "refuses" },
+      { label: "Chat", value: "streams, with page links" },
+      { label: "Owner console", value: "upload · rebuild · review" },
+    ],
+    workflow: [
+      { title: "Add documents", detail: "Upload PDF, text or Markdown files." },
+      { title: "Search", detail: "Find passages by keyword and by meaning." },
+      { title: "Answer", detail: "Write an answer from those passages only." },
+      { title: "Check", detail: "Compare every citation with what was retrieved." },
+    ],
+    evidence: {
+      caption: "One run of the evaluation on 11 November 2026: ten questions about three public NIST documents.",
+      headings: ["Question type", "Asked", "Passed"],
+      rows: [
+        ["Answer is in the documents", "8", "8"],
+        ["Answer is not in the documents", "2", "2"],
+      ],
+      note: "To pass, an answer has to cite a page I marked as correct beforehand. For the other two, the only pass is a refusal.",
+    },
+    artWord: "DOC Q&A",
+    headline: [
+      { label: "Questions passed", value: "10 / 10" },
+      { label: "Correct refusals", value: "2 / 2" },
+      { label: "Unit tests", value: "209" },
+    ],
+    cardMetric: { value: "10/10", label: "evaluation questions passed" },
+    limitation:
+      "This is a local demo with a very small evaluation. Passing ten questions shows that the pieces work together, not how it would do on a large or messy set of documents.",
   },
 ];
 

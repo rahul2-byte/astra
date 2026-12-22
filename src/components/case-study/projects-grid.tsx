@@ -6,7 +6,7 @@ import spreads from "@/components/projects/projects.module.css";
 import { projects } from "@/content/projects";
 import styles from "./case-study.module.css";
 
-const FILTERS = ["All", "LLM agents", "Fine-tuning", "Recommenders"];
+const FILTERS = ["All", "AI agents", "Document search", "Fine-tuning", "Recommenders"];
 
 /** Filter chips + the project spreads for the /projects index. */
 export function ProjectsGrid() {

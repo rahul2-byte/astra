@@ -40,6 +40,12 @@
   --note-3: #ffd3da;
   --note-4: #ffffff;
 
+  /* Till receipt: near-white in both themes, a little dimmer in the dark. */
+  --receipt: #fff7dc;
+  --receipt-ink: #26302a;
+  --receipt-link: #006f30;
+  --receipt-rule: #a39a78;
+
   --radius-sm: 0px;
   --radius: 0px;
   --radius-lg: 0px;
@@ -109,6 +115,10 @@
   --note-2: #46390d;
   --note-3: #511f2b;
   --note-4: #212925;
+  --receipt: #dfe3d6;
+  --receipt-ink: #161d19;
+  --receipt-link: #005224;
+  --receipt-rule: #7c897f;
 }
 
 @media (min-width: 768px) { :root { --gutter: 1.5rem; --header-h: 3.75rem; } }

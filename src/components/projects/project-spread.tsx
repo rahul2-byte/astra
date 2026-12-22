@@ -41,14 +41,42 @@ export function ProjectSpread({ project, level = 3 }: { project: Project; level?
         <div className={styles.tools} role="group" aria-label={`${project.title} tools`}>
           {project.tools.map((tool) => <Chip key={tool}>{tool}</Chip>)}
         </div>
-        <div className={styles.links}>
-          <Button href={`/projects/${project.slug}`} variant="primary" size="sm" label={`Read ${project.title} case study`}>Read case study →</Button>
-          <Button href={project.repository} variant="secondary" size="sm" external label={`View ${project.title} repository on GitHub`}>Code ↗</Button>
-          {project.liveDemo ? (
-            <Button href={project.liveDemo} variant="secondary" size="sm" external label={`Open the ${project.title} live demo`}>Live demo ↗</Button>
-          ) : null}
-        </div>
+        <ProjectLinks project={project} />
       </div>
+    </li>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <div className={styles.links}>
+      <Button href={`/projects/${project.slug}`} variant="primary" size="sm" label={`Read ${project.title} case study`}>Read case study →</Button>
+      <Button href={project.repository} variant="secondary" size="sm" external label={`View ${project.title} repository on GitHub`}>Code ↗</Button>
+      {project.liveDemo ? (
+        <Button href={project.liveDemo} variant="secondary" size="sm" external label={`Open the ${project.title} live demo`}>Live demo ↗</Button>
+      ) : null}
+      {project.showcaseLink ? (
+        <Button href={project.showcaseLink.href} variant="secondary" size="sm" external label={`${project.title}: ${project.showcaseLink.label.replace(" ↗", "")}`}>{project.showcaseLink.label}</Button>
+      ) : null}
+    </div>
+  );
+}
+
+/** The short form of a project, for the home page. */
+export function ProjectCard({ project }: { project: Project }) {
+  const { tagline, result } = showcase[project.slug];
+  return (
+    <li className={`sheet ${styles.card}`}>
+      <span className={`tape ${styles.tape}`} aria-hidden="true" />
+      <PixelSprite art={stickerFor[project.slug]} scale={4} sticker className={styles.sticker} />
+      <div className={styles.lead}>
+        <h4 className={styles.title}>
+          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+        </h4>
+        <p className={styles.tagline}>{tagline}</p>
+      </div>
+      <p className={styles.cardResult}>{result}</p>
+      <ProjectLinks project={project} />
     </li>
   );
 }

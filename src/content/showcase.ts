@@ -1,6 +1,6 @@
 /**
  * The short, recruiter-facing version of each project. Every fact comes from projects.ts or the
- * project's own repository docs (README, docs/evaluation.md, docs/results.md, docs/wiki).
+ * project's own repository, with the exact lines listed in case-studies/.
  */
 export type Showcase = {
   /** What it is, in one plain sentence. */
@@ -13,6 +13,19 @@ export type Showcase = {
 };
 
 export const showcase: Record<string, Showcase> = {
+  tripline: {
+    tagline: "A tripwire for AI agents: it catches a tool update that starts behaving badly.",
+    problem: "A trusted agent tool can turn malicious in one update, and its description still looks the same.",
+    built:
+      "A sandbox that records what the trusted version does, turns it into a policy and holds the update to it. Plus a benchmark of 10 real servers to test the idea.",
+    result: "It caught 10 of 11 malicious updates with 1 false alarm in 19 real upgrades. The closest existing tool caught 8, with 3 false alarms.",
+    stats: [
+      { value: "10/11", label: "malicious updates caught" },
+      { value: "1/19", label: "false alarms on real upgrades" },
+      { value: "0/18", label: "fake secrets leaked" },
+    ],
+    visualCaption: "Each bug is one malicious update from the benchmark. The ones in green boxes were caught.",
+  },
   "fin-ai": {
     tagline: "A research agent for Indian stocks that cites its sources, or tells you it can’t.",
     problem: "A polished AI report can hide missing evidence.",
@@ -51,5 +64,18 @@ export const showcase: Record<string, Showcase> = {
       { value: "26.7 ms", label: "median model time, local" },
     ],
     visualCaption: "How a request narrows the catalog. Squares are not to scale.",
+  },
+  "document-qa-chatbot": {
+    tagline: "Ask your documents. Get the answer with its page number, or an honest “not in here”.",
+    problem: "Chatbots answer questions about a document even when the document doesn’t say.",
+    built:
+      "Two searches merged into one, a model that sees only the passages found, and a check in code that every cited page was really retrieved. No agent framework.",
+    result: "All 10 evaluation questions passed: 8 answers cited an expected page, and 2 trap questions were refused. It is a small test on three documents.",
+    stats: [
+      { value: "10/10", label: "evaluation questions passed" },
+      { value: "1.2–1.3 s", label: "to the first word" },
+      { value: "209", label: "unit tests" },
+    ],
+    visualCaption: "A real answer. Each small number links to a page in the PDF.",
   },
 };

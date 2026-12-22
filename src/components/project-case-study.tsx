@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   Button,
@@ -9,8 +10,8 @@ import {
   SectionHeading,
   StatStrip,
   type DataTableCell,
-  type StatItem,
 } from "@/components/ui";
+import { CodeExcerpt, DetailTables, HardParts, Receipt, Shots, Steps } from "@/components/case-study/deep-dive";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
 import { ProjectChart } from "@/components/project-chart";
 import { ProjectFlowchart } from "@/components/project-flowchart";
@@ -18,58 +19,51 @@ import { ProjectVisual } from "@/components/projects/project-visual";
 import { Toc, type TocSection } from "@/components/case-study/toc";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { stickerFor } from "@/content/art";
+import { caseStudies } from "@/content/case-studies";
 import { diagrams } from "@/content/diagrams";
 import type { Project } from "@/content/projects";
 import styles from "@/components/case-study/case-study.module.css";
+import deep from "@/components/case-study/deep-dive.module.css";
 
-/** Headline stats, copied from each project's evidence table in src/content/projects.ts. */
-const STATS: Record<string, StatItem[]> = {
-  "fin-ai": [
-    { value: "143/150", label: "terminal success", accent: true },
-    { value: "45.7 s", label: "p50 latency" },
-    { value: "110.3 s", label: "p95 latency" },
-    { value: "9", label: "schema-defined tools" },
-  ],
-  "lora-reproduction": [
-    { value: "99.29%", label: "fewer trainable params", accent: true },
-    { value: "3.57 MB", label: "task artifact vs 498.7 MB full fine-tuning" },
-    { value: "0.83–0.92 GiB", label: "peak GPU memory" },
-    { value: "27", label: "runs in the study" },
-  ],
-  "movie-recommendation-system": [
-    { value: "0.281976", label: "NDCG@10 · LightGBM", accent: true },
-    { value: "4", label: "retrievers fused" },
-    { value: "26.70 ms", label: "p50 latency in-process" },
-    { value: "32.02 ms", label: "p50 latency over HTTP" },
-  ],
+const SECTIONS = {
+  why: "Why",
+  what: "What I built",
+  how: "How it works",
+  "see-it": "See it",
+  evidence: "Evidence",
+  "hard-parts": "Hard parts",
+  limits: "Limits",
+  receipts: "Receipts",
 };
+type SectionKey = keyof typeof SECTIONS;
 
-/** Evidence-table column highlighted in green: the project's own method. */
-const ACCENT_COLUMN: Record<string, number> = {
-  "fin-ai": 1,
-  "lora-reproduction": 1,
-  "movie-recommendation-system": 3,
-};
+function caseStudySections(slug: string, hasShots: boolean) {
+  return (Object.keys(SECTIONS) as SectionKey[])
+    .filter((key) => key !== "see-it" || hasShots)
+    .map((key, i) => ({ key, id: `${slug}-${key}`, num: String(i + 1).padStart(2, "0"), label: SECTIONS[key] }));
+}
 
-function caseStudySections(slug: string): TocSection[] {
-  return [
-    { id: `${slug}-why`, num: "01", label: "Why" },
-    { id: `${slug}-what`, num: "02", label: "What" },
-    { id: `${slug}-how`, num: "03", label: "How it fits" },
-    { id: `${slug}-evidence`, num: "04", label: "Evidence" },
-    { id: `${slug}-limits`, num: "05", label: "Limits" },
-  ];
+function Section({ section, children }: { section: TocSection; children: ReactNode }) {
+  const titleId = `${section.id}-title`;
+  return (
+    <section className={styles.section} id={section.id} aria-labelledby={titleId}>
+      <SectionHeading index={section.num} title={section.label} id={titleId} copyLinkId={section.id} />
+      {children}
+    </section>
+  );
 }
 
 export function ProjectCaseStudy({ project, nextProject }: { project: Project; nextProject: Project }) {
   const titleId = `${project.slug}-title`;
   const hintId = `${project.slug}-evidence-scroll-hint`;
   const visuals = diagrams[project.slug];
-  const sections = caseStudySections(project.slug);
+  const study = caseStudies[project.slug];
+  const origin = { repository: project.repository, commit: study.commit };
+  const sections = caseStudySections(project.slug, study.shots.length > 0);
+  const section = (key: SectionKey) => sections.find((item) => item.key === key)!;
   const evidence = project.evidence;
-  const accentColumn = ACCENT_COLUMN[project.slug] ?? -1;
   const evidenceRows: DataTableCell[][] | undefined = evidence?.rows.map((row) =>
-    row.map((cell, index) => (index === accentColumn ? { text: cell, accent: true } : cell)),
+    row.map((cell, index) => (index === study.accentColumn ? { text: cell, accent: true } : cell)),
   );
 
   return (
@@ -95,6 +89,9 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
                 {project.liveDemo ? (
                   <Button href={project.liveDemo} external variant="secondary">Try live demo ↗</Button>
                 ) : null}
+                {project.showcaseLink ? (
+                  <Button href={project.showcaseLink.href} external variant="secondary">{project.showcaseLink.label}</Button>
+                ) : null}
               </div>
             </div>
             <PixelSprite art={stickerFor[project.slug]} scale={12} sticker className={styles.heroSticker} />
@@ -103,46 +100,47 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
             </div>
           </header>
 
-          <StatStrip items={STATS[project.slug] ?? []} />
+          <StatStrip items={study.stats} />
 
-          <section className={styles.section} id={sections[0].id} aria-labelledby={`${sections[0].id}-title`}>
-            <SectionHeading index="01" title="Why" id={`${sections[0].id}-title`} copyLinkId={sections[0].id} />
+          <Section section={section("why")}>
             <p className={styles.prose}>{project.problem}</p>
-          </section>
+            {study.background.map((paragraph) => <p className={styles.prose} key={paragraph}>{paragraph}</p>)}
+          </Section>
 
-          <section className={styles.section} id={sections[1].id} aria-labelledby={`${sections[1].id}-title`}>
-            <SectionHeading index="02" title="What" id={`${sections[1].id}-title`} copyLinkId={sections[1].id} />
-            {project.approach.map((paragraph) => (
-              <p className={styles.prose} key={paragraph}>{paragraph}</p>
-            ))}
+          <Section section={section("what")}>
+            {project.approach.map((paragraph) => <p className={styles.prose} key={paragraph}>{paragraph}</p>)}
             <div style={{ marginTop: "2rem" }}>
               <KeyValueList rows={project.what} />
             </div>
-          </section>
+          </Section>
 
-          <section className={styles.section} id={sections[2].id} aria-labelledby={`${sections[2].id}-title`}>
-            <SectionHeading index="03" title="How it fits" id={`${sections[2].id}-title`} copyLinkId={sections[2].id} />
-            {visuals.flows.map((flow) => (
-              <ProjectFlowchart key={flow.title} flow={flow} />
-            ))}
-            <h3 className={styles.subTitle}>Design decisions</h3>
+          <Section section={section("how")}>
+            {visuals.flows.map((flow) => <ProjectFlowchart key={flow.title} flow={flow} />)}
+            <h3 className={`${deep.blockTitle} ${styles.blockGap}`}>Step by step</h3>
+            <Steps steps={study.steps} origin={origin} label={`How ${project.title} works, step by step`} />
+            <CodeExcerpt excerpt={study.excerpt} origin={origin} />
+            <h3 className={`${deep.blockTitle} ${styles.blockGap}`}>Design decisions</h3>
             <ul className={styles.decisionGrid}>
               {visuals.decisions.map((decision) => (
                 <li className={styles.decisionCard} key={decision.title}>
+                  <h4 className={styles.decisionTitle}>{decision.title}</h4>
                   <p className={styles.decisionText}>{decision.detail}</p>
-                  <span className={styles.decisionTag}>{decision.title}</span>
                 </li>
               ))}
             </ul>
-          </section>
+          </Section>
 
-          <section className={styles.section} id={sections[3].id} aria-labelledby={`${sections[3].id}-title`}>
-            <SectionHeading index="04" title="Evidence" id={`${sections[3].id}-title`} copyLinkId={sections[3].id} />
-            {evidence ? <p className={styles.caption}>{evidence.caption}</p> : null}
+          {study.shots.length ? (
+            <Section section={section("see-it")}>
+              <Shots shots={study.shots} origin={origin} />
+            </Section>
+          ) : null}
+
+          <Section section={section("evidence")}>
             <ProjectChart title={`${project.title} results`} tabs={visuals.tabs} />
             {evidence && evidenceRows ? (
               <>
-                <p id={hintId} className="table-hint">Scroll horizontally to see every column.</p>
+                <p id={hintId} className="table-hint">Scroll the tables sideways to see every column.</p>
                 <div style={{ marginTop: "1rem" }}>
                   <EvidenceTableScroll title={project.title} hintId={hintId} bare>
                     <DataTable columns={evidence.headings} rows={evidenceRows} caption={evidence.caption} />
@@ -151,14 +149,26 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
                 <p className={styles.note}>{evidence.note}</p>
               </>
             ) : null}
-          </section>
+            <DetailTables tables={study.tables} origin={origin} />
+          </Section>
 
-          <section className={styles.section} id={sections[4].id} aria-labelledby={`${sections[4].id}-title`}>
-            <SectionHeading index="05" title="Limits" id={`${sections[4].id}-title`} copyLinkId={sections[4].id} />
+          <Section section={section("hard-parts")}>
+            <HardParts parts={study.hardParts} origin={origin} />
+          </Section>
+
+          <Section section={section("limits")}>
             <div style={{ marginTop: "1.5rem" }}>
               <Caveat>{project.limitation}</Caveat>
             </div>
-          </section>
+            <ul className={deep.limits}>
+              {study.limits.map((limit) => <li key={limit}>{limit}</li>)}
+            </ul>
+          </Section>
+
+          <Section section={section("receipts")}>
+            <p className={styles.prose}>Don’t take my word for it. These are the main figures on this page, the words in the repository behind them, and the file to check.</p>
+            <Receipt study={study} origin={origin} title={project.title} />
+          </Section>
 
           <NextProjectLink project={nextProject} />
         </div>

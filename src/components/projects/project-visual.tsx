@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import type { Project } from "@/content/projects";
 import { showcase } from "@/content/showcase";
 import styles from "./projects.module.css";
@@ -53,13 +54,43 @@ function Funnel() {
   );
 }
 
-/** One picture per project: the real interface, the real proportion, or the real pipeline. `full` is the case-study version. */
+/** Benchmark results per approach, from results/results.md: 11 malicious updates, how many each one caught. */
+const BUGS = { total: 11, rows: [["Tripline", 10], ["mcp-behave", 8], ["Description pinning", 1]] as const };
+
+function BugBoard() {
+  return (
+    <ul className={styles.bugs} aria-label="Malicious updates caught by each approach">
+      {BUGS.rows.map(([name, caught]) => (
+        <li key={name}>
+          <span className={styles.bugName}>{name}</span>
+          <strong>{caught} / {BUGS.total}</strong>
+          <span className={styles.bugRow} aria-hidden="true">
+            {Array.from({ length: BUGS.total }, (_, i) => (
+              <span key={i} data-caught={i < caught || undefined}><PixelSprite art="bug" scale={2} /></span>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One picture per project: the real interface, the real proportion, or the real results. `full` is the case-study version. */
 export function ProjectVisual({ project, full = false }: { project: Project; full?: boolean }) {
   return (
     <figure className={styles.visual}>
-      <div className={project.slug !== "fin-ai" ? styles.frame : `${styles.frame} ${full ? styles.screenWide : styles.screen}`}>
-        {project.slug === "fin-ai" ? (
-          full ? (
+      <Picture slug={project.slug} full={full} />
+      <figcaption className={styles.visualCaption}>{showcase[project.slug].visualCaption}</figcaption>
+    </figure>
+  );
+}
+
+function Picture({ slug, full }: { slug: string; full: boolean }) {
+  switch (slug) {
+    case "fin-ai":
+      return (
+        <div className={`${styles.frame} ${full ? styles.screenWide : styles.screen}`}>
+          {full ? (
             <Image
               src="/images/projects/fin-ai-report.png"
               alt="A FIN-AI report in the terminal: price card, summary, key figures with numbered sources, and technical signals."
@@ -76,14 +107,27 @@ export function ProjectVisual({ project, full = false }: { project: Project; ful
               height={366}
               sizes="(max-width: 999px) 88vw, 520px"
             />
-          )
-        ) : project.slug === "lora-reproduction" ? (
-          <ParameterGrid />
-        ) : (
-          <Funnel />
-        )}
-      </div>
-      <figcaption className={styles.visualCaption}>{showcase[project.slug].visualCaption}</figcaption>
-    </figure>
-  );
+          )}
+        </div>
+      );
+    case "document-qa-chatbot":
+      return (
+        <div className={`${styles.frame} ${styles.page}`}>
+          <Image
+            src="/images/projects/doc-qa-answer.png"
+            alt="An answer listing functions of the NIST Cybersecurity Framework. Each point ends in a numbered citation, and a sources row lists NIST.CSWP.29.pdf pages 31, 20 and 10."
+            width={760}
+            height={350}
+            sizes="(max-width: 999px) 88vw, 620px"
+            preload={full}
+          />
+        </div>
+      );
+    case "tripline":
+      return <div className={styles.frame}><BugBoard /></div>;
+    case "lora-reproduction":
+      return <div className={styles.frame}><ParameterGrid /></div>;
+    default:
+      return <div className={styles.frame}><Funnel /></div>;
+  }
 }

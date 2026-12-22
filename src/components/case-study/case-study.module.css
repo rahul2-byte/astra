@@ -218,16 +218,6 @@
   line-height: 1.65;
 }
 
-.subTitle {
-  margin-top: 2rem;
-  font-family: var(--font-mono-stack);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-}
-
 .decisionGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -248,18 +238,20 @@
 }
 
 .decisionText {
-  color: var(--ink);
+  color: var(--muted-2);
   font-size: 1rem;
   line-height: 1.6;
 }
 
-.decisionTag {
-  display: block;
-  margin-top: 0.75rem;
-  font-family: var(--font-mono-stack);
-  font-size: 12px;
-  color: var(--ink-muted);
+.decisionTitle {
+  margin-bottom: 0.375rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
 }
+
+.blockGap { margin-top: 2.75rem; }
 
 .caption {
   max-width: 45rem;
@@ -278,6 +270,7 @@
 }
 
 .tableRegion { overflow-x: auto; }
+@media (min-width: 1024px) { .tableRegion td:last-child { min-width: 8rem; white-space: normal; } }
 
 /* ---------- Evidence chart (project-chart) ---------- */
 

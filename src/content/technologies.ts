@@ -3,9 +3,11 @@ export const workAreas = [
   { id: "spec-tag", label: "Spec Tag recommender", short: "Spec Tag", href: "/#spec-tag" },
   { id: "fuel-analytics", label: "Fuel Analytics", short: "Fuel Analytics", href: "/#fuel-analytics" },
   { id: "ev-coolant", label: "EV coolant temperature", short: "EV coolant", href: "/#ev-coolant" },
+  { id: "tripline", label: "Tripline", short: "Tripline", href: "/projects/tripline" },
   { id: "fin-ai", label: "FIN-AI", short: "FIN-AI", href: "/projects/fin-ai" },
   { id: "lora-reproduction", label: "LoRA Reproduction", short: "LoRA", href: "/projects/lora-reproduction" },
   { id: "movie-recommendation-system", label: "Movie Recommendation System", short: "Movie Recommendation", href: "/projects/movie-recommendation-system" },
+  { id: "document-qa-chatbot", label: "Document Q&A Chatbot", short: "Document Q&A", href: "/projects/document-qa-chatbot" },
 ] as const;
 
 export type WorkAreaId = (typeof workAreas)[number]["id"];
@@ -23,8 +25,8 @@ export const technologyGroups: TechnologyGroup[] = [
   {
     title: "Generative AI / LLMs",
     items: [
-      { name: "LLM workflows", usedIn: ["spec-tag", "fin-ai"], how: "Tag suggestions at Intangles and a stock research agent, both with checks around the model." },
-      { name: "RAG", usedIn: ["spec-tag"], how: "Looks up past vehicle tags so the model can suggest 4–5 new ones per request." },
+      { name: "LLM workflows", usedIn: ["spec-tag", "fin-ai", "document-qa-chatbot"], how: "Tag suggestions at Intangles, a stock research agent and a document chatbot, all with checks around the model." },
+      { name: "RAG", usedIn: ["spec-tag", "document-qa-chatbot"], how: "Past vehicle tags guide new suggestions at Intangles, and a chatbot answers from documents with checked page numbers." },
       { name: "LangGraph", usedIn: ["spec-tag"], how: "Runs the vehicle-tag recommendation workflow in production." },
       { name: "Tool calling", usedIn: ["fin-ai"], how: "FIN-AI’s model chooses from nine schema-defined tools, within set limits." },
       { name: "Structured outputs", usedIn: ["spec-tag"], how: "Parses and type-checks model output as JSON before the team reviews a tag." },
@@ -39,15 +41,15 @@ export const technologyGroups: TechnologyGroup[] = [
       { name: "Hugging Face Transformers / PEFT", short: "Hugging Face", usedIn: ["lora-reproduction"], how: "RoBERTa fine-tuning across 27 runs, with PEFT as the reference." },
       { name: "scikit-learn", usedIn: ["lora-reproduction", "movie-recommendation-system"], how: "Part of the Python stack for the LoRA study and the movie recommender." },
       { name: "LightGBM", usedIn: ["movie-recommendation-system"], how: "Ranks the final film shortlist with a LambdaRank model." },
-      { name: "sentence-transformers", short: "Sentence transformers", usedIn: ["spec-tag"], how: "Turns vehicle-tag text into embeddings for retrieval." },
+      { name: "sentence-transformers", short: "Sentence transformers", usedIn: ["spec-tag", "document-qa-chatbot"], how: "Turns vehicle tags and document passages into embeddings for search." },
       { name: "DBSCAN / LOESS", usedIn: ["fuel-analytics"], how: "Finds refills and thefts in fuel signals from 150,000 vehicles." },
     ],
   },
   {
     title: "Retrieval",
     items: [
-      { name: "Embeddings", usedIn: ["spec-tag", "movie-recommendation-system"], how: "Vehicle-tag search at Intangles and film retrieval in the recommender." },
-      { name: "Semantic search", usedIn: ["spec-tag"], how: "Finds similar past vehicle tags for each new request." },
+      { name: "Embeddings", usedIn: ["spec-tag", "movie-recommendation-system", "document-qa-chatbot"], how: "Vehicle-tag search at Intangles, film retrieval and document search." },
+      { name: "Semantic search", usedIn: ["spec-tag", "document-qa-chatbot"], how: "Finds similar past vehicle tags, and document passages that say the same thing in other words." },
       { name: "pgvector", usedIn: ["spec-tag"], how: "Stores and searches the tag embeddings inside PostgreSQL." },
       { name: "Maximal Marginal Relevance (MMR) reranking", short: "MMR reranking", usedIn: ["spec-tag"], how: "Keeps the suggested tags varied instead of near-copies." },
     ],
@@ -55,10 +57,10 @@ export const technologyGroups: TechnologyGroup[] = [
   {
     title: "Backend / data",
     items: [
-      { name: "Python", usedIn: ["spec-tag", "fuel-analytics", "ev-coolant", "fin-ai", "lora-reproduction", "movie-recommendation-system"], how: "My main language, used in all of the work here." },
+      { name: "Python", usedIn: ["spec-tag", "fuel-analytics", "ev-coolant", "tripline", "fin-ai", "lora-reproduction", "movie-recommendation-system", "document-qa-chatbot"], how: "My main language, used in all of the work here." },
       { name: "SQL", usedIn: [] },
-      { name: "FastAPI", usedIn: ["spec-tag", "fin-ai", "movie-recommendation-system"], how: "Serves the vehicle-tag recommender and the movie recommender." },
-      { name: "REST APIs", usedIn: ["movie-recommendation-system"], how: "The movie recommender’s search and recommendation endpoints." },
+      { name: "FastAPI", usedIn: ["spec-tag", "fin-ai", "movie-recommendation-system", "document-qa-chatbot"], how: "Serves the vehicle-tag recommender, the movie recommender and the document chatbot." },
+      { name: "REST APIs", usedIn: ["movie-recommendation-system", "document-qa-chatbot"], how: "The endpoints behind the movie recommender and the document chatbot." },
       { name: "PostgreSQL", usedIn: ["spec-tag"], how: "Holds the vehicle-tag vectors through pgvector." },
       { name: "RabbitMQ", usedIn: ["spec-tag"], how: "Built the consumers for tag recommendations and embeddings." },
       { name: "OBD / CAN telemetry", short: "OBD / CAN data", usedIn: ["fuel-analytics", "ev-coolant"], how: "Fuel-level and battery signals, including gaps and bad readings." },
@@ -67,12 +69,12 @@ export const technologyGroups: TechnologyGroup[] = [
   {
     title: "MLOps / cloud",
     items: [
-      { name: "Docker", usedIn: ["movie-recommendation-system"], how: "Packages the movie recommender for AWS Lambda." },
+      { name: "Docker", usedIn: ["tripline", "movie-recommendation-system"], how: "Packages the movie recommender for AWS Lambda, and seals off untrusted servers in Tripline." },
       { name: "AWS", usedIn: ["spec-tag", "movie-recommendation-system"], how: "Bedrock inference at Intangles and Lambda for the movie recommender." },
       { name: "MLflow", usedIn: ["movie-recommendation-system"], how: "Experiment tracking in the movie recommender." },
       { name: "OpenTelemetry", usedIn: ["fin-ai"], how: "Optional tracing for FIN-AI runs." },
       { name: "GitHub Actions (CI/CD)", short: "GitHub Actions", usedIn: ["fin-ai", "movie-recommendation-system"], how: "Checks and tests for FIN-AI, and deployment for the movie recommender." },
-      { name: "Git", usedIn: ["fin-ai", "lora-reproduction", "movie-recommendation-system"], how: "Version control for all three public projects." },
+      { name: "Git", usedIn: ["tripline", "fin-ai", "lora-reproduction", "movie-recommendation-system", "document-qa-chatbot"], how: "Version control for all five public projects." },
     ],
   },
 ];
