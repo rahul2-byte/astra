@@ -20,7 +20,11 @@ export function HeaderNav({ items }: { items: Item[] }) {
     if (!sections.length) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        for (const entry of entries) {
+          const { id } = entry.target;
+          // Leaving a section clears it, so nothing stays underlined back up in the hero.
+          setActive((current) => (entry.isIntersecting ? id : current === id ? "" : current));
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );

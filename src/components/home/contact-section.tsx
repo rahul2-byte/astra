@@ -3,11 +3,11 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { site } from "@/content/site";
 import styles from "./home.module.css";
 
-/** 06 / Contact — big pixel line, email field with copy button, socials and phone. */
+/** 05 / Contact: big pixel line, email field with copy button, socials and phone. */
 export function ContactSection() {
   return (
-    <section id="contact" className={`${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">
-      <SectionHeading index="06" title="Contact" id="contact-title" />
+    <section id="contact" className={styles.section} aria-labelledby="contact-title">
+      <SectionHeading index="05" title="Contact" id="contact-title" />
       <div className={`glass ${styles.contactCard}`}>
       <p className={styles.contactTitle}>
         let&apos;s build something <span className={styles.contactAccent}>measurable.</span>

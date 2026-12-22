@@ -25,10 +25,9 @@ export const education = {
 };
 
 export const navItems = [
-  { label: "About", href: "/#about", number: "01" },
-  { label: "Work", href: "/#experience", number: "02" },
-  { label: "Projects", href: "/#projects", number: "03" },
-  { label: "Skills", href: "/#skills", number: "04" },
-  { label: "Resume", href: "/#resume", number: "05" },
-  { label: "Contact", href: "/#contact", number: "06" },
+  { label: "Work", href: "/#experience", number: "01" },
+  { label: "Projects", href: "/#projects", number: "02" },
+  { label: "Skills", href: "/#skills", number: "03" },
+  { label: "Resume", href: "/#resume", number: "04" },
+  { label: "Contact", href: "/#contact", number: "05" },
 ];

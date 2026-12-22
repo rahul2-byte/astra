@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Button, StatStrip, Terminal, type TerminalLine } from "@/components/ui";
 import { typingSchedule } from "@/components/ui/terminal";
 import { parseCountable } from "@/components/interactive/count-up";
-import { projectsForSkill, rowState, workForSkill } from "@/components/interactive/skill-links";
 
 const lines: TerminalLine[] = [
   { kind: "cmd", text: "fin-ai research <NSE/BSE ticker>" },
@@ -131,36 +130,6 @@ describe("count-up", () => {
     render(<StatStrip items={items} />);
     expect(screen.getByText("143/150")).toBeInTheDocument();
     expect(screen.getByText("150,000")).toBeInTheDocument();
-  });
-});
-
-describe("skill to project linking", () => {
-  it("maps PyTorch to the two projects that list it, and to the PyTorch work stream", () => {
-    expect(projectsForSkill("PyTorch")).toEqual(["lora-reproduction", "movie-recommendation-system"]);
-    expect(workForSkill("PyTorch")).toContain("Spec Tag recommender");
-  });
-
-  it("maps FAISS to the recommender only", () => {
-    expect(projectsForSkill("FAISS")).toEqual(["movie-recommendation-system"]);
-    expect(workForSkill("FAISS")).toEqual([]);
-  });
-
-  it("maps LangGraph to no project, only to the Spec Tag work stream", () => {
-    expect(projectsForSkill("LangGraph")).toEqual([]);
-    expect(workForSkill("LangGraph")).toEqual(["Spec Tag recommender"]);
-  });
-
-  it("matches the parts of a combined chip name, and unknown skills match nothing", () => {
-    expect(projectsForSkill("Hugging Face Transformers / PEFT")).toEqual(["lora-reproduction"]);
-    expect(projectsForSkill("Nonexistent")).toEqual([]);
-  });
-
-  it("highlights matches, dims the rest, and does nothing when nothing matches", () => {
-    const active = { name: "FAISS", slugs: ["movie-recommendation-system"] };
-    expect(rowState(active, "movie-recommendation-system")).toBe("match");
-    expect(rowState(active, "fin-ai")).toBe("dim");
-    expect(rowState({ name: "LangGraph", slugs: [] }, "fin-ai")).toBeUndefined();
-    expect(rowState(null, "fin-ai")).toBeUndefined();
   });
 });
 

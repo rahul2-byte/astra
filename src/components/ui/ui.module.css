@@ -139,7 +139,8 @@
 .statItem { min-width: 0; }
 .statValueAccent { color: var(--accent); }
 .statLabel { display: block; margin-top: 4px; color: var(--ink-muted); font-size: 12px; }
-@media (min-width: 560px) { .statStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 360px) { .statStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .statItem { padding: 1rem; } }
 @media (min-width: 1000px) { .statStrip { grid-template-columns: repeat(var(--stat-cols, 4), minmax(0, 1fr)); } }
 
 /* Card */
@@ -216,8 +217,7 @@
 .caveat {
   padding: 1rem 1.25rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--caveat);
+  border: 1px solid color-mix(in srgb, var(--caveat) 45%, var(--border));
   border-radius: var(--radius);
 }
 .caveatLabel {

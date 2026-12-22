@@ -1,6 +1,6 @@
 /* Interactive layer: every effect is pointer-gated, fast, and static under reduced motion. */
 
-/* 1. Cursor spotlight. Host needs a background and border-radius of its own. */
+/* Cursor spotlight. Host needs a background and border-radius of its own. */
 .spotlight {
   position: relative;
   isolation: isolate;
@@ -43,35 +43,7 @@
   .spotlight:hover::after { opacity: 1; }
 }
 
-/* 4. Skill to project linking. */
-.skillButton {
-  display: inline-flex;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.skillButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.skillButton[aria-pressed="true"] > * {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-  color: var(--accent);
-}
-@media (hover: hover) and (pointer: fine) {
-  .skillButton:hover > * { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
-}
-
-.row { transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms ease; }
-.row[data-skill="match"] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--border));
-}
-.row[data-skill="dim"] { opacity: 0.55; }
-
-/* 5. Previews. Final state is the default; animation classes are added by script only. */
+/* Previews. Final state is the default; animation classes are added by script only. */
 .grow {
   transform-origin: left center;
   animation: grow 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
@@ -81,23 +53,7 @@
   to { transform: scaleX(1); }
 }
 
-/* Home row seed squares fill one by one while the row is hovered or focused. */
-.seedCascade > span { transition: background-color 140ms ease-out; transition-delay: 0ms; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .seedHost:hover .seedCascade > span,
-  .seedHost:focus-visible .seedCascade > span {
-    background: color-mix(in srgb, var(--accent) 70%, transparent);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
-}
-
-/* Case study seeds (state-driven so the "seeds n/5" label can follow). */
-.seedFilled {
-  background: color-mix(in srgb, var(--accent) 70%, var(--surface)) !important;
-  transition: background-color 140ms ease-out;
-}
-
-/* 6. Copy-link button on headings. */
+/* Copy-link button on headings. */
 .copyLink {
   align-self: center;
   margin-left: 0.5rem;
@@ -128,5 +84,5 @@
   .spotlight::before,
   .spotlight::after { display: none; }
   .grow { animation: none; }
-  .row, .seedCascade > span, .seedFilled, .copyLink { transition: none; }
+  .copyLink { transition: none; }
 }

@@ -71,14 +71,6 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        // The resume is shown in an iframe on the home page, so it may be framed by this site only.
-        source: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf",
-        headers: [
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-        ],
-      },
     ];
   },
 };

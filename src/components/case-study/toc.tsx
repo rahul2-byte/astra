@@ -14,7 +14,8 @@ export function Toc({ sections }: { sections: TocSection[] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          const { id } = entry.target;
+          setActive((current) => (entry.isIntersecting ? id : current === id ? "" : current));
         }
       },
       { rootMargin: "-15% 0px -70% 0px" },

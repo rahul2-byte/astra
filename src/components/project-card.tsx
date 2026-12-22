@@ -16,7 +16,7 @@ export function ProjectCard({ project, level = 3, linkTitle = false }: { project
   return (
     <li className={`${styles.card} ${fx.spotlight}`} onPointerMove={spotlightMove}>
       <div className={styles.cardPreview}>
-        <ProjectPreview slug={project.slug} compact />
+        <ProjectPreview project={project} compact />
       </div>
       <div className={styles.cardBody}>
         <div className={styles.cardTop}>

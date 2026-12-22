@@ -76,7 +76,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
         <Toc sections={sections} />
         <div className={styles.content}>
           <header className={styles.hero}>
-            <div>
+            <div data-bg-quiet>
               <Kicker>{project.category}</Kicker>
               <h1 id={titleId} className={styles.heroTitle}>{project.title}</h1>
               <p className={styles.heroOne}>{project.summary}</p>
@@ -96,7 +96,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
               </div>
             </div>
             <div className={styles.heroPreview}>
-              <ProjectPreview slug={project.slug} />
+              <ProjectPreview project={project} />
             </div>
           </header>
 
@@ -109,7 +109,10 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
 
           <section className={styles.section} id={sections[1].id} aria-labelledby={`${sections[1].id}-title`}>
             <SectionHeading index="02" title="What" id={`${sections[1].id}-title`} copyLinkId={sections[1].id} />
-            <div style={{ marginTop: "1rem" }}>
+            {project.approach.map((paragraph) => (
+              <p className={styles.prose} key={paragraph}>{paragraph}</p>
+            ))}
+            <div style={{ marginTop: "2rem" }}>
               <KeyValueList rows={project.what} />
             </div>
           </section>

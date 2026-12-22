@@ -11,7 +11,6 @@ describe("site header", () => {
     const navigation = screen.getByRole("navigation", { name: /main navigation/i });
     expect(within(navigation).getAllByRole("link")).toHaveLength(navItems.length);
     for (const [label, href] of [
-      ["About", "/#about"],
       ["Work", "/#experience"],
       ["Projects", "/#projects"],
       ["Skills", "/#skills"],
@@ -54,7 +53,7 @@ describe("site header", () => {
     const { container: f } = render(<Footer />);
     const footer = f.querySelector("footer");
     expect(footer).toHaveAttribute("data-bg-quiet");
-    for (const name of ["About", "Work", "Projects", "Resume", "Contact", "LinkedIn", "GitHub", "Email"]) {
+    for (const name of ["Work", "Projects", "Skills", "Resume", "Contact", "LinkedIn", "GitHub", "Email"]) {
       expect(within(footer as HTMLElement).getByRole("link", { name })).toBeInTheDocument();
     }
     expect(footer?.textContent).toContain("© 2026");

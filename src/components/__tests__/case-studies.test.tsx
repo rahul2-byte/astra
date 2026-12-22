@@ -3,6 +3,7 @@ import { afterEach } from "vitest";
 import ProjectsPage from "@/app/projects/page";
 import ProjectDetailPage from "@/app/projects/[slug]/page";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
+import { barPreview } from "@/content/previews";
 import { projects } from "@/content/projects";
 
 afterEach(cleanup);
@@ -20,6 +21,14 @@ describe("case study pages", () => {
       }
       const toc = screen.getByRole("navigation", { name: /table of contents/i });
       expect(within(toc).getAllByRole("link")).toHaveLength(5);
+      unmount();
+    }
+  });
+
+  it("explains what was built in prose, not only as a list", async () => {
+    for (const project of projects) {
+      const { unmount } = await renderStudy(project.slug);
+      for (const paragraph of project.approach) expect(screen.getByText(paragraph)).toBeInTheDocument();
       unmount();
     }
   });
@@ -62,7 +71,7 @@ describe("case study pages", () => {
     expect(screen.getAllByText(/99\.29% fewer trainable values/i).length).toBeGreaterThan(0);
   });
 
-  it("shows the exact RecSys metrics and an illustrative, score-free preview", async () => {
+  it("shows the exact RecSys metrics, with a preview taken from the same table", async () => {
     await renderStudy("movie-recommendation-system");
     const main = screen.getByRole("main");
 
@@ -70,7 +79,9 @@ describe("case study pages", () => {
     expect(main.textContent).not.toContain("0.4037");
     expect(screen.getByRole("cell", { name: "0.281976" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "0.195100" })).toBeInTheDocument();
-    expect(screen.getAllByText("illustrative").length).toBeGreaterThan(0);
+    const preview = within(screen.getByRole("list", { name: "NDCG@10" }));
+    for (const score of ["0.179", "0.277", "0.282"]) expect(preview.getByText(score)).toBeInTheDocument();
+    expect(main.textContent).not.toMatch(/placeholder|illustrative/i);
     expect(main.textContent).not.toContain("Children of Men");
     expect(screen.getByRole("link", { name: /try live demo/i })).toHaveAttribute(
       "href",
@@ -92,6 +103,16 @@ describe("case study pages", () => {
     expect(region.scrollLeft).toBe(48);
     fireEvent.keyDown(region, { key: "ArrowLeft" });
     expect(region.scrollLeft).toBe(0);
+  });
+});
+
+describe("project previews", () => {
+  it("draws bars to scale from the evidence table", () => {
+    const [full, lora] = barPreview(projects.find(({ slug }) => slug === "lora-reproduction")!)!.bars;
+    expect([full.value, lora.value]).toEqual([124647170, 887042]);
+    const recsys = barPreview(projects.find(({ slug }) => slug === "movie-recommendation-system")!)!;
+    expect(recsys.bars.map(({ value }) => value)).toEqual([0.179199, 0.276502, 0.281976]);
+    expect(barPreview(projects.find(({ slug }) => slug === "fin-ai")!)).toBeNull();
   });
 });
 

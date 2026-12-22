@@ -1,54 +1,68 @@
 import { Chip, SectionHeading } from "@/components/ui";
 import { FlowDiagram } from "@/components/flow-diagram";
 import { experience } from "@/content/experience";
+import { site } from "@/content/site";
 import styles from "./home.module.css";
 
-/** 02 / Work — the Intangles header row, then one row per workstream. */
+type Comparison = { label: string; value: number; display: string }[];
+
+/** Before and after bars, drawn to scale from zero. */
+function BeforeAfter({ bars }: { bars: Comparison }) {
+  const max = Math.max(...bars.map(({ value }) => value));
+  return (
+    <ul className={styles.compare} aria-label="Monthly theft alerts before and after smoothing">
+      {bars.map(({ label, value, display }, index) => (
+        <li key={label}>
+          <span>{label}</span>
+          <span className={styles.compareTrack}>
+            <span className={index === bars.length - 1 ? styles.compareAccent : undefined} style={{ width: `${(value / max) * 100}%` }} />
+          </span>
+          <span>{display}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 01 / Work: the employer line, then one card per workstream with its result on the left. */
 export function WorkSection() {
   return (
     <section id="experience" className={styles.section} aria-labelledby="experience-title">
-      <SectionHeading index="02" title="Work" id="experience-title" />
+      <SectionHeading index="01" title="Work" id="experience-title" />
+      <div className={styles.employer}>
+        <h3 className={styles.workRole}>Machine Learning Engineer · Intangles · {site.location}</h3>
+        <time className={styles.workDate} dateTime="2022-04">
+          {experience.dates}
+        </time>
+      </div>
       <div className={styles.workList}>
-        <div className={`glass ${styles.workRow}`}>
-          <time className={styles.workDate} dateTime="2022-04">
-            {experience.dates}
-          </time>
-          <div>
-            <h3 className={styles.workRole}>Machine Learning Engineer · Intangles · Pune, India</h3>
-          </div>
-          <p className={styles.metricLabel}>
-            {experience.outcomes.map(({ value, label }) => `${value} ${label}`).join(" · ")}
-          </p>
-        </div>
-        {experience.workstreams.map((workstream, index) => (
-          <div className={`glass ${styles.workRow}`} key={workstream.title}>
-            <span className={styles.workIndex} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <h3 className={styles.workTitle}>{workstream.title}</h3>
+        {experience.workstreams.map((workstream) => (
+          <article id={workstream.id} className={`glass ${styles.workRow}`} key={workstream.id} aria-labelledby={`${workstream.id}-title`}>
+            <div className={styles.workMetric}>
+              <strong className={workstream.metric.value.length > 8 ? `${styles.workValue} ${styles.workValueText}` : styles.workValue}>
+                {workstream.metric.value}
+              </strong>
+              <span className={styles.metricLabel}>{workstream.metric.label}</span>
+              {"comparison" in workstream && workstream.comparison ? <BeforeAfter bars={workstream.comparison} /> : null}
+            </div>
+            <div className={styles.workBody}>
+              <h3 id={`${workstream.id}-title`} className={styles.workTitle}>{workstream.title}</h3>
               <div className={styles.workPoints}>
-                {workstream.points.map((point, pointIndex) => (
-                  <p key={point} className={pointIndex === workstream.points.length - 1 ? styles.result : undefined}>
-                    {point}
-                  </p>
+                {workstream.points.map((point) => (
+                  <p key={point}>{point}</p>
                 ))}
               </div>
-              <div className={styles.chipRow} aria-label={`${workstream.title} stack`}>
+              <div className={styles.chipRow} role="group" aria-label={`${workstream.title} stack`}>
                 {workstream.tags.map((tag) => (
                   <Chip key={tag}>{tag}</Chip>
                 ))}
               </div>
             </div>
-            <div className={styles.workMetric}>
-              <strong className={styles.metricValue}>{workstream.metric.value}</strong>
-              <span className={styles.metricLabel}>{workstream.metric.label}</span>
-            </div>
             <details className={styles.flowDetails}>
               <summary className={styles.detailsSummary}>Pipeline</summary>
               <FlowDiagram title={workstream.title} nodes={workstream.flow} />
             </details>
-          </div>
+          </article>
         ))}
       </div>
     </section>

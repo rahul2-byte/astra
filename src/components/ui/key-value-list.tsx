@@ -15,7 +15,7 @@ export function KeyValueList({ rows }: { rows: KeyValueRow[] }) {
             <span className={styles.kvLabel}>{row.label}</span>
             <span className={styles.kvValue}>
               <span>{row.value}</span>
-              <span className={styles.kvArrow} aria-hidden="true">→</span>
+              {row.href ? <span className={styles.kvArrow} aria-hidden="true">→</span> : null}
             </span>
           </>
         );

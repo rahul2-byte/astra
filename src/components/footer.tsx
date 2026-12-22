@@ -3,8 +3,6 @@ import { FooterFlowers } from "@/components/footer-flowers";
 import { navItems, site } from "@/content/site";
 import styles from "./home/home.module.css";
 
-const footerNav = navItems.filter((item) => ["About", "Work", "Projects", "Resume", "Contact"].includes(item.label));
-
 /** Compact solid footer: one row (wordmark, nav, socials, copyright) under an interactive pixel-flower strip. */
 export function Footer() {
   return (
@@ -14,7 +12,7 @@ export function Footer() {
         <p className={styles.footerBrand}>{site.name.toLowerCase()}</p>
         <nav className={`${styles.footerLinks} ${styles.footerNav}`} aria-label="Sections">
           <ul>
-            {footerNav.map((item) => (
+            {navItems.map((item) => (
               <li key={item.href}>
                 <Link className={styles.footerLink} href={item.href}>
                   {item.label}
