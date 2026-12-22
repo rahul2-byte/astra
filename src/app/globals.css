@@ -26,6 +26,7 @@
   --tape: rgb(255 210 63 / 0.72);
   --marker: #00ef65;
   --stem: #0a7a3c;
+  --bar-tint: #e4f3e2;
 
   /* Coloured papers */
   --paper-green: #00ef65;
@@ -97,6 +98,7 @@
   --tape: rgb(255 210 63 / 0.5);
   --marker: #00713a;
   --stem: #0b8f48;
+  --bar-tint: #1a2620;
   --paper-green: #0b3f24;
   --paper-green-ink: #eef5ef;
   --paper-last: #00ef65;
@@ -190,6 +192,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .sheet { border: 1px solid CanvasText; }
 }
 @media print {
+  [data-bg-quiet] { display: none !important; }
   body { background: #fff; }
   .sheet { box-shadow: none; }
 }

@@ -9,6 +9,7 @@ export const PALETTE: Record<string, string> = {
   p: "#ff3c5e",
   o: "#ff8a3c",
   y: "#ffd23f",
+  b: "#3f8cff",
   c: "currentColor",
 };
 

@@ -11,6 +11,8 @@ type ButtonProps = {
   external?: boolean;
   download?: boolean;
   size?: "md" | "sm";
+  /** Accessible name, when the visible text is not enough on its own. */
+  label?: string;
 };
 
 const PULL_PX = 3;
@@ -31,13 +33,14 @@ function release(event: PointerEvent<HTMLAnchorElement>) {
   event.currentTarget.style.translate = "";
 }
 
-export function Button({ href, children, variant = "primary", external = false, download = false, size = "md" }: ButtonProps) {
+export function Button({ href, children, variant = "primary", external = false, download = false, size = "md", label }: ButtonProps) {
   const className = [styles.button, styles[variant], styles[size]].filter(Boolean).join(" ");
   const magnetic = variant === "primary" ? { onPointerMove: pull, onPointerLeave: release, onPointerCancel: release } : {};
   return (
     <a
       href={href}
       className={className}
+      aria-label={label}
       {...magnetic}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...(download ? { download: true } : {})}

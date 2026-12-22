@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectSpread } from "@/components/projects/project-spread";
+import spreads from "@/components/projects/projects.module.css";
 import { projects } from "@/content/projects";
 import styles from "./case-study.module.css";
 
 const FILTERS = ["All", "LLM agents", "Fine-tuning", "Recommenders"];
 
-/** Filter chips + the project card grid for the /projects index. */
+/** Filter chips + the project spreads for the /projects index. */
 export function ProjectsGrid() {
   const [active, setActive] = useState("All");
   const visible = projects.filter((project) => active === "All" || project.group === active);
@@ -27,9 +28,9 @@ export function ProjectsGrid() {
           </button>
         ))}
       </div>
-      <ol className={styles.cards} aria-label="All projects">
+      <ol className={`${spreads.list} ${styles.spreads}`} aria-label="All projects">
         {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} level={2} linkTitle />
+          <ProjectSpread key={project.slug} project={project} level={2} />
         ))}
       </ol>
     </>

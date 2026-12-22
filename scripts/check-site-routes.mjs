@@ -10,6 +10,7 @@ const projects = [
 for (const [path, content] of [
   ["/", "Applied AI / Machine Learning Engineer at Intangles"],
   ["/projects", "FIN-AI"],
+  ["/resume", "Spec Tag Recommender"],
   ...projects.map(([slug, title]) => [`/projects/${slug}`, title]),
 ]) {
   const response = await fetch(new URL(path, baseUrl));
@@ -29,7 +30,6 @@ for (const [path, destination] of [
   ["/projects/production-ml-systems", "/#experience"],
   ["/contact", "/#contact"],
   ["/writing", "/projects"],
-  ["/resume", "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf"],
   ["/resume.pdf", "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf"],
   ["/resume_updated_fin_ai.pdf", "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf"],
 ]) {
@@ -55,7 +55,7 @@ const sitemapPaths = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)]
   .sort();
 assert.deepEqual(
   sitemapPaths,
-  ["/", "/projects", ...projects.map(([slug]) => `/projects/${slug}`)].sort(),
+  ["/", "/projects", "/resume", ...projects.map(([slug]) => `/projects/${slug}`)].sort(),
   "sitemap should list all canonical pages",
 );
 

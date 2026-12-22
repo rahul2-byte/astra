@@ -3,7 +3,7 @@ import { DigitPad } from "@/components/home/digit-pad";
 import { WorkSection } from "@/components/home/work-section";
 import { ProjectsSection } from "@/components/home/projects-section";
 import { SkillsSection } from "@/components/home/skills-section";
-import { ResumeSection } from "@/components/resume-section";
+import { ResumeSection } from "@/components/resume/resume-section";
 import { ContactSection } from "@/components/home/contact-section";
 import { CountUp } from "@/components/interactive/count-up";
 import { DraggableSticker } from "@/components/pixel/draggable-sticker";
@@ -29,7 +29,7 @@ export function HomePage() {
               <Button href="#projects" variant="primary">
                 See projects ↓
               </Button>
-              <Button href={site.resume} variant="secondary" download>
+              <Button href="/resume" variant="secondary">
                 Resume
               </Button>
               {/* Phones already have Email in the fixed bottom bar. */}

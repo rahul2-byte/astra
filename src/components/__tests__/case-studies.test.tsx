@@ -3,8 +3,8 @@ import { afterEach } from "vitest";
 import ProjectsPage from "@/app/projects/page";
 import ProjectDetailPage from "@/app/projects/[slug]/page";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
-import { barPreview } from "@/content/previews";
 import { projects } from "@/content/projects";
+import { showcase } from "@/content/showcase";
 
 afterEach(cleanup);
 
@@ -71,7 +71,7 @@ describe("case study pages", () => {
     expect(screen.getAllByText(/99\.29% fewer trainable values/i).length).toBeGreaterThan(0);
   });
 
-  it("shows the exact RecSys metrics, with a preview taken from the same table", async () => {
+  it("shows the exact RecSys metrics", async () => {
     await renderStudy("movie-recommendation-system");
     const main = screen.getByRole("main");
 
@@ -79,8 +79,6 @@ describe("case study pages", () => {
     expect(main.textContent).not.toContain("0.4037");
     expect(screen.getByRole("cell", { name: "0.281976" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "0.195100" })).toBeInTheDocument();
-    const preview = within(screen.getByRole("list", { name: "NDCG@10" }));
-    for (const score of ["0.179", "0.277", "0.282"]) expect(preview.getByText(score)).toBeInTheDocument();
     expect(main.textContent).not.toMatch(/placeholder|illustrative/i);
     expect(main.textContent).not.toContain("Children of Men");
     expect(screen.getByRole("link", { name: /try live demo/i })).toHaveAttribute(
@@ -106,13 +104,21 @@ describe("case study pages", () => {
   });
 });
 
-describe("project previews", () => {
-  it("draws bars to scale from the evidence table", () => {
-    const [full, lora] = barPreview(projects.find(({ slug }) => slug === "lora-reproduction")!)!.bars;
-    expect([full.value, lora.value]).toEqual([124647170, 887042]);
-    const recsys = barPreview(projects.find(({ slug }) => slug === "movie-recommendation-system")!)!;
-    expect(recsys.bars.map(({ value }) => value)).toEqual([0.179199, 0.276502, 0.281976]);
-    expect(barPreview(projects.find(({ slug }) => slug === "fin-ai")!)).toBeNull();
+describe("project showcase", () => {
+  const row = (slug: string, measure: string) => projects.find((p) => p.slug === slug)!.evidence!.rows.find(([name]) => name === measure)!;
+  const number = (text: string) => Number(text.replace(/,/g, ""));
+
+  it("states only figures that follow from the evidence tables", () => {
+    const [, lora, full] = row("lora-reproduction", "Trainable parameters").map(number);
+    expect(Math.round((lora / full) * 1000)).toBe(7); // green squares out of 1,000, "0.7% of it"
+    expect(Math.round(full / 1000 / 1000)).toBe(125); // thousand parameters per square
+    expect(showcase["lora-reproduction"].stats[0].value).toBe(`${((1 - lora / full) * 100).toFixed(2)}%`);
+
+    const [, popularity, , lightgbm] = row("movie-recommendation-system", "NDCG@10").map(number);
+    expect(showcase["movie-recommendation-system"].stats[0].value).toBe(`+${Math.round((lightgbm / popularity - 1) * 100)}%`);
+
+    expect(row("fin-ai", "Terminal successes")[1]).toContain("143 / 150");
+    expect(row("fin-ai", "End-to-end p50 latency")[1]).toBe(showcase["fin-ai"].stats[2].value);
   });
 });
 
@@ -129,6 +135,8 @@ describe("projects index", () => {
       expect(screen.getByRole("link", { name: project.title })).toHaveAttribute("href", `/projects/${project.slug}`);
       expect(screen.getByRole("link", { name: `Read ${project.title} case study` })).toHaveAttribute("href", `/projects/${project.slug}`);
       expect(screen.getByRole("link", { name: `View ${project.title} repository on GitHub` })).toHaveAttribute("href", project.repository);
+      expect(screen.getByText(showcase[project.slug].tagline)).toBeInTheDocument();
+      expect(within(screen.getByRole("list", { name: `${project.title} in numbers` })).getAllByRole("listitem")).toHaveLength(3);
     }
   });
 
@@ -142,7 +150,7 @@ describe("projects index", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Recommenders" }));
     expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
-    expect(within(list).getByText("Live demo")).toBeInTheDocument();
+    expect(within(list).getByRole("link", { name: /live demo/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "LLM agents" }));
     expect(list.querySelectorAll(":scope > li")).toHaveLength(1);

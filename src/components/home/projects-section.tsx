@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui";
-import { ProjectRow } from "@/components/home/project-row";
 import { Band } from "@/components/pixel/band";
+import { ProjectSpread } from "@/components/projects/project-spread";
 import { projects } from "@/content/projects";
-import styles from "./home.module.css";
+import styles from "@/components/projects/projects.module.css";
 
-/** 02 / Projects: one taped-on sheet per project, on green paper. */
+/** 02 / Projects: one taped-on spread per project, on green paper. */
 export function ProjectsSection() {
   return (
     <Band
@@ -20,9 +20,9 @@ export function ProjectsSection() {
         </Button>
       }
     >
-      <ol className={styles.projectList} aria-label="Selected projects">
+      <ol className={styles.list} aria-label="Selected projects">
         {projects.map((project) => (
-          <ProjectRow key={project.slug} project={project} />
+          <ProjectSpread key={project.slug} project={project} />
         ))}
       </ol>
     </Band>

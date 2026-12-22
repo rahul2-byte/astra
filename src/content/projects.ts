@@ -45,7 +45,7 @@ export const projects: Project[] = [
     summary:
       "A CLI-first NSE/BSE financial research agent with deterministic lookup routes, bounded LLM tool execution, fail-closed evidence checks, and replayable evaluation.",
     role: "CLI and research workflow",
-    tools: ["Python", "Hive", "Textual", "FastAPI", "YFinance", "Upstox", "TinyFish"],
+    tools: ["Python", "TypeScript", "Ink", "FastAPI", "TA-Lib", "YFinance", "Upstox", "TinyFish"],
     repository: "https://github.com/rahul2-byte/financial-analyst-system",
     evidenceLink: "https://github.com/rahul2-byte/financial-analyst-system/blob/main/README.md",
     evidenceLabel: "Read the README",

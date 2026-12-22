@@ -49,6 +49,7 @@ describe("site structure", () => {
     expect(sitemap().map(({ url }) => url)).toEqual([
       "http://localhost:3000",
       "http://localhost:3000/projects",
+      "http://localhost:3000/resume",
       ...projects.map(({ slug }) => `http://localhost:3000/projects/${slug}`),
     ]);
   });

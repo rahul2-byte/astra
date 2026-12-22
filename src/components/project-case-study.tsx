@@ -14,7 +14,7 @@ import {
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
 import { ProjectChart } from "@/components/project-chart";
 import { ProjectFlowchart } from "@/components/project-flowchart";
-import { ProjectPreview } from "@/components/case-study/project-preview";
+import { ProjectVisual } from "@/components/projects/project-visual";
 import { Toc, type TocSection } from "@/components/case-study/toc";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { stickerFor } from "@/content/art";
@@ -99,7 +99,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
             </div>
             <PixelSprite art={stickerFor[project.slug]} scale={12} sticker className={styles.heroSticker} />
             <div className={styles.heroPreview}>
-              <ProjectPreview project={project} />
+              <ProjectVisual project={project} full />
             </div>
           </header>
 

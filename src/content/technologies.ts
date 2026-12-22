@@ -1,71 +1,78 @@
 /** Work a skill can be traced to. Every link restates something in experience.ts, projects.ts or the resume. */
 export const workAreas = [
-  { id: "spec-tag", label: "Spec Tag recommender", href: "/#spec-tag" },
-  { id: "fuel-analytics", label: "Fuel Analytics", href: "/#fuel-analytics" },
-  { id: "ev-coolant", label: "EV coolant temperature", href: "/#ev-coolant" },
-  { id: "fin-ai", label: "FIN-AI", href: "/projects/fin-ai" },
-  { id: "lora-reproduction", label: "LoRA Reproduction", href: "/projects/lora-reproduction" },
-  { id: "movie-recommendation-system", label: "Movie Recommendation System", href: "/projects/movie-recommendation-system" },
+  { id: "spec-tag", label: "Spec Tag recommender", short: "Spec Tag", href: "/#spec-tag" },
+  { id: "fuel-analytics", label: "Fuel Analytics", short: "Fuel Analytics", href: "/#fuel-analytics" },
+  { id: "ev-coolant", label: "EV coolant temperature", short: "EV coolant", href: "/#ev-coolant" },
+  { id: "fin-ai", label: "FIN-AI", short: "FIN-AI", href: "/projects/fin-ai" },
+  { id: "lora-reproduction", label: "LoRA Reproduction", short: "LoRA", href: "/projects/lora-reproduction" },
+  { id: "movie-recommendation-system", label: "Movie Recommendation System", short: "Movie Recommendation", href: "/projects/movie-recommendation-system" },
 ] as const;
 
 export type WorkAreaId = (typeof workAreas)[number]["id"];
-export type Technology = { name: string; usedIn: WorkAreaId[] };
+export type Technology = {
+  name: string;
+  /** Label under the icon, when the full name is too long for it. */
+  short?: string;
+  usedIn: WorkAreaId[];
+  /** What I did with it, from experience.ts, projects.ts, the resume or the project's repository. */
+  how?: string;
+};
 export type TechnologyGroup = { title: string; items: Technology[] };
 
 export const technologyGroups: TechnologyGroup[] = [
   {
     title: "Generative AI / LLMs",
     items: [
-      { name: "LLM workflows", usedIn: ["spec-tag", "fin-ai"] },
-      { name: "RAG", usedIn: ["spec-tag"] },
-      { name: "LangGraph", usedIn: ["spec-tag"] },
-      { name: "Tool calling", usedIn: ["fin-ai"] },
-      { name: "Structured outputs", usedIn: ["spec-tag"] },
-      { name: "LoRA / parameter-efficient fine-tuning", usedIn: ["lora-reproduction"] },
+      { name: "LLM workflows", usedIn: ["spec-tag", "fin-ai"], how: "Tag suggestions at Intangles and a stock research agent, both with checks around the model." },
+      { name: "RAG", usedIn: ["spec-tag"], how: "Looks up past vehicle tags so the model can suggest 4–5 new ones per request." },
+      { name: "LangGraph", usedIn: ["spec-tag"], how: "Runs the vehicle-tag recommendation workflow in production." },
+      { name: "Tool calling", usedIn: ["fin-ai"], how: "FIN-AI’s model chooses from nine schema-defined tools, within set limits." },
+      { name: "Structured outputs", usedIn: ["spec-tag"], how: "Parses and type-checks model output as JSON before the team reviews a tag." },
+      { name: "LoRA / parameter-efficient fine-tuning", short: "LoRA fine-tuning", usedIn: ["lora-reproduction"], how: "Wrote the adapter layer myself and matched it against Hugging Face PEFT." },
     ],
   },
   {
     title: "ML / NLP",
     items: [
-      { name: "PyTorch", usedIn: ["spec-tag", "lora-reproduction", "movie-recommendation-system"] },
-      { name: "TensorFlow / Keras", usedIn: ["ev-coolant"] },
-      { name: "Hugging Face Transformers / PEFT", usedIn: ["lora-reproduction"] },
-      { name: "scikit-learn", usedIn: [] },
-      { name: "LightGBM", usedIn: ["movie-recommendation-system"] },
-      { name: "sentence-transformers", usedIn: ["spec-tag"] },
-      { name: "DBSCAN / LOESS", usedIn: ["fuel-analytics"] },
+      { name: "PyTorch", usedIn: ["spec-tag", "lora-reproduction", "movie-recommendation-system"], how: "A projection network for tag retrieval, custom LoRA layers and a two-tower film retriever." },
+      { name: "TensorFlow / Keras", short: "TensorFlow", usedIn: ["ev-coolant"], how: "Features, limits and fallbacks around an LSTM for EV battery coolant temperature." },
+      { name: "Hugging Face Transformers / PEFT", short: "Hugging Face", usedIn: ["lora-reproduction"], how: "RoBERTa fine-tuning across 27 runs, with PEFT as the reference." },
+      { name: "scikit-learn", usedIn: ["lora-reproduction", "movie-recommendation-system"], how: "Part of the Python stack for the LoRA study and the movie recommender." },
+      { name: "LightGBM", usedIn: ["movie-recommendation-system"], how: "Ranks the final film shortlist with a LambdaRank model." },
+      { name: "sentence-transformers", short: "Sentence transformers", usedIn: ["spec-tag"], how: "Turns vehicle-tag text into embeddings for retrieval." },
+      { name: "DBSCAN / LOESS", usedIn: ["fuel-analytics"], how: "Finds refills and thefts in fuel signals from 150,000 vehicles." },
     ],
   },
   {
     title: "Retrieval",
     items: [
-      { name: "Embeddings", usedIn: ["spec-tag", "movie-recommendation-system"] },
-      { name: "Semantic search", usedIn: ["spec-tag"] },
-      { name: "pgvector", usedIn: ["spec-tag"] },
-      { name: "Maximal Marginal Relevance (MMR) reranking", usedIn: ["spec-tag"] },
+      { name: "Embeddings", usedIn: ["spec-tag", "movie-recommendation-system"], how: "Vehicle-tag search at Intangles and film retrieval in the recommender." },
+      { name: "Semantic search", usedIn: ["spec-tag"], how: "Finds similar past vehicle tags for each new request." },
+      { name: "pgvector", usedIn: ["spec-tag"], how: "Stores and searches the tag embeddings inside PostgreSQL." },
+      { name: "Maximal Marginal Relevance (MMR) reranking", short: "MMR reranking", usedIn: ["spec-tag"], how: "Keeps the suggested tags varied instead of near-copies." },
     ],
   },
   {
     title: "Backend / data",
     items: [
-      { name: "Python", usedIn: ["spec-tag", "fuel-analytics", "ev-coolant", "fin-ai", "lora-reproduction", "movie-recommendation-system"] },
+      { name: "Python", usedIn: ["spec-tag", "fuel-analytics", "ev-coolant", "fin-ai", "lora-reproduction", "movie-recommendation-system"], how: "My main language, used in all of the work here." },
       { name: "SQL", usedIn: [] },
-      { name: "FastAPI", usedIn: ["spec-tag", "fin-ai", "movie-recommendation-system"] },
-      { name: "REST APIs", usedIn: [] },
-      { name: "PostgreSQL", usedIn: ["spec-tag"] },
-      { name: "RabbitMQ", usedIn: ["spec-tag"] },
-      { name: "OBD / CAN telemetry", usedIn: ["fuel-analytics", "ev-coolant"] },
+      { name: "FastAPI", usedIn: ["spec-tag", "fin-ai", "movie-recommendation-system"], how: "Serves the vehicle-tag recommender and the movie recommender." },
+      { name: "REST APIs", usedIn: ["movie-recommendation-system"], how: "The movie recommender’s search and recommendation endpoints." },
+      { name: "PostgreSQL", usedIn: ["spec-tag"], how: "Holds the vehicle-tag vectors through pgvector." },
+      { name: "RabbitMQ", usedIn: ["spec-tag"], how: "Built the consumers for tag recommendations and embeddings." },
+      { name: "OBD / CAN telemetry", short: "OBD / CAN data", usedIn: ["fuel-analytics", "ev-coolant"], how: "Fuel-level and battery signals, including gaps and bad readings." },
     ],
   },
   {
     title: "MLOps / cloud",
     items: [
-      { name: "Docker", usedIn: ["movie-recommendation-system"] },
-      { name: "AWS", usedIn: ["spec-tag", "movie-recommendation-system"] },
-      { name: "MLflow", usedIn: [] },
-      { name: "OpenTelemetry", usedIn: [] },
-      { name: "GitHub Actions (CI/CD)", usedIn: [] },
-      { name: "Git", usedIn: [] },
+      { name: "Docker", usedIn: ["movie-recommendation-system"], how: "Packages the movie recommender for AWS Lambda." },
+      { name: "AWS", usedIn: ["spec-tag", "movie-recommendation-system"], how: "Bedrock inference at Intangles and Lambda for the movie recommender." },
+      { name: "MLflow", usedIn: ["movie-recommendation-system"], how: "Experiment tracking in the movie recommender." },
+      { name: "OpenTelemetry", usedIn: ["fin-ai"], how: "Optional tracing for FIN-AI runs." },
+      { name: "GitHub Actions (CI/CD)", short: "GitHub Actions", usedIn: ["fin-ai", "movie-recommendation-system"], how: "Checks and tests for FIN-AI, and deployment for the movie recommender." },
+      { name: "Git", usedIn: ["fin-ai", "lora-reproduction", "movie-recommendation-system"], how: "Version control for all three public projects." },
     ],
   },
 ];

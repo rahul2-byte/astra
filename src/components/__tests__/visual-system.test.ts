@@ -27,7 +27,7 @@ describe("pixel art on paper", () => {
     for (const t of [light, dark]) {
       for (const [ink, paper] of [
         ["ink", "bg"], ["ink", "surface"], ["ink", "marker"], ["ink-muted", "bg"], ["ink-muted", "surface"], ["ink-muted", "surface-2"],
-        ["muted-2", "surface"], ["accent-text", "bg"], ["accent-text", "surface"], ["accent-text", "surface-2"], ["accent-ink", "accent"], ["caveat", "surface"],
+        ["muted-2", "surface"], ["accent-text", "bg"], ["accent-text", "surface"], ["accent-text", "surface-2"], ["accent-ink", "accent"], ["caveat", "surface"], ["muted-2", "bar-tint"], ["accent-text", "bar-tint"],
         ["paper-green-ink", "paper-green"], ["paper-last-ink", "paper-last"], ["paper-last-muted", "paper-last"], ["paper-last-accent", "paper-last"],
         ["ink", "note-1"], ["ink", "note-2"], ["ink", "note-3"], ["ink", "note-4"],
       ]) expect(contrast(t[ink], t[paper]), `${ink} on ${paper}`).toBeGreaterThanOrEqual(4.5);

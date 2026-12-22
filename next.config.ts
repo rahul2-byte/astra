@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/contact", destination: "/#contact", permanent: true },
-      { source: "/resume", destination: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf", permanent: true },
       { source: "/resume_updated_fin_ai.pdf", destination: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf", permanent: true },
       { source: "/resume.pdf", destination: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf", permanent: true },
       { source: "/writing", destination: "/projects", permanent: true },

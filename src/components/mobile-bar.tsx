@@ -9,7 +9,7 @@ export function MobileBar() {
       <Button href={`mailto:${site.email}`} variant="primary">
         Email
       </Button>
-      <Button href={site.resume} variant="secondary" download>
+      <Button href="/resume" variant="secondary">
         Resume
       </Button>
     </div>

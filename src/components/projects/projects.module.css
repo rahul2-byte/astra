@@ -1,0 +1,66 @@
+/* Project spreads: one taped-down sheet per project. */
+.list { display: grid; gap: clamp(3rem, 5vw, 4.5rem); }
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.125rem, 3vw, 2.5rem);
+  color: var(--ink);
+}
+@media (min-width: 1000px) {
+  .spread {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas: "visual lead" "visual story" "stats stats" "foot foot";
+    grid-template-rows: auto 1fr auto auto;
+    gap: 1.25rem clamp(2rem, 3.5vw, 3.25rem);
+  }
+  .spread:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-areas: "lead visual" "story visual" "stats stats" "foot foot"; }
+  .lead { grid-area: lead; }
+  .visual { grid-area: visual; }
+  .story { grid-area: story; }
+  .stats { grid-area: stats; }
+  .foot { grid-area: foot; }
+}
+.tape { top: -0.75rem; left: 2rem; }
+.sticker { position: absolute; z-index: 3; top: -2.5rem; right: 1rem; rotate: 7deg; pointer-events: none; }
+@media (max-width: 999px) { .sticker { scale: 0.8; transform-origin: 100% 0; } .lead { padding-right: 3.5rem; } }
+
+.title { font-family: var(--font-pixel-stack); font-size: clamp(2.125rem, 1.8rem + 1.2vw, 3rem); font-weight: 400; line-height: 0.95; }
+.title a { background: linear-gradient(var(--marker), var(--marker)) 0 80% / 0 45% no-repeat; transition: background-size 240ms steps(8, end); }
+@media (hover: hover) and (pointer: fine) { .title a:hover { background-size: 100% 45%; } }
+.tagline { margin-top: 0.75rem; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
+.visual { min-width: 0; align-self: center; }
+.frame { background: var(--bg); box-shadow: var(--pixel-frame); }
+.screen, .screenWide { background: #282828; }
+.screen { padding: clamp(0.5rem, 2vw, 1.25rem); }
+.screen img, .screenWide img { display: block; width: 100%; height: auto; }
+/* On a phone the whole screenshot would be unreadable, so show its top-left corner at a legible size. */
+@media (max-width: 639px) { .screenWide { overflow: hidden; } .screenWide img { width: 190%; max-width: none; } }
+.visualCaption { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-muted); }
+
+.params { display: block; width: 100%; height: auto; padding: clamp(0.75rem, 2vw, 1.25rem); }
+.frozen { fill: var(--border-strong); opacity: 0.55; }
+.trained { fill: var(--accent); stroke: var(--line); stroke-width: 1; paint-order: stroke; }
+
+.funnel { display: grid; grid-template-columns: 1.4fr 1.15fr 1fr; gap: 0.75rem; padding: clamp(1rem, 2.5vw, 1.75rem); }
+.funnel li { display: grid; grid-template-rows: 1fr auto minmax(3.9em, auto); justify-items: start; min-width: 0; font-size: 0.875rem; line-height: 1.35; color: var(--ink-muted); }
+.funnel svg { align-self: end; max-width: 100%; height: auto; margin-bottom: 1rem; overflow: visible; }
+.funnel strong { font-family: var(--font-pixel-stack); font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); font-weight: 400; line-height: 1; color: var(--ink); }
+.funnel span { margin-top: 0.25rem; }
+
+.story { display: grid; align-content: start; gap: 0.875rem; }
+.story dt { font-family: var(--font-pixel-stack); font-size: 1.25rem; line-height: 1.1; color: var(--accent-text); }
+.story dd { margin-top: 0.125rem; font-size: 1rem; line-height: 1.55; color: var(--muted-2); text-wrap: pretty; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(0.75rem, 3vw, 2rem); padding-block: 1.25rem; border-block: 2px dashed var(--border-strong); }
+.stats strong { display: block; font-family: var(--font-pixel-stack); font-size: clamp(1.625rem, 1rem + 2.4vw, 3rem); font-weight: 400; line-height: 0.9; color: var(--ink); }
+.stats span { display: block; margin-top: 0.375rem; font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem); line-height: 1.35; color: var(--ink-muted); }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.tools { display: flex; flex: 1 1 20rem; flex-wrap: wrap; gap: 0.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) { .title a { transition: none; } }
+@media (forced-colors: active) { .trained { fill: Highlight; } .frozen { fill: GrayText; } }
