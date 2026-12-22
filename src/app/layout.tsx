@@ -11,6 +11,9 @@ import { GridSwitcher } from "@/components/bg-grid/grid-switcher";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+// Orion session recording: the inline stub queues identify()/stop() calls until the loader arrives.
+const orionStub = `!function(w){var h=w.__orion=w.__orion||{},o=w.orion=w.orion||{};h.q=h.q||[];['identify','stop'].forEach(function(m){var f=function(){h.q.push([m,[].slice.call(arguments)])};f.q=1;if(!o[m])o[m]=f;if(!h[m])h[m]=f})}(window)`;
+
 const sansFont = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 // Self-hosted: next/font/google's JetBrains Mono URLs break the Turbopack dev server.
 const monoFont = localFont({
@@ -53,6 +56,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sansFont.variable} ${monoFont.variable} ${pixelFont.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: orionStub }} />
+        <script src="https://t.paradigmmachines.ai/pnm2djsmufux55p3iktw.js" async />
+      </head>
       <body>
         <GridSwitcher />
         <a className="skip-link" href="#main-content">Skip to content</a>
