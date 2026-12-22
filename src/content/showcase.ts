@@ -30,7 +30,7 @@ export const showcase: Record<string, Showcase> = {
     tagline: "A research agent for Indian stocks that cites its sources, or tells you it can’t.",
     problem: "A polished AI report can hide missing evidence.",
     built:
-      "A terminal agent that chooses from nine tools, does the maths in Python instead of the model, and holds back any report with missing citations or unverified numbers.",
+      "A terminal agent with nine tools that does the maths in Python instead of the model, and holds back any report with missing citations or unverified numbers.",
     result: "143 of 150 evaluation cases finished successfully in one live run. That measures execution, not answer accuracy.",
     stats: [
       { value: "143/150", label: "cases finished" },

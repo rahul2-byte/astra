@@ -16,7 +16,7 @@ export const lora: CaseStudy = {
   steps: [
     { title: "Freeze RoBERTa", text: "None of the original 124 million weights change. Only the adapters and a small classifier on top are trained.", source: "docs/architecture.md" },
     { title: "Add two thin matrices beside each target layer", text: "Every query and value layer gets a pair of matrices of rank 8. Twelve blocks, two layers each and 768-wide weights come to 294,912 adapter values. The classifier adds 592,130.", source: "docs/results.md" },
-    { title: "Start from exactly the original model", text: "One matrix starts random and the other starts at zero, so the correction is zero on the first step. The adapted model begins as the same model.", source: "src/lora_study/lora.py#L64-L69" },
+    { title: "Start from exactly the original model", text: "One matrix starts random and the other starts at zero, so the correction is zero on the first step. The adapted model begins as the same model.", source: "src/lora_study/lora.py#L67-L69" },
     { title: "Train three ways on equal terms", text: "Classifier only, everything, and LoRA. All three use the same data, three epochs, batch settings and learning rate, over three random seeds and two tasks: MRPC (do two sentences mean the same?) and SST-2 (is a review positive?).", source: "docs/results.md" },
     { title: "Check it against the library", text: "With the same weights loaded, my layer and Hugging Face PEFT gave identical outputs: the largest difference was 0.0.", source: "docs/reference_parity.md" },
     { title: "Fold it back in", text: "For use, the correction can be added into the frozen weights, leaving an ordinary layer with no extra cost per request.", source: "src/lora_study/lora.py#L84-L98" },
@@ -65,7 +65,7 @@ export const lora: CaseStudy = {
     },
   ],
   hardParts: [
-    { title: "MRPC: the model just said yes", found: "LoRA answered “same meaning” for 408, 395 and 400 of the 408 test pairs. Always saying yes scores 0.6838, so 0.6928 is close to learning nothing. The 0.82 F1 score hides that.", did: "Ran the same setup through PEFT and got the same weak result (0.6961), which points to the settings and not my layer. My guess is too low a learning rate for three epochs. I haven’t tested it, and the write-up says so.", source: "docs/discrepancies.md" },
+    { title: "MRPC: the model just said yes", found: "LoRA answered “same meaning” for 408, 395 and 400 of the 408 test pairs. Always saying yes scores 0.6838, so 0.6928 is close to learning nothing. The 0.82 F1 score hides that.", did: "Ran the same setup through PEFT and got the same weak result (0.6961), which suggests the settings and not my layer. My guess is too low a learning rate for three epochs. I haven’t tested it, and the write-up says so.", source: "docs/discrepancies.md" },
     { title: "The parameter count was wrong", found: "Run summaries claimed about 14.8 million trained parameters. The count ran after the adapters were merged, when the merged layers looked trainable.", did: "Recounted from the saved training files: exactly 887,042. The runner now counts before merging, and the old summaries are kept so the mistake can be seen.", source: "docs/discrepancies.md" },
     { title: "Changing the rank didn’t rescue MRPC", found: "Ranks 1, 2 and 4, two other scalings, and adapters on only one layer type all still answered yes to everything.", did: "Rank 16 did a little better at 0.7108. That is one seed, so I report it as a lead and not as a trend.", source: "docs/results.md" },
   ],

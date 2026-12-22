@@ -80,7 +80,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "The one false alarm was an upgrade of mcp-server-fetch that started Python in a new way.",
+        note: "The one false alarm was an upgrade of mcp-server-fetch, flagged for starting its own copy of Python.",
       },
       {
         id: "secrets",
@@ -115,7 +115,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         stages: [
           { nodes: [{ label: "Stock request", detail: "A request for an NSE/BSE stock arrives at the command-line interface." }] },
           { nodes: [{ label: "Lookup routes", detail: "The stock request is resolved through deterministic lookup routes." }] },
-          { nodes: [{ label: "Tool execution", detail: "The LLM works through nine schema-defined tools under bounded execution." }] },
+          { nodes: [{ label: "Tool execution", detail: "A report on one stock fetches a standard set of evidence. For other questions the model picks from nine tools, within limits." }] },
           { nodes: [{ label: "Python calculations", detail: "The financial calculations are done in Python code, not by the model." }] },
           { nodes: [{ label: "Evidence checks", detail: "Fail-closed publication checks reject reports with missing citations, unsupported major claims, or numeric facts without verified data." }] },
           {
@@ -481,7 +481,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
     decisions: [
       { title: "Two searches are better than one", detail: "Meaning-based search is weak on codes and exact names. Keyword search is weak on paraphrases. Together they cover both." },
       { title: "Refuse rather than guess", detail: "A missing answer costs a minute. A confident wrong one can cost far more." },
-      { title: "No agent framework", detail: "The pipeline is a few hundred lines of plain Python, so every step can be read and tested." },
+      { title: "No agent framework", detail: "The pipeline is plain Python, so every step can be read and tested." },
       { title: "The model can be swapped", detail: "It sits behind one function that works with OpenRouter, Anthropic or OpenAI." },
     ],
   },

@@ -99,7 +99,7 @@ export const projects: Project[] = [
     category: "Financial research · applied AI",
     group: "AI agents",
     summary:
-      "A research agent for Indian stocks that runs in the terminal. The model picks the tools and writes the report. Code does the maths and checks every number before you see it.",
+      "A research agent for Indian stocks that runs in the terminal. The model writes the report. Code does the maths and checks every number before you see it.",
     role: "CLI and research workflow",
     tools: ["Python", "TypeScript", "Ink", "FastAPI", "TA-Lib", "YFinance", "Upstox", "TinyFish"],
     repository: "https://github.com/rahul2-byte/financial-analyst-system",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     problem:
       "Stock research combines prices, company data, news, calculations, and model-written summaries. I built FIN-AI to keep sources visible so a polished report cannot hide missing evidence.",
     approach: [
-      "You ask about an NSE or BSE stock in the terminal. Simple lookups follow fixed rules. For a full report, a language model chooses from nine tools within set limits, and Python does all the calculations.",
+      "You ask about an NSE or BSE stock in the terminal. Simple lookups follow fixed rules. A report on one stock starts from a standard set of evidence, fetched all at once. For other questions a language model picks from nine tools, within set limits. Python does all the calculations.",
       "Before a report is shown, code looks for missing citations, unsupported claims and numbers with no verified source. If the problems can’t be fixed, you get a plain summary of the evidence instead.",
       "I tested it on 150 cases. The data behind each one is saved, so a failed case can be replayed later without calling the live services.",
     ],
@@ -273,7 +273,7 @@ export const projects: Project[] = [
     approach: [
       "Each question runs a keyword search and a meaning-based search over the documents. The model sees only the best passages and must cite a file and page for what it says.",
       "Code then compares every citation with the passages that were retrieved. Made-up ones are removed, and an answer with none left is refused.",
-      "It is two small web apps: a chat for readers, and a console where the owner manages documents. There is no agent framework, only a few hundred lines of Python you can read end to end.",
+      "It is two small web apps: a chat for readers, and a console where the owner manages documents. There is no agent framework: searching, answering and checking are plain Python you can read end to end.",
     ],
     what: [
       { label: "Search", value: "bm25 + faiss, fused" },

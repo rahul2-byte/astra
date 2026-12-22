@@ -19,9 +19,11 @@ export function CopyCommandsButton({ commands }: { commands: string }) {
     timer.current = setTimeout(() => setState("idle"), 2000);
   }
 
+  const message = state === "copied" ? "Copied" : state === "failed" ? "Select and copy by hand" : "";
   return (
-    <button type="button" className={styles.copy} onClick={copy}>
-      <span role="status">{state === "copied" ? "Copied" : state === "failed" ? "Select and copy by hand" : "Copy commands"}</span>
-    </button>
+    <>
+      <button type="button" className={styles.copy} onClick={copy}>{message || "Copy commands"}</button>
+      <span className="sr-only" role="status">{message}</span>
+    </>
   );
 }
