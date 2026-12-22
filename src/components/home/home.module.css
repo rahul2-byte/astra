@@ -346,6 +346,8 @@
 }
 
 .projectPreview { min-width: 0; }
+/* The terminal replay button has to stay above the stretched title link. */
+.projectPreview button { position: relative; z-index: 2; }
 .projectBody { min-width: 0; }
 
 .projectTitle { font-family: var(--font-pixel-stack); font-size: clamp(1.75rem, 1.6rem + 0.5vw, 2rem); font-weight: 400; line-height: 1.05; color: var(--ink); }
