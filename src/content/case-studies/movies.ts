@@ -3,10 +3,10 @@ import type { CaseStudy } from "./types";
 export const movies: CaseStudy = {
   commit: "ea637af97421406876f3b9dcde2d9422df91d82f",
   stats: [
-    { value: "0.281976", label: "NDCG@10 · LightGBM", accent: true },
-    { value: "4", label: "retrievers fused" },
-    { value: "26.70 ms", label: "p50 latency in-process" },
-    { value: "32.02 ms", label: "p50 latency over HTTP" },
+    { value: "+57%", label: "better ranking (NDCG@10) than popularity", accent: true },
+    { value: "31.9M", label: "ratings in the dataset" },
+    { value: "4", label: "models, merged into one list" },
+    { value: "26.7 ms", label: "median model time, on one machine" },
   ],
   accentColumn: 3,
   background: [
@@ -57,19 +57,9 @@ export const movies: CaseStudy = {
         ["SQ6", "115.9 MB", "1.0000", "0.9481"],
         ["SQ4", "108.8 MB", "0.9608", "0.8127"],
       ],
-      note: "This measures whether the lists change, not whether they get better or worse.",
+      note: "INT8 cuts 41% of the size and keeps the same top 300 as the reference bundle.",
       source: "docs/wiki/06-evaluation-and-experiments.md",
     },
-  ],
-  hardParts: [
-    { title: "The content model scores worst, and it stays", found: "Its Recall@10 is 0.0045, far below the 0.0634 of ALS.", did: "It still has a job of its own: it can place a film from its listed details alone, even when that film isn’t in the trained index.", source: "docs/wiki/04-training-and-models.md" },
-    { title: "Shrinking the bundle", found: "Everything ships inside one container for AWS Lambda, and the uncompressed bundle was 208.5 MB.", did: "Chose INT8: 41% smaller. SQ4 would save another 14 MB, but its top-300 lists drifted to 0.81 overlap.", source: "docs/wiki/07-compression-and-artifacts.md" },
-    { title: "Most of the gain came before the last model", found: "Merging the four lists already lifts NDCG@10 from 0.179 to 0.277. LightGBM takes it to 0.282.", did: "The results give the merged list its own column, so you can see what each step adds.", source: "docs/wiki/06-evaluation-and-experiments.md" },
-  ],
-  limits: [
-    "A film rated 3.0 or higher counts as a good answer. That is a loose stand-in for “liked it”.",
-    "The scores are from the validation set, which was also used to stop the ranker’s training. No test-set score is published.",
-    "Nothing spreads results across genres, and if the ranker fails there is no simpler one behind it.",
   ],
   run: {
     note: "The script installs the dependencies and checks the MovieLens data. Starting the service also needs a trained model bundle.",

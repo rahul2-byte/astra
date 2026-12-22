@@ -1,0 +1,22 @@
+.scene { display: block; width: 100%; height: auto; }
+
+/* Two-frame loops, like an old cartridge. They run only while the card is under the pointer or focused, or marked live. */
+.bob, .bobLate, .waves, .beam, .creep, .tick, .pulse, .film, .pull { animation: 1200ms steps(2, jump-none) infinite alternate paused; }
+.bob { animation-name: bob; }
+.bobLate { animation-name: bob; animation-delay: -600ms; }
+.waves { animation-name: drift; }
+.beam { animation-name: blink; animation-duration: 500ms; }
+.creep { animation-name: creep; animation-timing-function: steps(5, jump-none); }
+.tick { animation-name: bob; animation-duration: 400ms; }
+.pulse { animation-name: blink; }
+.film { animation-name: flicker; animation-duration: 300ms; }
+.pull { animation-name: bob; }
+:is([data-live], [data-card]:hover, [data-card]:focus-within) :is(.bob, .bobLate, .waves, .beam, .creep, .tick, .pulse, .film, .pull) { animation-play-state: running; }
+
+@keyframes bob { to { transform: translateY(-2px); } }
+@keyframes drift { to { transform: translateX(4px); } }
+@keyframes blink { to { opacity: 0.35; } }
+@keyframes creep { to { transform: translateX(-10px); } }
+@keyframes flicker { to { opacity: 0.88; } }
+
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }

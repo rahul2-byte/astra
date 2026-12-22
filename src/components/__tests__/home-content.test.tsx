@@ -63,11 +63,11 @@ describe("home page content", () => {
       expect(within(work).getByRole("heading", { name: workstream.title })).toBeInTheDocument();
       expect(within(work).getByText(workstream.metric.value)).toBeInTheDocument();
       for (const tag of workstream.tags) expect(within(work).getAllByText(tag).length).toBeGreaterThan(0);
-      const diagram = within(work).getByRole("list", { name: `${workstream.title} pipeline` });
-      const nodes = diagram.querySelectorAll(":scope > li");
+      const diagram = within(work).getByRole("tablist", { name: `${workstream.title} pipeline` });
+      const nodes = within(diagram).getAllByRole("tab");
       expect(nodes).toHaveLength(workstream.flow.length);
       for (const [index, node] of workstream.flow.entries()) {
-        expect(nodes[index].querySelector("strong")).toHaveTextContent(node.label);
+        expect(nodes[index]).toHaveAccessibleName(node.label);
       }
     }
   });
@@ -79,7 +79,7 @@ describe("home page content", () => {
     for (const project of projects) {
       const section = within(projectsSection);
       expect(section.getByRole("link", { name: project.title })).toHaveAttribute("href", `/projects/${project.slug}`);
-      expect(section.getByRole("link", { name: `View ${project.title} repository on GitHub` })).toHaveAttribute("href", project.repository);
+      if (project.repository) expect(section.getByRole("link", { name: `View ${project.title} repository on GitHub` })).toHaveAttribute("href", project.repository);
       expect(within(projectsSection).getByRole("heading", { name: project.title })).toBeInTheDocument();
     }
     expect(within(projectsSection).getByText("143/150")).toBeInTheDocument();
@@ -116,7 +116,9 @@ describe("home page content", () => {
     expect(skills.getByRole("button", { name: "FIN-AI" })).toHaveAttribute("aria-pressed", "true");
     expect(skills.getByRole("button", { name: "Tool calling" })).toHaveAttribute("data-on", "true");
     expect(skills.getByRole("button", { name: "PyTorch" })).not.toHaveAttribute("data-on");
-    expect(skills.queryByRole("button", { name: "SQL" })).not.toBeInTheDocument();
+
+    fireEvent.click(skills.getByRole("button", { name: "SQL" }));
+    expect(within(skills.getByRole("list", { name: "Where I used SQL" })).getByRole("link", { name: /Undercurrent/ })).toHaveAttribute("href", "/projects/undercurrent");
   });
 
   it("has an icon for every skill, and a sentence for every skill it links to work", () => {
@@ -162,7 +164,7 @@ describe("home page content", () => {
   it("orders the five numbered sections", () => {
     render(<Home />);
     const main = screen.getByRole("main");
-    expect(main.textContent).toMatch(/Work[\s\S]*Projects[\s\S]*Skills[\s\S]*Resume[\s\S]*Contact/);
+    expect(main.textContent).toMatch(/Work[\s\S]*Personal projects[\s\S]*Skills[\s\S]*Resume[\s\S]*Contact/);
   });
 
   it("contains none of the design's invented text", () => {

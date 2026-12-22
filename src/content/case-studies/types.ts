@@ -14,8 +14,6 @@ export type Shot =
 
 export type DetailTable = EvidenceTable & { title: string; source: SourcePath; accentColumn?: number };
 
-export type HardPart = { title: string; found: string; did: string; source: SourcePath };
-
 /** One figure on the page, the words in the repository that back it, and where they are. */
 export type Receipt = { claim: string; quote: string; source: SourcePath };
 
@@ -27,11 +25,10 @@ export type CaseStudy = {
   accentColumn: number;
   background: string[];
   steps: Step[];
-  excerpt: Excerpt;
+  excerpt?: Excerpt;
   shots: Shot[];
   tables: DetailTable[];
-  hardParts: HardPart[];
-  limits: string[];
-  run: { note: string; commands: string; source: SourcePath };
+  /** Left out for a project whose repository is private. */
+  run?: { note: string; commands: string; source: SourcePath };
   receipts: Receipt[];
 };

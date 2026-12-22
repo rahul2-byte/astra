@@ -12,7 +12,7 @@ type Props = {
 };
 
 /** One path per colour, runs merged, so a sprite is a handful of nodes. */
-function paths(rows: string[]) {
+export function paths(rows: string[]) {
   const out: Record<string, string> = {};
   rows.forEach((row, y) => {
     for (let x = 0; x < row.length; ) {

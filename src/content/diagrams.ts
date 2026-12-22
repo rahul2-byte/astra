@@ -1,12 +1,8 @@
 /**
  * Diagram and chart data for each case study.
- * Every number is copied from the project's published evidence, and every flow step or decision
+ * Every number is copied from the project's published evidence, and every decision
  * restates something in src/content/projects.ts or src/content/case-studies/.
  */
-
-export type FlowNode = { label: string; detail: string };
-export type FlowStage = { caption?: string; nodes: FlowNode[] };
-export type Flow = { title: string; intro: string; stages: FlowStage[] };
 
 export type BarItem = { label: string; value: number; display: string; highlight?: boolean };
 export type BarGroup = { label?: string; bars: BarItem[] };
@@ -19,33 +15,59 @@ export type ChartTab =
 export type Decision = { title: string; detail: string };
 
 export type ProjectDiagrams = {
-  flows: Flow[];
   tabs: ChartTab[];
   decisions: Decision[];
 };
 
 export const diagrams: Record<string, ProjectDiagrams> = {
-  tripline: {
-    flows: [
+  undercurrent: {
+    tabs: [
       {
-        title: "From a trusted version to a checked update",
-        intro: "Select a step to see what it does. The last step has two possible outcomes.",
-        stages: [
-          { nodes: [{ label: "Trusted version", detail: "The server version you already use, taken from npm or PyPI. Its install scripts never run." }] },
-          { nodes: [{ label: "Record", detail: "It runs once in a sealed Docker container while strace and a fake network record what it does." }] },
-          { nodes: [{ label: "Policy", detail: "The recording becomes a policy file: allowed files, programs, hosts, ports and variables." }] },
-          { nodes: [{ label: "Run the update", detail: "The new version runs under the old version’s policy, with fake secrets planted for it to find." }] },
-          { nodes: [{ label: "Compare", detail: "New behaviour is ranked by severity, with evidence and whether it was blocked." }] },
-          {
-            caption: "Outcome",
-            nodes: [
-              { label: "Nothing new", detail: "The update does what the old version did. The command exits with 0." },
-              { label: "Stop and look", detail: "Something of medium severity or higher turned up. The command exits with 1, so a build can stop." },
-            ],
-          },
-        ],
+        id: "came-true",
+        label: "Came true",
+        kind: "bars",
+        heading: "Predictions that came true, %",
+        max: 100,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 70, display: "70.0%", highlight: true },
+          { label: "Random market", value: 3.4, display: "3.4%" },
+        ] }],
+        note: "327 calls and 328 random markets, replayed from 8 to 12 December 2026.",
+      },
+      {
+        id: "first-warning",
+        label: "First warning",
+        kind: "bars",
+        heading: "How often the first warning in a market was right, %",
+        max: 100,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 83, display: "83%", highlight: true },
+          { label: "Busiest market", value: 43, display: "43%" },
+        ] }],
+        note: "On weeks the model had not seen. The simple rule picks the market with the most money in the last hour, about as often.",
+      },
+      {
+        id: "alarms",
+        label: "False alarms",
+        kind: "bars",
+        heading: "Move detector: false alarms per quiet market-day. Lower is better.",
+        max: 1.2,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 0.23, display: "0.23", highlight: true },
+          { label: "10-point rule", value: 1.13, display: "1.13" },
+        ] }],
+        note: "Measured on market-days where nothing happened.",
       },
     ],
+    decisions: [
+      { title: "Every call gets an opponent", detail: "A random market is drawn at the same moment and judged by the same rules, so the score always has something to beat." },
+      { title: "The line was drawn first", detail: "The 80% threshold was fixed before any result was read, so it couldn’t be tuned to look better." },
+      { title: "One set of code", detail: "The live system and the research use the same code for moves and features, so their numbers agree." },
+      { title: "Go to the source", detail: "When the public data disagreed with itself, the blockchain’s own clock settled it." },
+    ],
+  },
+
+  tripline: {
     tabs: [
       {
         id: "caught",
@@ -80,7 +102,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "The one false alarm was an upgrade of mcp-server-fetch, flagged for starting its own copy of Python.",
+        note: "19 real upgrades of 10 public servers.",
       },
       {
         id: "secrets",
@@ -108,47 +130,17 @@ export const diagrams: Record<string, ProjectDiagrams> = {
   },
 
   "fin-ai": {
-    flows: [
-      {
-        title: "From a stock request to a report",
-        intro: "Select a step to see what it does. The last step has two possible outcomes.",
-        stages: [
-          { nodes: [{ label: "Stock request", detail: "A request for an NSE/BSE stock arrives at the command-line interface." }] },
-          { nodes: [{ label: "Lookup routes", detail: "The stock request is resolved through deterministic lookup routes." }] },
-          { nodes: [{ label: "Tool execution", detail: "A report on one stock fetches a standard set of evidence. For other questions the model picks from nine tools, within limits." }] },
-          { nodes: [{ label: "Python calculations", detail: "The financial calculations are done in Python code, not by the model." }] },
-          { nodes: [{ label: "Evidence checks", detail: "Fail-closed publication checks reject reports with missing citations, unsupported major claims, or numeric facts without verified data." }] },
-          {
-            caption: "Outcome",
-            nodes: [
-              { label: "Report", detail: "A report that passes every publication check is returned." },
-              { label: "Limited-evidence result", detail: "When a check fails, the system returns a limited-evidence result instead of a polished report." },
-            ],
-          },
-        ],
-      },
-      {
-        title: "How runs are evaluated and replayed",
-        intro: "Evaluation can run against live providers or against recorded data.",
-        stages: [
-          { nodes: [{ label: "Live run", detail: "The evaluation includes live runs against data providers." }] },
-          { nodes: [{ label: "Snapshots and transcripts", detail: "Provider snapshots and transcripts are used to inspect tool decisions." }] },
-          { nodes: [{ label: "Replay", detail: "Failures can be replayed without live provider calls." }] },
-          { nodes: [{ label: "150-case evaluation", detail: "The live/replay evaluation covers 150 cases and measures execution outcomes and latency, not answer accuracy." }] },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "outcomes",
         label: "Outcomes",
         kind: "units",
-        heading: "143 of 150 cases ended in terminal success",
+        heading: "143 of 150 cases ran to a finished report",
         total: 150,
         filled: 143,
-        filledLabel: "Terminal success",
-        restLabel: "Not a terminal success",
-        note: "One live run of the 150-case evaluation. Terminal success measures execution, not answer accuracy.",
+        filledLabel: "Finished",
+        restLabel: "Other outcomes",
+        note: "One live run of the 150-case evaluation.",
       },
       {
         id: "latency",
@@ -164,49 +156,18 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "One live run. The tail (p95) is more than twice the median.",
+        note: "One live run.",
       },
     ],
     decisions: [
       { title: "Calculations stay in Python", detail: "Numbers are computed by Python code, so the model never does the arithmetic." },
       { title: "Publication fails closed", detail: "A report with missing citations, unsupported major claims, or unverified numeric facts is not published. It becomes a limited-evidence result." },
       { title: "Tool use is bounded", detail: "The model works through nine schema-defined tools under bounded execution rather than open-ended calls." },
-      { title: "Failures can be replayed", detail: "Provider snapshots and transcripts let a failing case be replayed without live provider calls." },
+      { title: "Any run can be replayed", detail: "Provider snapshots and transcripts are saved, so a run can be repeated without live provider calls." },
     ],
   },
 
   "lora-reproduction": {
-    flows: [
-      {
-        title: "How the study was run",
-        intro: "Select a step to see what it does. Three methods are trained in parallel under the same protocol.",
-        stages: [
-          { nodes: [{ label: "Pin the protocol", detail: "Model and data revisions are pinned. GLUE validation sets are used only for evaluation, not for tuning." }] },
-          {
-            caption: "In parallel",
-            nodes: [
-              { label: "Head-only", detail: "Only the classifier head is trained. This is the baseline." },
-              { label: "Full fine-tuning", detail: "Every RoBERTa parameter is trained: 124,647,170 trainable parameters." },
-              { label: "LoRA", detail: "Frozen base weights with low-rank adapters: 887,042 trainable parameters." },
-            ],
-          },
-          { nodes: [{ label: "Three seeds", detail: "Each method is run across three seeds on MRPC and SST-2 and reported as mean ± sample standard deviation." }] },
-          { nodes: [{ label: "Record the costs", detail: "Scores, trainable parameters, GPU memory, run time, and artifact size are tracked for every run." }] },
-          { nodes: [{ label: "Report the results", detail: "Reports come from saved run artifacts, including the weak MRPC scores." }] },
-        ],
-      },
-      {
-        title: "Inside a LoRA adapter",
-        intro: "How the custom PyTorch adapters are built and checked.",
-        stages: [
-          { nodes: [{ label: "Frozen base weights", detail: "RoBERTa's original weights are not updated during LoRA training." }] },
-          { nodes: [{ label: "Adapter injection", detail: "Adapters are injected into the query and value projections using safe module injection." }] },
-          { nodes: [{ label: "Rank and scaling", detail: "Rank/alpha scaling, adapter dropout, and paper-style initialization control the adapter's behavior." }] },
-          { nodes: [{ label: "Merged export", detail: "Adapters can be merged into the base model for inference. The base model and tokenizer are still required." }] },
-          { nodes: [{ label: "Parity tests", detail: "Tests validate forward parity with PEFT." }] },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "accuracy",
@@ -230,7 +191,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "SST-2 stayed close to full fine-tuning. MRPC was weak under the shared settings. Validation-set results only; they should not be read as GLUE test results.",
+        note: "Scores on the official GLUE validation sets.",
       },
       {
         id: "parameters",
@@ -278,7 +239,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "99.28% smaller. The base RoBERTa model is still needed for LoRA inference.",
+        note: "99.28% smaller.",
       },
       {
         id: "runs",
@@ -297,43 +258,11 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       { title: "Same settings for every method", detail: "All methods used three epochs and the same learning rate." },
       { title: "Only adapters are trained", detail: "Base weights stay frozen; adapters sit on the query and value projections." },
       { title: "Reports come from saved artifacts", detail: "Tables and figures are rebuilt from the files each run saved, and each run’s settings are saved with it." },
-      { title: "Weak results are reported", detail: "LoRA's MRPC scores are weak and its predictions skewed positive, so F1 alone would overstate performance. Accuracy is shown alongside it." },
+      { title: "Checked against the library", detail: "The same weights give the same output in my layer and in Hugging Face’s, to the last digit." },
     ],
   },
 
   "movie-recommendation-system": {
-    flows: [
-      {
-        title: "From five films to a ranked list",
-        intro: "Select a step to see what it does. Four retrieval models run in parallel.",
-        stages: [
-          { nodes: [{ label: "Seed films", detail: "Someone searches the catalog and picks up to five films. No account is needed." }] },
-          {
-            caption: "In parallel",
-            nodes: [
-              { label: "ALS", detail: "An ALS model retrieves candidate films." },
-              { label: "Item graph", detail: "An item-graph model retrieves candidate films." },
-              { label: "Two-tower", detail: "A two-tower model retrieves candidate films." },
-              { label: "Content", detail: "A content model retrieves candidate films." },
-            ],
-          },
-          { nodes: [{ label: "Rank fusion", detail: "Reciprocal-rank fusion combines the four candidate lists into one shortlist." }] },
-          { nodes: [{ label: "LightGBM rerank", detail: "LightGBM reranks the shortlist instead of scoring the full catalog." }] },
-          { nodes: [{ label: "Recommendations", detail: "TMDB details are added and FastAPI returns the recommendations to the interface." }] },
-        ],
-      },
-      {
-        title: "How it is built and shipped",
-        intro: "Everything the service needs ships together.",
-        stages: [
-          { nodes: [{ label: "MovieLens and TMDB", detail: "MovieLens and TMDB data feed the pipeline." }] },
-          { nodes: [{ label: "Train models", detail: "ALS, item-graph, two-tower, and content models retrieve films, and LightGBM reranks the shortlist." }] },
-          { nodes: [{ label: "Immutable bundle", detail: "Models, indexes, and feature data ship in one immutable bundle." }] },
-          { nodes: [{ label: "FastAPI", detail: "FastAPI serves requests locally or in Docker on AWS Lambda." }] },
-          { nodes: [{ label: "Next.js interface", detail: "The interface lets people search, choose up to five films, and review recommendations." }] },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "ndcg",
@@ -350,7 +279,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "Offline ranking metric. Fusion accounts for most of the gain over popularity; LightGBM adds a smaller one.",
+        note: "Offline ranking metric. Merging the four lists gives the first big step, and LightGBM adds the last one.",
       },
       {
         id: "map",
@@ -410,45 +339,18 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "Five seed films per request. These figures do not include Lambda cold starts or production network overhead.",
+        note: "Five films per request, on one machine.",
       },
     ],
     decisions: [
       { title: "Rerank a shortlist, not the catalog", detail: "Candidates are retrieved first and LightGBM reranks only the shortlist, instead of scoring every film." },
       { title: "Four retrievers, fused", detail: "ALS, item-graph, two-tower, and content models each retrieve films; reciprocal-rank fusion combines their lists." },
       { title: "One immutable bundle", detail: "Models, indexes, and feature data ship together in one immutable bundle." },
-      { title: "Mood labels are not ranking signals", detail: "The interface shows mood labels, but they do not affect ranking yet. Recommendations use only the selected films." },
-      { title: "The ranker cannot add what retrieval missed", detail: "Reranking only reorders the shortlist, so a film the retrieval stage missed cannot be surfaced." },
+      { title: "Merge by place, not by score", detail: "The four models score on different scales, so only the order of each list is used." },
     ],
   },
 
   "document-qa-chatbot": {
-    flows: [
-      {
-        title: "From a question to a cited answer",
-        intro: "Select a step to see what it does. Two searches run for every question.",
-        stages: [
-          { nodes: [{ label: "Question", detail: "A follow-up is first rewritten so it makes sense alone. Greetings and obvious prompt injections get a built-in reply and never reach the model." }] },
-          {
-            caption: "Two searches",
-            nodes: [
-              { label: "Keyword search", detail: "BM25 finds exact terms, such as the category code RC.RP." },
-              { label: "Meaning search", detail: "Embeddings in a FAISS index find passages that say the same thing in other words." },
-            ],
-          },
-          { nodes: [{ label: "Merge", detail: "The lists are merged by position. The best 8 passages go on, or 4 for a brief answer." }] },
-          { nodes: [{ label: "Write", detail: "The model answers from those passages only and cites a file and page." }] },
-          { nodes: [{ label: "Check citations", detail: "Code compares each citation with the passages retrieved and removes any that don’t match." }] },
-          {
-            caption: "Outcome",
-            nodes: [
-              { label: "Cited answer", detail: "At least one citation is valid. Each one opens the PDF at that page." },
-              { label: "Refusal", detail: "No valid citation, or nothing found: it says it couldn’t find this in the documents." },
-            ],
-          },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "questions",
@@ -459,7 +361,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         filled: 10,
         filledLabel: "Passed",
         restLabel: "Failed",
-        note: "8 answers cited an expected page and 2 trap questions were refused. One run, ten questions.",
+        note: "8 answers cited an expected page and 2 trick questions were turned down.",
       },
       {
         id: "first-token",

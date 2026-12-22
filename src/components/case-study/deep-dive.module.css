@@ -1,4 +1,4 @@
-/* The long half of a case study: steps, code, pictures, tables, hard parts and the receipt. */
+/* The long half of a case study: code, pictures, tables and the receipt. */
 
 .source {
   display: inline-block;
@@ -17,14 +17,8 @@
 
 .blockTitle { font-family: var(--font-pixel-stack); font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem); font-weight: 400; line-height: 1.05; color: var(--ink); text-wrap: balance; }
 
-/* Steps */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2.25rem; }
-.steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-content: start; column-gap: 0.875rem; }
-.steps li > :not(.stepNumber) { grid-column: 2; }
-.steps p { margin-top: 0.375rem; font-size: 1rem; line-height: 1.6; color: var(--muted-2); text-wrap: pretty; }
-.steps .source { justify-self: start; margin-top: 0.375rem; }
-.stepNumber { grid-row: 1 / span 3; align-self: start; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; background: var(--accent); box-shadow: var(--pixel-frame); color: var(--accent-ink); font-family: var(--font-pixel-stack); font-size: 1.625rem; line-height: 1; }
-.stepTitle { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.file { color: var(--ink-muted); font-family: var(--font-mono-stack); font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.receipt .file, .receiptTotal span { color: var(--receipt-ink); }
 
 /* Code and terminal output */
 .code {
@@ -50,13 +44,18 @@
 .excerpt .source { justify-self: start; }
 
 /* Pictures of it working */
-.shots { display: grid; gap: 2.25rem clamp(1.5rem, 3vw, 2.25rem); margin-top: 1.75rem; }
+.shots { display: grid; gap: 3rem clamp(1.75rem, 4vw, 3rem); margin-top: clamp(3.5rem, 6vw, 4.5rem); }
 @media (min-width: 768px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide { grid-column: 1 / -1; } }
 .shots li { min-width: 0; }
 .shots figure { margin: 0; }
 .shots figcaption { max-width: 44rem; margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
 .shotTitle { margin-bottom: 0.75rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.image { display: block; width: 100%; height: auto; box-shadow: var(--pixel-frame); }
+/* A print, taped to the page. */
+.photo { position: relative; display: block; padding: 0.625rem 0.625rem 1rem; background: #fff; box-shadow: 0 0 0 1px #93a896, 6px 8px 0 0 var(--shade); }
+.photo :global(.tape) { top: -0.75rem; left: calc(50% - 2.25rem); }
+.shots li:not(.wide):nth-child(odd) .photo { rotate: -0.6deg; }
+.shots li:not(.wide):nth-child(even) .photo { rotate: 0.6deg; }
+.image { display: block; width: 100%; height: auto; }
 
 /* Extra tables */
 .detail { margin-top: 2.75rem; }
@@ -64,23 +63,10 @@
 .detail td:first-child { min-width: 13rem; white-space: normal; }
 .tableNote { max-width: 45rem; margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
 
-/* Hard parts */
-.hardParts { margin-top: 1.5rem; }
-.hardParts > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.125rem; align-items: center; padding-block: 1.75rem; }
-.hardParts > li + li { border-top: 2px dashed var(--border-strong); }
-.hardParts > li:last-child { padding-bottom: 0; }
-.hardParts dl { grid-column: 1 / -1; display: grid; gap: 1.125rem clamp(1.5rem, 4vw, 3rem); margin-top: 1.125rem; }
-@media (min-width: 768px) { .hardParts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.hardParts dt { font-weight: 600; color: var(--ink); }
-.hardParts dd { margin-top: 0.25rem; font-size: 1rem; line-height: 1.6; color: var(--muted-2); text-wrap: pretty; }
-.hardParts .source { grid-column: 1 / -1; justify-self: start; margin-top: 0.75rem; }
-
-.limits { display: grid; gap: 0.75rem; max-width: 46rem; margin-top: 1.5rem; }
-.limits li { position: relative; padding-left: 1.5rem; font-size: 1rem; line-height: 1.6; color: var(--muted-2); }
-.limits li::before { content: ""; position: absolute; top: 0.6em; left: 0; width: 8px; height: 8px; background: var(--caveat); }
-
 /* The receipt: a strip of till paper with a zigzag end, above the commands. */
+.receiptIntro { max-width: 44rem; color: var(--ink-muted); line-height: 1.6; }
 .checkIt { display: grid; gap: 2.75rem; margin-top: 1.75rem; }
+@media (min-width: 1100px) { .checkIt:has(.run) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; } }
 .receiptShadow { filter: drop-shadow(5px 7px 0 var(--shade)); }
 .receipt {
   --tooth: 8px;
@@ -109,8 +95,8 @@
 .run { min-width: 0; }
 .run > p { margin: 0.75rem 0 1.25rem; font-size: 1rem; line-height: 1.6; color: var(--muted-2); }
 .runFoot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.25rem; }
-.copy { min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--accent); box-shadow: var(--pixel-frame); color: var(--accent-ink); font: 600 0.875rem/1 var(--font-mono-stack); cursor: pointer; }
+.copy { min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--paper-last-accent); color: var(--paper-last); font: 600 0.875rem/1 var(--font-mono-stack); cursor: pointer; }
 .copy:active { translate: 1px 1px; }
 .copy:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
 
-@media (forced-colors: active) { .limits li::before { background: CanvasText; } .receipt { border: 1px solid CanvasText; } }
+@media (forced-colors: active) { .receipt { border: 1px solid CanvasText; } }

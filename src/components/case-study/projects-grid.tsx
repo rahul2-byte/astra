@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ProjectSpread } from "@/components/projects/project-spread";
-import spreads from "@/components/projects/projects.module.css";
+import { GameCard } from "@/components/projects/game-card";
+import cards from "@/components/projects/game-card.module.css";
 import { projects } from "@/content/projects";
 import styles from "./case-study.module.css";
 
-const FILTERS = ["All", "AI agents", "Document search", "Fine-tuning", "Recommenders"];
+const FILTERS = ["All", ...new Set(projects.map(({ group }) => group))];
 
-/** Filter chips + the project spreads for the /projects index. */
+/** Filter chips + the deck of project cards for the /projects index. */
 export function ProjectsGrid() {
   const [active, setActive] = useState("All");
   const visible = projects.filter((project) => active === "All" || project.group === active);
@@ -17,21 +17,13 @@ export function ProjectsGrid() {
     <>
       <div className={styles.filterRow} role="group" aria-label="Filter projects">
         {FILTERS.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={styles.filterChip}
-            aria-pressed={active === filter}
-            onClick={() => setActive(filter)}
-          >
+          <button key={filter} type="button" className={styles.filterChip} aria-pressed={active === filter} onClick={() => setActive(filter)}>
             {filter}
           </button>
         ))}
       </div>
-      <ol className={`${spreads.list} ${styles.spreads}`} aria-label="All projects">
-        {visible.map((project) => (
-          <ProjectSpread key={project.slug} project={project} level={2} />
-        ))}
+      <ol className={`${cards.deck} ${styles.deck}`} aria-label="All projects">
+        {visible.map((project) => <GameCard key={project.slug} project={project} level={2} />)}
       </ol>
     </>
   );

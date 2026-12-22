@@ -4,6 +4,7 @@ import { finAi } from "./fin-ai";
 import { lora } from "./lora";
 import { movies } from "./movies";
 import { tripline } from "./tripline";
+import { undercurrent } from "./undercurrent";
 
 export type * from "./types";
 
@@ -12,6 +13,7 @@ export type * from "./types";
  * pinned commit; `receipts` holds the exact words behind the main figures.
  */
 export const caseStudies: Record<string, CaseStudy> = {
+  undercurrent,
   tripline,
   "fin-ai": finAi,
   "lora-reproduction": lora,

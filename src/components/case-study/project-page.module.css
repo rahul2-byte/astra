@@ -1,0 +1,67 @@
+/* A project page: the home page's pad, notes and torn sheets, with the project's own card colour in --card. */
+.hero { width: var(--col); margin-inline: auto; padding-block: clamp(1.5rem, 4svh, 3rem) clamp(5rem, 9vw, 7.5rem); }
+.heroMain { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+@media (min-width: 1024px) { .heroMain { grid-template-columns: minmax(0, 1.1fr) minmax(24rem, 1fr); } }
+.heroText { min-width: 0; }
+.title { overflow-wrap: break-word; font-family: var(--font-pixel-stack); font-size: clamp(3rem, 2rem + 4.4vw, 6rem); font-weight: 400; line-height: 0.92; text-transform: lowercase; text-wrap: balance; }
+.title[data-long] { font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem); line-height: 1; }
+/* Mark every line of a long title, not the middle of the block. */
+.title > span { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tagline { max-width: 34rem; margin-top: 1.25rem; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.summary { max-width: 36rem; margin-top: 0.875rem; line-height: 1.6; color: var(--muted-2); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+/* The picture from the project's card, at poster size. */
+.poster { position: relative; min-width: 0; padding: 0.875rem 0.875rem 0; background: var(--card); color: #12211a; rotate: 1.5deg; box-shadow: 0 -4px 0 0 #12211a, 0 4px 0 0 #12211a, -4px 0 0 0 #12211a, 4px 0 0 0 #12211a, 10px 14px 0 0 var(--shade); }
+.posterScreen { box-shadow: 0 0 0 4px #12211a; }
+.posterFoot { display: flex; gap: 1.25rem; padding: 0.875rem 0.25rem 0.75rem; font-family: var(--font-pixel-stack); font-size: 1.5rem; line-height: 1; }
+.poster .sticker { position: absolute; right: 1.5rem; bottom: -2.25rem; rotate: 7deg; }
+@media (max-width: 1023px) { .poster .sticker { display: none; } }
+
+/* The story, as three comic panels. */
+.comic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 900px) { .comic { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .ending { grid-column: 1 / -1; } }
+.panel { position: relative; display: grid; align-content: start; gap: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--note-3); box-shadow: 0 0 0 3px var(--line), 6px 8px 0 3px var(--shade); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); }
+.panel + .panel { background: var(--note-2); }
+.panel.ending { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(1rem, 3vw, 2.25rem); background: var(--note-1); }
+.panel p { max-width: 42rem; text-wrap: pretty; }
+.panelArt { margin-bottom: 0.25rem; }
+.ending .panelArt { grid-row: 1 / span 2; margin: 0; }
+.ending .panelTitle { align-self: end; }
+.ending p { align-self: start; max-width: 50rem; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 600; line-height: 1.4; }
+.panelTitle { font-family: var(--font-pixel-stack); font-size: clamp(1.75rem, 1.5rem + 1vw, 2.375rem); font-weight: 400; line-height: 1; }
+
+/* Try it: a line of explanation beside the handheld. */
+.play { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+@media (min-width: 1100px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); } }
+.playText { --accent-text: var(--paper-green-ink); --ink-muted: var(--paper-green-ink); --border-strong: var(--paper-green-ink); display: grid; justify-items: start; gap: 0.875rem; max-width: 36rem; color: var(--paper-green-ink); }
+.playTitle { font-family: var(--font-pixel-stack); font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); font-weight: 400; line-height: 0.95; text-wrap: balance; }
+
+.subhead { margin: clamp(3rem, 6vw, 4.5rem) 0 1.75rem; font-family: var(--font-pixel-stack); font-size: clamp(1.75rem, 1.5rem + 1vw, 2.375rem); font-weight: 400; line-height: 1; }
+
+/* Choices, on ruled index cards. */
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.75rem; }
+.choices li { padding: 0.875rem 1.25rem 1.5rem; background: var(--surface); box-shadow: 5px 6px 0 0 var(--shade), 0 0 0 1px var(--border-strong); }
+.choices li:nth-child(odd) { rotate: -0.7deg; }
+.choices li:nth-child(even) { rotate: 0.6deg; translate: 0 6px; }
+.choices h4 { padding-bottom: 0.625rem; border-bottom: 2px solid var(--pink); font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.choices p { margin-top: 0.75rem; font-size: 1rem; line-height: 1.55; color: var(--muted-2); text-wrap: pretty; }
+
+.code { margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem); }
+.code figure { margin: 0; }
+.tape { top: -0.75rem; left: 2rem; }
+
+.table { margin-top: 2.5rem; }
+.tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(2rem, 4vw, 3.5rem); }
+.tables > * { min-width: 0; }
+
+/* On the last sheet the ink is reversed, so code blocks need a ground made from that ink. */
+.last { --term: var(--surface-2); --border-strong: var(--ink-muted); --muted-2: var(--ink-muted); }
+.next { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 2px dashed var(--ink-muted); color: var(--ink); }
+.nextScreen { display: block; padding: 0.625rem; background: var(--card); box-shadow: 0 0 0 4px #12211a, 0 0 0 6px var(--ink); transition: translate 160ms var(--ease-out); }
+.nextText { display: grid; gap: 0.5rem; line-height: 1.45; color: var(--ink-muted); }
+.nextText strong { font-family: var(--font-pixel-stack); font-size: clamp(2.25rem, 1.6rem + 2.4vw, 4rem); font-weight: 400; line-height: 0.95; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .next:hover .nextScreen { translate: 0 -6px; } .next:hover strong { color: var(--accent-text); } }
+@media (max-width: 639px) { .next { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .nextScreen { transition: none; } .next:hover .nextScreen { translate: none; } }

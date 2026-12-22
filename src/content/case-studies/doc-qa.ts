@@ -34,7 +34,7 @@ export const docQa: CaseStudy = {
     return valid, invalid`,
   },
   shots: [
-    { kind: "image", src: "/images/projects/doc-qa-refusal.png", width: 790, height: 380, alt: "Asked “What is the capital of France?”, the chatbot replies “I couldn’t find this in the documents.” and suggests three questions it can answer.", caption: "It surely knows the capital of France. It isn’t in the documents, so it won’t say." },
+    { kind: "image", src: "/images/projects/doc-qa-refusal.png", width: 790, height: 380, alt: "Asked “What is the capital of France?”, the chatbot replies “I couldn’t find this in the documents.” and suggests three questions it can answer.", caption: "The capital of France isn’t in these documents, so it says so and suggests what it can answer." },
     { kind: "image", src: "/images/projects/doc-qa-source.png", width: 1280, height: 720, alt: "The NIST Cybersecurity Framework PDF, opened at page 31 from a citation in the chat.", caption: "Clicking a citation opens the PDF at the cited page." },
     { kind: "image", src: "/images/projects/doc-qa-console.png", width: 1280, height: 720, wide: true, alt: "The owner console: three recent questions with their outcome, time taken and cited pages, above a box for previewing what a question would retrieve.", caption: "The owner’s console: what people asked, whether it was answered, how long it took and which pages were cited." },
   ],
@@ -59,17 +59,6 @@ export const docQa: CaseStudy = {
       source: "eval/results/latest.txt",
       accentColumn: 1,
     },
-  ],
-  hardParts: [
-    { title: "The first word took almost four seconds", found: "The model was reasoning silently before it wrote anything, so the first token took about 3.4 to 3.9 seconds.", did: "Turned that step off by default. The first token now takes about 1.2 to 1.3 seconds, and the evaluation still passes 10 of 10.", source: "README.md" },
-    { title: "“Compare A and B” found only A", found: "One search for a comparison can fill up with passages about one side.", did: "Comparison questions are split, each side gets its own search, and the results are taken in turns.", source: "src/answer.py#L382-L398" },
-    { title: "Follow-ups make no sense alone", found: "“Which of those covers recovery?” has nothing to search for.", did: "The question is first rewritten to stand alone using the recent chat, and the interface shows what it searched for.", source: "README.md" },
-  ],
-  limits: [
-    "Ten questions on three documents is a smoke test, not a benchmark.",
-    "The check proves that the cited page was retrieved. It does not prove that the page supports the sentence.",
-    "It can’t read scanned PDFs, because there is no text recognition.",
-    "It runs on your own machine and has no login.",
   ],
   run: {
     note: "Needs uv and an API key for a model. The search and its index run locally.",

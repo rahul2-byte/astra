@@ -253,7 +253,7 @@
 /* DataTable */
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   overscroll-behavior-inline: contain;

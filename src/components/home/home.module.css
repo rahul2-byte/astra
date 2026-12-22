@@ -322,6 +322,7 @@
   list-style: none;
   transition: background-color 200ms var(--ease-out);
 }
+.pipeline { margin-top: 1.25rem; }
 @media (min-width: 900px) { .detailsSummary { margin-left: calc(17rem + clamp(2rem, 5vw, 5rem)); } }
 .detailsSummary::-webkit-details-marker { display: none; }
 .detailsSummary::before { content: "+"; color: var(--ink); font-weight: 600; }

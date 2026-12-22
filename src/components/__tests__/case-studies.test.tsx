@@ -5,7 +5,8 @@ import ProjectDetailPage from "@/app/projects/[slug]/page";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
 import { caseStudies } from "@/content/case-studies";
 import { projects } from "@/content/projects";
-import { ProjectVisual } from "@/components/projects/project-visual";
+import { demos } from "@/components/play";
+import { attacks } from "@/components/play/rules";
 import { showcase } from "@/content/showcase";
 
 afterEach(cleanup);
@@ -15,31 +16,40 @@ async function renderStudy(slug: string) {
 }
 
 describe("case study pages", () => {
-  it("renders every section, numbered in order, with a table of contents that points at each one", async () => {
+  it("tells every project in the same five numbered sections, with something to play with", async () => {
     for (const { slug } of projects) {
       const { unmount } = await renderStudy(slug);
-      const labels = ["Why", "What I built", "How it works", "See it", "Evidence", "Hard parts", "Limits", "Receipts"]
-        .filter((label) => label !== "See it" || caseStudies[slug].shots.length > 0);
-      const links = within(screen.getByRole("navigation", { name: /table of contents/i })).getAllByRole("link");
-      expect(links.map((link) => link.textContent)).toEqual(labels.map((label, i) => `0${i + 1} ${label}`));
-      for (const link of links) expect(document.querySelector(link.getAttribute("href")!)).toHaveRole("region");
+      const headings = screen.getAllByRole("heading", { level: 2 }).map((el) => el.textContent);
+      expect(headings).toEqual(["01/The story", "02/Try it", "03/How it works", "04/Results", "05/Receipts"]);
+      for (const part of ["story", "play", "map", "results", "receipts"]) expect(document.getElementById(`${slug}-${part}`)).toHaveRole("region");
+      expect(screen.getByRole("heading", { name: demos[slug].title })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Try it ↓" })).toHaveAttribute("href", `#${slug}-play`);
       unmount();
     }
   });
 
-  it("links every step, table, hard part and receipt to a file at one fixed commit", async () => {
+  it("points every step, table and receipt at a file, linked at one fixed commit when the repository is public", async () => {
     for (const { slug, repository } of projects) {
       const { unmount } = await renderStudy(slug);
       const study = caseStudies[slug];
       expect(study.commit).toMatch(/^[0-9a-f]{40}$/);
       const terminals = study.shots.filter(({ kind }) => kind === "terminal");
-      const expected = [study.excerpt, study.run, ...study.steps, ...study.tables, ...study.hardParts, ...study.receipts, ...terminals].length;
-      const sources = screen.getAllByRole("link", { name: /^Source:/ });
-      expect(sources).toHaveLength(expected);
+      const extras = [study.excerpt, study.run, demos[slug].source].filter(Boolean);
+      const expected = [...extras, ...study.steps, ...study.tables, ...study.receipts, ...terminals].length;
+      expect(screen.getAllByText("Source:")).toHaveLength(expected);
+      const sources = screen.queryAllByRole("link", { name: /^Source:/, hidden: true });
+      expect(sources).toHaveLength(repository ? expected : 0);
       for (const link of sources) expect(link.getAttribute("href")).toMatch(new RegExp(`^${repository}/blob/${study.commit}/[\\w./-]+(#L\\d+-L\\d+)?$`));
       for (const { claim } of study.receipts) expect(screen.getByText(claim)).toBeInTheDocument();
       unmount();
     }
+  });
+
+  it("never links to a private repository", async () => {
+    const { container } = await renderStudy("undercurrent");
+    expect(screen.queryByRole("link", { name: /view code/i })).not.toBeInTheDocument();
+    expect(container.querySelector('a[href*="rahul2-byte/undercurrent"]')).toBeNull();
+    expect(screen.getByText(/The repository is private for now/)).toBeInTheDocument();
   });
 
   it("copies the run commands, or says so when the browser refuses", async () => {
@@ -48,7 +58,7 @@ describe("case study pages", () => {
     await renderStudy("tripline");
     fireEvent.click(screen.getByRole("button", { name: "Copy commands" }));
     expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
-    expect(writeText).toHaveBeenCalledWith(caseStudies.tripline.run.commands);
+    expect(writeText).toHaveBeenCalledWith(caseStudies.tripline.run!.commands);
     fireEvent.click(screen.getByRole("button", { name: "Copied" }));
     expect(await screen.findByRole("button", { name: "Select and copy by hand" })).toBeInTheDocument();
     vi.unstubAllGlobals();
@@ -62,13 +72,13 @@ describe("case study pages", () => {
     }
   });
 
-  it("links each case study to its repository, evidence page, and live demo", async () => {
+  it("links each public project to its repository, demo page and live demo", async () => {
     for (const project of projects) {
       const { unmount } = await renderStudy(project.slug);
-      expect(screen.getByRole("link", { name: /view code/i })).toHaveAttribute("href", project.repository);
-      expect(screen.getByRole("link", { name: new RegExp(project.evidenceLabel, "i") })).toHaveAttribute("href", project.evidenceLink);
+      if (project.repository) expect(screen.getByRole("link", { name: /view code/i })).toHaveAttribute("href", project.repository);
+      if (project.showcaseLink) expect(screen.getByRole("link", { name: project.showcaseLink.label })).toHaveAttribute("href", project.showcaseLink.href);
       if (project.liveDemo) {
-        expect(screen.getByRole("link", { name: /try live demo/i })).toHaveAttribute("href", project.liveDemo);
+        expect(screen.getByRole("link", { name: /live demo/i })).toHaveAttribute("href", project.liveDemo);
       }
       unmount();
     }
@@ -82,8 +92,8 @@ describe("case study pages", () => {
     expect(main.textContent).not.toContain("110.8");
     expect(screen.getByRole("cell", { name: "110.3 s" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "143 / 150 (95.3%)" })).toBeInTheDocument();
-    expect(screen.getAllByText(/150-case live\/replay evaluation/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/not a terminal success/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/150-case evaluation/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/median time per request/i).length).toBeGreaterThan(0);
     expect(main.textContent).not.toContain("38/41");
     expect(main.textContent).not.toContain("10-Q");
   });
@@ -92,14 +102,13 @@ describe("case study pages", () => {
     await renderStudy("lora-reproduction");
     const main = screen.getByRole("main");
 
-    expect(main.textContent).toContain("0.83–0.92 GiB");
-    expect(main.textContent).toContain("0.83");
+    expect(screen.getByRole("cell", { name: "0.83 GiB" })).toBeInTheDocument();
     // docs/results.md: 294,912 adapter values plus 592,130 for the classifier.
     expect(294_912 + 592_130).toBe(887_042);
     expect(main.textContent).toContain("592,130");
     expect(screen.getAllByRole("cell", { name: "0.6928 ± 0.0086" })).toHaveLength(2);
     expect(screen.getAllByRole("cell", { name: "0.9281 ± 0.0046" })).toHaveLength(2);
-    expect(screen.getAllByText(/99\.29% fewer trainable values/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/99\.29% fewer to train/i).length).toBeGreaterThan(0);
   });
 
   it("shows the exact RecSys metrics", async () => {
@@ -112,7 +121,7 @@ describe("case study pages", () => {
     expect(screen.getByRole("cell", { name: "0.195100" })).toBeInTheDocument();
     expect(main.textContent).not.toMatch(/placeholder|illustrative/i);
     expect(main.textContent).not.toContain("Children of Men");
-    expect(screen.getByRole("link", { name: /try live demo/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /live demo/i })).toHaveAttribute(
       "href",
       "https://movie-recommendation-system-phi-eight.vercel.app/",
     );
@@ -148,36 +157,43 @@ describe("project showcase", () => {
     const [, popularity, , lightgbm] = row("movie-recommendation-system", "NDCG@10").map(number);
     expect(showcase["movie-recommendation-system"].stats[0].value).toBe(`+${Math.round((lightgbm / popularity - 1) * 100)}%`);
 
-    expect(row("fin-ai", "Terminal successes")[1]).toContain("143 / 150");
+    expect(row("fin-ai", "Runs that finished")[1]).toContain("143 / 150");
     const caught = row("tripline", "Malicious updates caught").slice(1).map((cell) => Number(cell.split(" / ")[0]));
     const alarms = row("tripline", "False alarms on real upgrades").slice(1).map((cell) => Number(cell.split(" / ")[0]));
     expect(showcase.tripline.result).toBe(
       `It caught ${caught[0]} of 11 malicious updates with ${alarms[0]} false alarm in 19 real upgrades. The closest existing tool caught ${caught[1]}, with ${alarms[1]} false alarms.`,
     );
-    render(<ProjectVisual project={projects.find(({ slug }) => slug === "tripline")!} />);
-    expect(screen.getAllByText(/^\d+ \/ 11$/).map((el) => el.textContent)).toEqual(caught.map((n) => `${n} / 11`));
+    // The playable version has to add up to the same table.
+    expect((["tripline", "behave", "pin"] as const).map((guard) => attacks.filter((attack) => attack.caught[guard]).length)).toEqual(caught);
+    expect(attacks).toHaveLength(11);
+
+    const [, calls] = row("undercurrent", "Calls judged");
+    const [, right, luck] = row("undercurrent", "Came true");
+    expect(showcase.undercurrent.result).toBe(`In a five-day replay, 229 of ${calls} calls came true. Random markets managed ${luck}.`);
+    expect(((229 / Number(calls)) * 100).toFixed(1)).toBe(parseFloat(right).toFixed(1));
 
     const questions = caseStudies["document-qa-chatbot"].tables[0].rows;
     const refused = questions.filter(([, outcome]) => outcome === "Refused").length;
     expect([questions.length - refused, refused].map(String)).toEqual(projects.find(({ slug }) => slug === "document-qa-chatbot")!.evidence!.rows.map((cells) => cells[2]));
 
-    expect(row("fin-ai", "End-to-end p50 latency")[1]).toBe(showcase["fin-ai"].stats[2].value);
+    expect(row("fin-ai", "Median time")[1]).toBe(showcase["fin-ai"].stats[2].value);
   });
 });
 
 describe("projects index", () => {
-  it("lists all five case studies and no smaller-experiments table", () => {
+  it("shows every project as a game card, with the story on the back", () => {
     render(<ProjectsPage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
-    expect(screen.getByText(/^Five case studies\./)).toBeInTheDocument();
-    expect(screen.queryByText(/smaller experiments/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Personal projects" })).toBeInTheDocument();
     const list = screen.getByRole("list", { name: /all projects/i });
     expect(list.querySelectorAll(":scope > li")).toHaveLength(projects.length);
     for (const project of projects) {
       expect(screen.getByRole("link", { name: project.title })).toHaveAttribute("href", `/projects/${project.slug}`);
-      expect(screen.getByRole("link", { name: `Read ${project.title} case study` })).toHaveAttribute("href", `/projects/${project.slug}`);
-      expect(screen.getByRole("link", { name: `View ${project.title} repository on GitHub` })).toHaveAttribute("href", project.repository);
+      expect(screen.getByRole("link", { name: `Open ${project.title}` })).toHaveAttribute("href", `/projects/${project.slug}`);
+      const code = screen.queryByRole("link", { name: `View ${project.title} repository on GitHub` });
+      if (project.repository) expect(code).toHaveAttribute("href", project.repository);
+      else expect(code).toBeNull();
+      expect(screen.getByText(showcase[project.slug].problem)).toBeInTheDocument();
       expect(screen.getByText(showcase[project.slug].tagline)).toBeInTheDocument();
       expect(within(screen.getByRole("list", { name: `${project.title} in numbers` })).getAllByRole("listitem")).toHaveLength(3);
     }

@@ -5,8 +5,8 @@ A personal portfolio for Rahul Singh, an Applied AI / Machine Learning Engineer 
 ## Pages
 
 - `/` — Introduction, Intangles experience, resume, and contact links.
-- `/projects` — overview of FIN-AI, LoRA Reproduction, and Movie Recommendation System.
-- `/projects/[slug]` — individual implementation, evidence, and limitations for each project.
+- `/projects` — the personal projects, as game cards.
+- `/projects/[slug]` — one project: the story, a playable demo, a map of how it works, results and sources.
 - `/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf` — current resume PDF.
 
 Older experience, project, and resume URLs redirect to their current destinations. Contact and writing URLs also redirect to their current destinations.

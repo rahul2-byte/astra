@@ -1,19 +1,16 @@
 import { Button } from "@/components/ui";
 import { Band } from "@/components/pixel/band";
-import { ProjectCard, ProjectSpread } from "@/components/projects/project-spread";
+import { GameCard } from "@/components/projects/game-card";
 import { projects } from "@/content/projects";
-import styles from "@/components/projects/projects.module.css";
+import styles from "@/components/projects/game-card.module.css";
 
-/** How many projects get a full spread here; the rest are cards. /projects has a spread for each. */
-const FEATURED = 3;
-
-/** 02 / Projects: the strongest work as taped-on spreads, on green paper. */
+/** 02 / Personal projects: the whole deck of game cards, laid out on green paper. */
 export function ProjectsSection() {
   return (
     <Band
       id="projects"
       index="02"
-      title="Projects"
+      title="Personal projects"
       paper="green"
       seed={23}
       tornBottom
@@ -23,17 +20,9 @@ export function ProjectsSection() {
         </Button>
       }
     >
-      <ol className={styles.list} aria-label="Selected projects">
-        {projects.slice(0, FEATURED).map((project) => (
-          <ProjectSpread key={project.slug} project={project} />
-        ))}
+      <ol className={styles.deck} aria-label="Personal projects">
+        {projects.map((project) => <GameCard key={project.slug} project={project} />)}
       </ol>
-      <h3 className={styles.moreTitle} id="more-projects">More projects</h3>
-      <ul className={styles.more} aria-labelledby="more-projects">
-        {projects.slice(FEATURED).map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </ul>
     </Band>
   );
 }

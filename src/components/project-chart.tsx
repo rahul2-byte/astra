@@ -82,7 +82,7 @@ function UnitChart({ tab }: { tab: Extract<ChartTab, { kind: "units" }> }) {
       </div>
       <p className={styles.unitLegend}>
         <span><i className={`${styles.unit} ${styles.unitOn}`} aria-hidden="true" />{tab.filledLabel}, {tab.filled}</span>
-        <span><i className={styles.unit} aria-hidden="true" />{tab.restLabel}, {tab.total - tab.filled}</span>
+        {tab.filled < tab.total ? <span><i className={styles.unit} aria-hidden="true" />{tab.restLabel}, {tab.total - tab.filled}</span> : null}
       </p>
     </div>
   );

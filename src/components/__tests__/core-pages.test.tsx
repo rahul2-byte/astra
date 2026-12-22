@@ -20,13 +20,12 @@ describe("site structure", () => {
 
   it("lists all projects and links each to its own case-study page", () => {
     render(<ProjectsPage />);
-    expect(screen.getByRole("heading", { name: "Projects", level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Personal projects", level: 1 })).toBeInTheDocument();
     expect(screen.getByRole("list", { name: /all projects/i }).querySelectorAll(":scope > li")).toHaveLength(projects.length);
 
     for (const project of projects) {
       expect(screen.getByRole("link", { name: project.title })).toHaveAttribute("href", `/projects/${project.slug}`);
-      expect(screen.getByRole("link", { name: `Read ${project.title} case study` })).toHaveAttribute("href", `/projects/${project.slug}`);
-      expect(screen.getByRole("link", { name: `View ${project.title} repository on GitHub` })).toHaveAttribute("href", project.repository);
+      expect(screen.getByRole("link", { name: `Open ${project.title}` })).toHaveAttribute("href", `/projects/${project.slug}`);
     }
   });
 

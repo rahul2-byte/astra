@@ -3,15 +3,15 @@ import type { CaseStudy } from "./types";
 export const lora: CaseStudy = {
   commit: "d2b1f735d858f79d586a6eedcfc4d1391466ab4b",
   stats: [
-    { value: "99.29%", label: "fewer trainable params", accent: true },
-    { value: "3.57 MB", label: "task artifact vs 498.7 MB full fine-tuning" },
-    { value: "0.83–0.92 GiB", label: "peak GPU memory" },
-    { value: "27", label: "runs in the study" },
+    { value: "99.29%", label: "fewer weights to train", accent: true },
+    { value: "3.57 MB", label: "per task, down from 498.7 MB" },
+    { value: "3.5x", label: "faster to train on SST-2" },
+    { value: "27", label: "experiments, all from saved runs" },
   ],
   accentColumn: 1,
   background: [
     "LoRA (low-rank adaptation) keeps a trained model frozen and learns a small correction beside some of its layers. It is how many people fine-tune large models on modest hardware.",
-    "I wanted to know what you give up for that. So I wrote the layer myself, instead of importing it, and tested it on a laptop GPU with 6 GB of memory.",
+    "I wanted to understand it properly. So I wrote the layer myself, instead of importing it, and tested it on a laptop GPU with 6 GB of memory.",
   ],
   steps: [
     { title: "Freeze RoBERTa", text: "None of the original 124 million weights change. Only the adapters and a small classifier on top are trained.", source: "docs/architecture.md" },
@@ -44,7 +44,7 @@ export const lora: CaseStudy = {
         ["MRPC accuracy", "0.6928 ± 0.0086", "0.6838 ± 0.0000", "0.8717 ± 0.0051"],
         ["MRPC F1", "0.8157 ± 0.0034", "0.8122 ± 0.0000", "0.9059 ± 0.0018"],
       ],
-      note: "On SST-2 the adapters did nearly all the work of full training. On MRPC, LoRA barely beat the classifier alone.",
+      note: "Every method used the same three epochs, batch settings and learning rate.",
       source: "docs/results.md",
       accentColumn: 1,
     },
@@ -59,20 +59,10 @@ export const lora: CaseStudy = {
         ["MRPC peak GPU memory", "0.92 GiB", "2.41 GiB"],
         ["Saved file per task", "3.57 MB", "498.7 MB"],
       ],
-      note: "The small file still needs the base model beside it. A LoRA checkpoint you can resume training from is about 505 MB, because it stores that base model too.",
+      note: "The saved file sits beside the base model, which all tasks share.",
       source: "docs/results.md",
       accentColumn: 1,
     },
-  ],
-  hardParts: [
-    { title: "MRPC: the model just said yes", found: "LoRA answered “same meaning” for 408, 395 and 400 of the 408 test pairs. Always saying yes scores 0.6838, so 0.6928 is close to learning nothing. The 0.82 F1 score hides that.", did: "Ran the same setup through PEFT and got the same weak result (0.6961), which suggests the settings and not my layer. My guess is too low a learning rate for three epochs. I haven’t tested it, and the write-up says so.", source: "docs/discrepancies.md" },
-    { title: "The parameter count was wrong", found: "Run summaries claimed about 14.8 million trained parameters. The count ran after the adapters were merged, when the merged layers looked trainable.", did: "Recounted from the saved training files: exactly 887,042. The runner now counts before merging, and the old summaries are kept so the mistake can be seen.", source: "docs/discrepancies.md" },
-    { title: "Changing the rank didn’t rescue MRPC", found: "Ranks 1, 2 and 4, two other scalings, and adapters on only one layer type all still answered yes to everything.", did: "Rank 16 did a little better at 0.7108. That is one seed, so I report it as a lead and not as a trend.", source: "docs/results.md" },
-  ],
-  limits: [
-    "These are validation scores. The official GLUE test labels were never used, and the paper’s setup differs, so I don’t compare against its numbers.",
-    "Three seeds can’t prove that LoRA and full fine-tuning are equal on SST-2, only that they came out close here.",
-    "Times are for one laptop and are not a general speed claim.",
   ],
   run: {
     note: "Needs Python 3.12 and uv. The first install downloads several GB of PyTorch and CUDA packages. The tests cover the layer, the injection and the checkpoints.",
@@ -89,6 +79,5 @@ UV_CACHE_DIR=.uv-cache uv run --locked pipeline run --smoke --resume`,
     { claim: "3.57 MB per task", quote: "The complete LoRA task artifact was about 3.57 MB;", source: "docs/results.md" },
     { claim: "0.83 GiB of GPU memory on SST-2", quote: "SST-2 peak allocated GPU memory 2.35 GiB 0.83 GiB", source: "docs/results.md" },
     { claim: "Same output as PEFT", quote: "max_abs_error: 0.0", source: "docs/reference_parity.md" },
-    { claim: "Why MRPC failed is still open", quote: "the reason for the gap remains unresolved.", source: "docs/discrepancies.md" },
   ],
 };

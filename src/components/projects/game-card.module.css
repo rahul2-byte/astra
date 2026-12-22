@@ -1,0 +1,54 @@
+/* A deck of game cards. --card is the colour of the plastic, set per project. */
+.deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+
+.slot { display: grid; min-width: 0; perspective: 1400px; }
+.card { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform 480ms steps(9, end), translate 160ms var(--ease-out); }
+.card[data-flipped] { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) { .slot:hover .card { translate: 0 -6px; } }
+
+.face { grid-area: 1 / 1; display: grid; min-width: 0; backface-visibility: hidden; filter: drop-shadow(7px 9px 0 var(--shade)); }
+.back { transform: rotateY(180deg); }
+
+/* The outline is the outer shape showing around the inner one, so the stepped corners keep their line. */
+.body {
+  --n: 6px;
+  position: relative;
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 1rem 1rem 1.125rem;
+  background: var(--card);
+  color: #12211a;
+  box-shadow: inset 0 0 0 4px #12211a, inset 0 0 0 8px rgb(255 255 255 / 0.45);
+  clip-path: polygon(0 calc(var(--n) * 2), var(--n) calc(var(--n) * 2), var(--n) var(--n), calc(var(--n) * 2) var(--n), calc(var(--n) * 2) 0, calc(100% - var(--n) * 2) 0, calc(100% - var(--n) * 2) var(--n), calc(100% - var(--n)) var(--n), calc(100% - var(--n)) calc(var(--n) * 2), 100% calc(var(--n) * 2), 100% calc(100% - var(--n) * 2), calc(100% - var(--n)) calc(100% - var(--n) * 2), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n) * 2) calc(100% - var(--n)), calc(100% - var(--n) * 2) 100%, calc(var(--n) * 2) 100%, calc(var(--n) * 2) calc(100% - var(--n)), var(--n) calc(100% - var(--n)), var(--n) calc(100% - var(--n) * 2), 0 calc(100% - var(--n) * 2));
+}
+/* The corner steps get their own dark pixel, or the outline would break there. */
+.body::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#12211a, #12211a) 0 0, linear-gradient(#12211a, #12211a) 100% 0, linear-gradient(#12211a, #12211a) 0 100%, linear-gradient(#12211a, #12211a) 100% 100%; background-size: 12px 12px; background-repeat: no-repeat; }
+
+.top { display: flex; justify-content: space-between; gap: 1rem; padding: 0.125rem 0.5rem 0; font-family: var(--font-pixel-stack); font-size: 1.25rem; line-height: 1; }
+.title { display: grid; align-items: end; min-height: 2.1em; padding: 0.25rem 0.5rem 0.625rem; font-family: var(--font-pixel-stack); font-size: clamp(1.875rem, 1.7rem + 0.6vw, 2.25rem); font-weight: 400; line-height: 0.9; text-wrap: balance; }
+.title[data-long] { min-height: 2.4em; font-size: 1.75rem; }
+@media (hover: hover) and (pointer: fine) { .title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; } }
+.title a:focus-visible { outline-color: #12211a; }
+
+/* The picture, behind glass, with a shine that crosses it on hover. */
+.screen { position: relative; overflow: hidden; background: #12211a; box-shadow: 0 0 0 4px #12211a; margin-inline: 4px; }
+.screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.55) 42% 50%, transparent 50% 54%, rgb(255 255 255 / 0.35) 54% 57%, transparent 57%); transform: translateX(-70%); }
+@media (hover: hover) and (pointer: fine) { .slot:hover .screen::after { transform: translateX(70%); transition: transform 700ms steps(14, end); } }
+
+.plate { display: flex; flex: 1; flex-direction: column; margin: 0 4px; padding: 1.125rem 1rem 1rem; background: var(--surface); box-shadow: 0 0 0 4px #12211a; margin-top: 4px; color: var(--ink); }
+.tagline { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.stats { display: grid; margin-block: auto 0; padding-block: 1rem 0; }
+.stats li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.375rem; border-top: 2px dotted var(--border-strong); font-size: 0.9375rem; line-height: 1.3; color: var(--muted-2); }
+.stats strong { font-family: var(--font-pixel-stack); font-size: 1.75rem; font-weight: 400; line-height: 0.9; white-space: nowrap; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.flip { min-height: 2.25rem; margin-left: auto; padding: 0 0.75rem; border: 0; background: var(--card); box-shadow: 0 -2px 0 0 #12211a, 0 2px 0 0 #12211a, -2px 0 0 0 #12211a, 2px 0 0 0 #12211a; color: #12211a; font: 600 0.75rem/1 var(--font-mono-stack); cursor: pointer; }
+.flip:active { translate: 1px 2px; }
+@media (pointer: coarse) { .flip { min-height: 44px; } }
+
+.story { margin-top: 0.75rem; }
+.story dl { display: grid; gap: 0.75rem; }
+.story dt { font-family: var(--font-pixel-stack); font-size: 1.375rem; line-height: 1; color: var(--accent-text); }
+.story dd { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); text-wrap: pretty; }
+.tools { margin-top: auto; padding-top: 1rem; font-family: var(--font-mono-stack); font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted); }
+
+@media (prefers-reduced-motion: reduce) { .card, .slot:hover .screen::after { transition: none; } .slot:hover .card { translate: none; } }
+@media (forced-colors: active) { .body { border: 2px solid CanvasText; clip-path: none; } }

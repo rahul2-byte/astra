@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 
 const baseUrl = new URL(process.argv[2] ?? "http://localhost:3000");
 const projects = [
+  ["undercurrent", "Undercurrent"],
   ["tripline", "Tripline"],
   ["fin-ai", "FIN-AI"],
   ["lora-reproduction", "LoRA Reproduction"],
@@ -21,7 +22,7 @@ for (const [path, content] of [
   assert.ok(html.includes(content), `${path} should include ${content}`);
   if (path.startsWith("/projects/") && path !== "/projects") {
     const slug = path.split("/").pop();
-    for (const section of ["why", "what", "how", "evidence", "hard-parts", "limits", "receipts"]) {
+    for (const section of ["story", "play", "map", "results", "receipts"]) {
       assert.ok(html.includes(`id="${slug}-${section}"`), `${path} should include its ${section} section`);
     }
   }

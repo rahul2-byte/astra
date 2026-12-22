@@ -1,7 +1,7 @@
 import { Chip } from "@/components/ui";
-import { FlowDiagram } from "@/components/flow-diagram";
 import { Band } from "@/components/pixel/band";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { QuestMap } from "@/components/quest-map";
 import { stickerFor } from "@/content/art";
 import { experience } from "@/content/experience";
 import { site } from "@/content/site";
@@ -63,7 +63,9 @@ export function WorkSection() {
             </div>
             <details className={styles.flowDetails}>
               <summary className={styles.detailsSummary}>Pipeline</summary>
-              <FlowDiagram title={workstream.title} nodes={workstream.flow} />
+              <div className={styles.pipeline}>
+                <QuestMap label={`${workstream.title} pipeline`} stops={workstream.flow.map(({ label, detail }) => ({ title: label, text: detail }))} />
+              </div>
             </details>
           </article>
         ))}
