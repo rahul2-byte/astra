@@ -7,8 +7,9 @@ import { site } from "@/content/site";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MobileBar } from "@/components/mobile-bar";
-import { GridSwitcher } from "@/components/bg-grid/grid-switcher";
+import { Paper } from "@/components/pixel/paper";
 import { getSiteUrl } from "@/lib/site-url";
+import { THEME_COLORS, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 // Orion session recording: the inline stub queues identify()/stop() calls until the loader arrives.
@@ -35,8 +36,7 @@ const pixelFont = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f1012",
-  colorScheme: "dark",
+  themeColor: THEME_COLORS.light,
 };
 
 export const metadata: Metadata = {
@@ -55,13 +55,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sansFont.variable} ${monoFont.variable} ${pixelFont.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${sansFont.variable} ${monoFont.variable} ${pixelFont.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: orionStub }} />
         <script src="https://t.paradigmmachines.ai/pnm2djsmufux55p3iktw.js" async />
       </head>
       <body>
-        <GridSwitcher />
+        <Paper />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="site-content-layer">
           <Header />

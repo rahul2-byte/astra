@@ -1,8 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { spotlightMove } from "@/components/interactive/spotlight";
-import spot from "@/components/interactive/interactive.module.css";
 import styles from "./ui.module.css";
 
 type CardProps = {
@@ -12,16 +8,16 @@ type CardProps = {
 };
 
 export function Card({ children, href, className }: CardProps) {
-  const cls = `${styles.card} ${spot.spotlight} ${className ?? ""}`.trim();
+  const cls = `${styles.card} ${className ?? ""}`.trim();
   if (href) {
     return (
-      <a href={href} className={cls} onPointerMove={spotlightMove}>
+      <a href={href} className={cls}>
         {children}
       </a>
     );
   }
   return (
-    <div className={cls} onPointerMove={spotlightMove}>
+    <div className={cls}>
       {children}
     </div>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import styles from "./home/home.module.css";
 
-const PETALS = ["var(--accent)", "var(--pink)", "var(--orange)"];
+const PETALS = ["#ffd23f", "var(--pink)", "var(--orange)"];
 const WIDTHS = [20, 15, 20, 25, 15, 20, 25, 15, 20, 15, 25, 20];
 const REACH = 110; // px: flowers within this distance of the cursor bloom
 
@@ -14,10 +14,10 @@ function Flower({ width, petal }: { width: number; petal: string }) {
       <rect x="2" y="0" width="1" height="1" fill={petal} />
       <rect x="1" y="1" width="1" height="1" fill={petal} />
       <rect x="3" y="1" width="1" height="1" fill={petal} />
-      <rect x="2" y="1" width="1" height="1" fill="var(--ink)" />
+      <rect x="2" y="1" width="1" height="1" fill="#fff" />
       <rect x="2" y="2" width="1" height="1" fill={petal} />
-      <rect x="2" y="3" width="1" height="4" fill="var(--accent)" />
-      <rect x="3" y="4" width="1" height="1" fill="var(--accent)" />
+      <rect x="2" y="3" width="1" height="4" fill="var(--stem)" />
+      <rect x="3" y="4" width="1" height="1" fill="var(--stem)" />
     </svg>
   );
 }

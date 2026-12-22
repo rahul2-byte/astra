@@ -3,7 +3,7 @@
 
 .groups { padding: 0.5rem clamp(1.25rem, 2.2vw, 2rem); }
 .group { padding-block: 1.25rem; }
-.group + .group { border-top: 1px solid var(--glass-border); }
+.group + .group { border-top: 1px solid var(--border); }
 .groupTitle { margin-bottom: 0.75rem; font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -51,9 +51,8 @@
     z-index: 5;
     order: -2;
     padding: 0.875rem 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--surface-2);
+    background: var(--note-2);
+    box-shadow: var(--pixel-frame);
   }
   .workList { order: -1; padding-inline: 0.25rem; }
   .workItem:first-child { border-top: 0; }
@@ -63,7 +62,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
 }
 .workButton {
   display: flex;
@@ -84,7 +83,7 @@
 }
 .pixel { flex: none; width: 0.625rem; height: 0.625rem; background: var(--border-strong); transition: background-color 160ms var(--ease-out); }
 .workItem[data-on] .pixel { background: var(--accent); }
-.workItem[data-on] .workButton { color: var(--accent); }
+.workItem[data-on] .workButton { color: var(--accent-text); }
 .explorer[data-active] .workItem:not([data-on]) .workButton { color: var(--ink-muted); }
 .open {
   display: inline-flex;
@@ -98,7 +97,7 @@
   text-underline-offset: 0.25em;
 }
 @media (hover: hover) and (pointer: fine) {
-  .workButton:hover, .open:hover { color: var(--accent); }
+  .workButton:hover, .open:hover { color: var(--accent-text); }
 }
 
 @media (prefers-reduced-motion: reduce) { .chip, .workButton, .pixel { transition: none; } }

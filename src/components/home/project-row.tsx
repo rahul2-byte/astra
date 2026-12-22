@@ -1,17 +1,17 @@
-"use client";
-
 import Link from "next/link";
 import { Chip } from "@/components/ui";
 import type { Project } from "@/content/projects";
 import { ProjectPreview } from "@/components/case-study/project-preview";
-import { spotlightMove } from "@/components/interactive/spotlight";
-import fx from "@/components/interactive/interactive.module.css";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { stickerFor } from "@/content/art";
 import styles from "./home.module.css";
 
 /** One project row. The title link stretches over the whole card; code and demo links sit above it. */
 export function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className={`${styles.projectRow} ${fx.spotlight}`} onPointerMove={spotlightMove}>
+    <li className={`sheet ${styles.projectRow}`}>
+      <span className={`tape ${styles.projectTape}`} aria-hidden="true" />
+      <PixelSprite art={stickerFor[project.slug]} scale={5} sticker className={styles.projectSticker} />
       <div className={styles.projectPreview}>
         <ProjectPreview project={project} compact />
       </div>

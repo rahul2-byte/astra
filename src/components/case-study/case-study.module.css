@@ -12,7 +12,7 @@
   font-size: clamp(3.5rem, 9vw, 7rem);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   text-transform: lowercase;
   color: var(--ink);
 }
@@ -64,8 +64,8 @@
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  gap: 4rem 1.5rem;
+  margin-top: 3.25rem;
 }
 
 @media (min-width: 640px) {
@@ -81,22 +81,18 @@
 .card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
-  border-radius: 20px;
-  background: var(--glass-bg, rgb(20 21 24 / 0.62));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
-  box-shadow: var(--glass-shadow, 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6));
+  position: relative;
+  background: var(--surface);
+  box-shadow: var(--pixel-sheet);
   color: var(--ink);
-  transition: border-color 240ms var(--ease-out, ease-out), transform 240ms var(--ease-out, ease-out), background-color 240ms var(--ease-out, ease-out);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
+.cardSticker { position: absolute; z-index: 2; top: -3.25rem; right: 0.5rem; rotate: 7deg; pointer-events: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    border-color: rgb(255 255 255 / 0.18);
-    background: var(--glass-bg-strong, rgb(20 21 24 / 0.82));
-    transform: translateY(-2px);
+    transform: translate(-2px, -3px);
+    box-shadow: var(--pixel-frame), 9px 12px 0 0 var(--shade);
   }
 }
 
@@ -142,7 +138,7 @@
   font-size: 1.625rem;
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-transform: lowercase;
   color: var(--ink);
 }
@@ -150,7 +146,7 @@
 .cardTitle a { transition: color 160ms ease; }
 
 @media (hover: hover) and (pointer: fine) {
-  .cardTitle a:hover { color: var(--accent); }
+  .cardTitle a:hover { color: var(--accent-text); }
 }
 
 .cardOne {
@@ -167,7 +163,7 @@
 }
 
 .cardMetricValue {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -201,7 +197,7 @@
   font-family: var(--font-mono-stack);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .codeLink {
@@ -253,7 +249,8 @@
 
 .toc {
   position: sticky;
-  top: 2.5rem;
+  top: calc(var(--header-h) + 1.5rem);
+  margin-top: 2rem;
 }
 
 .tocList {
@@ -284,7 +281,7 @@
 
 .tocActive,
 .tocActive:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tocActive .tocBar { background: var(--accent); }
@@ -318,7 +315,7 @@
   font-size: clamp(2.75rem, 6vw, 6rem);
   font-weight: 600;
   line-height: 0.98;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   text-transform: lowercase;
   color: var(--ink);
 }
@@ -346,6 +343,13 @@
 }
 
 .heroPreview { min-width: 0; max-width: 34rem; }
+
+/* The project's sticker, at poster size, in the space beside the title. */
+.heroSticker { display: none; }
+@media (min-width: 1200px) {
+  .hero { position: relative; }
+  .heroSticker { position: absolute; display: block; right: 1rem; bottom: clamp(3rem, 8vw, 7rem); rotate: 6deg; }
+}
 
 /* ---------- Preview panels (hero + card) ---------- */
 
@@ -386,7 +390,7 @@
   white-space: nowrap;
 }
 
-.paramsValueAccent { color: var(--accent); }
+.paramsValueAccent { color: var(--accent-text); }
 
 .paramsTrack {
   height: 1.25rem;
@@ -400,7 +404,7 @@
   display: block;
   min-width: 3px;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--border-strong);
 }
 
@@ -413,12 +417,9 @@
 .section {
   scroll-margin-top: 2.5rem;
   padding: clamp(1.5rem, 3.4vw, 3rem);
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
-  border-radius: 24px;
-  background: var(--glass-bg, rgb(20 21 24 / 0.62));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(140%);
-  box-shadow: var(--glass-shadow, 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6));
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: var(--pixel-sheet);
 }
 
 .prose {
@@ -448,14 +449,14 @@
 
 .decisionCard {
   padding: 1.5rem;
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
-  border-radius: 16px;
-  background: var(--glass-highlight, rgb(255 255 255 / 0.04));
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2);
   transition: border-color 240ms var(--ease-out, ease-out), background-color 240ms var(--ease-out, ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .decisionCard:hover { border-color: rgb(255 255 255 / 0.18); background: rgb(255 255 255 / 0.06); }
+  .decisionCard:hover { border-color: var(--border-strong); background: var(--surface-2); }
 }
 
 .decisionText {
@@ -527,9 +528,9 @@
 .tabPanel {
   margin-top: 1rem;
   padding: 1.25rem;
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
-  border-radius: 16px;
-  background: var(--glass-highlight, rgb(255 255 255 / 0.04));
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2);
 }
 
 .chartHeading {
@@ -592,7 +593,7 @@
   white-space: nowrap;
 }
 
-.barValueAccent { color: var(--accent); font-weight: 600; }
+.barValueAccent { color: var(--accent-text); font-weight: 600; }
 
 @media (max-width: 640px) {
   .barRow { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; }
@@ -615,7 +616,7 @@
 .unit {
   display: block;
   aspect-ratio: 1;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--border);
 }
 
@@ -691,9 +692,9 @@
   margin: 1.75rem 0 0;
   padding: clamp(1.25rem, 2.4vw, 2rem);
   overflow: hidden;
-  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
-  border-radius: 20px;
-  background: var(--glass-highlight, rgb(255 255 255 / 0.04));
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface-2);
   color: var(--ink);
 }
 
@@ -750,14 +751,14 @@
   font-size: clamp(1.5rem, 4vw, 2.25rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-transform: lowercase;
   color: var(--ink);
 }
 
 .nextArrow {
   display: inline-block;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: transform 160ms var(--ease);
 }
 

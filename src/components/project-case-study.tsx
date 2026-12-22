@@ -16,6 +16,8 @@ import { ProjectChart } from "@/components/project-chart";
 import { ProjectFlowchart } from "@/components/project-flowchart";
 import { ProjectPreview } from "@/components/case-study/project-preview";
 import { Toc, type TocSection } from "@/components/case-study/toc";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { stickerFor } from "@/content/art";
 import { diagrams } from "@/content/diagrams";
 import type { Project } from "@/content/projects";
 import styles from "@/components/case-study/case-study.module.css";
@@ -76,7 +78,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
         <Toc sections={sections} />
         <div className={styles.content}>
           <header className={styles.hero}>
-            <div data-bg-quiet>
+            <div>
               <Kicker>{project.category}</Kicker>
               <h1 id={titleId} className={styles.heroTitle}>{project.title}</h1>
               <p className={styles.heroOne}>{project.summary}</p>
@@ -95,6 +97,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
                 ) : null}
               </div>
             </div>
+            <PixelSprite art={stickerFor[project.slug]} scale={12} sticker className={styles.heroSticker} />
             <div className={styles.heroPreview}>
               <ProjectPreview project={project} />
             </div>

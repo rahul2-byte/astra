@@ -8,8 +8,8 @@
   --gy: 48px;
   --gap: 10px;
   --stub: 14px;
-  --line: rgb(255 255 255 / 0.3);
-  --pulse: rgb(0 239 101 / 0.9);
+  --line: var(--border-strong);
+  --pulse: var(--accent);
 
   display: grid;
   grid-template-columns: repeat(var(--cols, 1), var(--w));
@@ -50,9 +50,9 @@
   content: "";
   position: absolute;
   inset: -30px -6px -10px;
-  border: 1px dashed rgb(255 255 255 / 0.16);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.025);
+  border: 1px dashed var(--border-strong);
+  border-radius: 0;
+  background: var(--surface-2);
   pointer-events: none;
 }
 
@@ -81,9 +81,9 @@
   align-self: center;
   padding: 6px 8px;
   overflow-wrap: anywhere;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 8px;
-  background: rgb(255 255 255 / 0.06);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--surface-2);
   color: var(--ink, #f2f2f3);
   font-family: var(--font-mono-stack, ui-monospace, monospace);
   font-size: 12px;
@@ -101,7 +101,7 @@
 .node:active { transform: scale(0.97); }
 
 @media (hover: hover) and (pointer: fine) {
-  .node:hover { border-color: rgb(255 255 255 / 0.4); }
+  .node:hover { border-color: var(--ink); }
 }
 
 .node[aria-pressed="true"] {
@@ -285,7 +285,7 @@
 .detail {
   margin: 0.75rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid var(--glass-border, rgb(255 255 255 / 0.08));
+  border-top: 1px solid var(--border);
   color: var(--muted-2, #c4c4c8);
   font-size: 0.9375rem;
   line-height: 1.55;

@@ -1,0 +1,43 @@
+.sprite { display: block; flex: none; overflow: visible; image-rendering: pixelated; }
+.sticker { filter: drop-shadow(3px 4px 0 var(--shade)); }
+
+.draggable { display: block; width: max-content; cursor: grab; touch-action: none; user-select: none; }
+.draggable svg { transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out); }
+.draggable[data-held] { z-index: 20; cursor: grabbing; }
+.draggable[data-held] svg { transform: translateY(-6px) rotate(-4deg); filter: drop-shadow(8px 14px 0 var(--shade)); }
+@media (hover: hover) and (pointer: fine) { .draggable:not([data-held]):hover svg { transform: translateY(-3px) rotate(3deg); } }
+
+.torn { position: absolute; z-index: 1; inset: auto 0 calc(100% - 1px); display: block; pointer-events: none; }
+.tornBottom { inset: calc(100% - 1px) 0 auto; transform: scaleY(-1); }
+.tornSheet { fill: var(--sheet, var(--surface)); }
+.tornFibre { fill: var(--fibre); }
+
+/* The paper the site is drawn on: cursor ink and planted flowers. */
+.paper { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toggle svg { transition: transform 240ms steps(4, end); }
+@media (hover: hover) and (pointer: fine) { .toggle:hover svg { transform: rotate(90deg); } }
+/* Both icons are in the HTML; the theme on <html> picks one, so there is no flash or mismatch. */
+.moon { display: block; }
+.sunIcon { display: none; }
+:global([data-theme="dark"]) .moon { display: none; }
+:global([data-theme="dark"]) .sunIcon { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .draggable svg, .toggle svg { transition: none; }
+  .toggle:hover svg, .draggable:not([data-held]):hover svg { transform: none; }
+}
+@media print { .paper, .torn { display: none; } }

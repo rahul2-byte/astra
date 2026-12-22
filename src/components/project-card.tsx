@@ -1,10 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { ProjectPreview } from "@/components/case-study/project-preview";
-import { spotlightMove } from "@/components/interactive/spotlight";
-import fx from "@/components/interactive/interactive.module.css";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { stickerFor } from "@/content/art";
 import type { Project } from "@/content/projects";
 import styles from "@/components/case-study/case-study.module.css";
 
@@ -14,7 +12,8 @@ const SHOWN_TOOLS = 3;
 export function ProjectCard({ project, level = 3, linkTitle = false }: { project: Project; level?: 2 | 3; linkTitle?: boolean }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <li className={`${styles.card} ${fx.spotlight}`} onPointerMove={spotlightMove}>
+    <li className={styles.card}>
+      <PixelSprite art={stickerFor[project.slug]} scale={4} sticker className={styles.cardSticker} />
       <div className={styles.cardPreview}>
         <ProjectPreview project={project} compact />
       </div>

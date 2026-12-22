@@ -3,8 +3,10 @@ import Home from "@/app/page";
 import { metadata } from "@/app/page";
 import { education, site } from "@/content/site";
 import { technologyGroups, workAreas } from "@/content/technologies";
+import { stickerFor } from "@/content/art";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
+import { TEST } from "@/lib/digit-net";
 
 describe("home page content", () => {
   it("renders the hero from the site facts", () => {
@@ -23,17 +25,24 @@ describe("home page content", () => {
     }
   });
 
-  it("lets visitors tune the fuel demo from false alarms to a missed theft", () => {
+  it("reads sample digits on the hero pad and can be erased", () => {
     render(<Home />);
     const hero = within(screen.getByRole("region", { name: /hi, i’m rahul/i }));
-    const slider = hero.getByRole("slider", { name: /smoothing window/i });
+    const status = hero.getByRole("status");
 
-    expect(hero.getByText("generated data")).toBeInTheDocument();
-    expect(hero.getByText("Only the real theft is flagged.")).toBeInTheDocument();
-    fireEvent.change(slider, { target: { value: "1" } });
-    expect(slider).toHaveAttribute("aria-valuetext", expect.stringMatching(/^1 reading\. 7 false alarms, theft caught/));
-    fireEvent.change(slider, { target: { value: "21" } });
-    expect(hero.getByText("missed")).toBeInTheDocument();
+    expect(hero.getByText(new RegExp(`${TEST.correct} of ${TEST.total} test digits`))).toBeInTheDocument();
+    expect(hero.getAllByRole("listitem", { name: "" }).length).toBeGreaterThanOrEqual(10);
+    fireEvent.click(hero.getByRole("button", { name: "Try a sample" }));
+    expect(status).toHaveTextContent("That’s a 6!");
+    fireEvent.click(hero.getByRole("button", { name: "Erase" }));
+    expect(status).toHaveTextContent("Pad cleared.");
+    expect(hero.getByText("Draw me a digit.")).toBeInTheDocument();
+  });
+
+  it("has a sticker for every project and workstream", () => {
+    for (const id of [...projects.map(({ slug }) => slug), ...experience.workstreams.map(({ id }) => id)]) {
+      expect(stickerFor[id], id).toBeTruthy();
+    }
   });
 
   it("states the introduction once", () => {

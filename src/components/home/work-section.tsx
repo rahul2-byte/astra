@@ -1,5 +1,8 @@
-import { Chip, SectionHeading } from "@/components/ui";
+import { Chip } from "@/components/ui";
 import { FlowDiagram } from "@/components/flow-diagram";
+import { Band } from "@/components/pixel/band";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { stickerFor } from "@/content/art";
 import { experience } from "@/content/experience";
 import { site } from "@/content/site";
 import styles from "./home.module.css";
@@ -24,11 +27,10 @@ function BeforeAfter({ bars }: { bars: Comparison }) {
   );
 }
 
-/** 01 / Work: the employer line, then one card per workstream with its result on the left. */
+/** 01 / Work: the employer line, then one row per workstream with its sticker and result on the left. */
 export function WorkSection() {
   return (
-    <section id="experience" className={styles.section} aria-labelledby="experience-title">
-      <SectionHeading index="01" title="Work" id="experience-title" />
+    <Band id="experience" index="01" title="Work" paper="white" seed={7}>
       <div className={styles.employer}>
         <h3 className={styles.workRole}>Machine Learning Engineer · Intangles · {site.location}</h3>
         <time className={styles.workDate} dateTime="2022-04">
@@ -37,8 +39,9 @@ export function WorkSection() {
       </div>
       <div className={styles.workList}>
         {experience.workstreams.map((workstream) => (
-          <article id={workstream.id} className={`glass ${styles.workRow}`} key={workstream.id} aria-labelledby={`${workstream.id}-title`}>
+          <article id={workstream.id} className={styles.workRow} key={workstream.id} aria-labelledby={`${workstream.id}-title`}>
             <div className={styles.workMetric}>
+              <PixelSprite art={stickerFor[workstream.id]} scale={5} sticker className={styles.workSticker} />
               <strong className={workstream.metric.value.length > 8 ? `${styles.workValue} ${styles.workValueText}` : styles.workValue}>
                 {workstream.metric.value}
               </strong>
@@ -65,6 +68,6 @@ export function WorkSection() {
           </article>
         ))}
       </div>
-    </section>
+    </Band>
   );
 }

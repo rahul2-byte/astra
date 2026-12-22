@@ -1,4 +1,5 @@
-import { Button, SectionHeading } from "@/components/ui";
+import { Button } from "@/components/ui";
+import { Band } from "@/components/pixel/band";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { site } from "@/content/site";
 import styles from "./home.module.css";
@@ -6,9 +7,7 @@ import styles from "./home.module.css";
 /** 05 / Contact: big pixel line, email field with copy button, socials and phone. */
 export function ContactSection() {
   return (
-    <section id="contact" className={styles.section} aria-labelledby="contact-title">
-      <SectionHeading index="05" title="Contact" id="contact-title" />
-      <div className={`glass ${styles.contactCard}`}>
+    <Band id="contact" index="05" title="Contact" paper="last" seed={59}>
       <p className={styles.contactTitle}>
         let&apos;s build something <span className={styles.contactAccent}>measurable.</span>
       </p>
@@ -29,7 +28,6 @@ export function ContactSection() {
           {site.phone}
         </Button>
       </div>
-      </div>
-    </section>
+    </Band>
   );
 }

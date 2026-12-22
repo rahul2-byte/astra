@@ -3,46 +3,48 @@ import { join } from "node:path";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
-describe("pixel-dither visual system", () => {
-  it("uses the dark tokens, the pixel/mono/sans font stacks, and accessible motion states", () => {
+/** WCAG contrast of two hex colours. */
+function contrast(a: string, b: string) {
+  const luminance = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((at) => {
+      const c = parseInt(hex.slice(at, at + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+describe("pixel art on paper", () => {
+  it("keeps every text colour readable on its paper in both themes", () => {
+    const css = read("src/app/globals.css");
+    const tokens = (block: string) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/g)].map(([, name, value]) => [name, value]));
+    const light = tokens(css.slice(css.indexOf(":root {"), css.indexOf(':root[data-theme="dark"]')));
+    const dark = { ...light, ...tokens(css.slice(css.indexOf(':root[data-theme="dark"]'), css.indexOf("@media"))) };
+
+    expect(light.bg).not.toBe(dark.bg);
+    for (const t of [light, dark]) {
+      for (const [ink, paper] of [
+        ["ink", "bg"], ["ink", "surface"], ["ink", "marker"], ["ink-muted", "bg"], ["ink-muted", "surface"], ["ink-muted", "surface-2"],
+        ["muted-2", "surface"], ["accent-text", "bg"], ["accent-text", "surface"], ["accent-text", "surface-2"], ["accent-ink", "accent"], ["caveat", "surface"],
+        ["paper-green-ink", "paper-green"], ["paper-last-ink", "paper-last"], ["paper-last-muted", "paper-last"], ["paper-last-accent", "paper-last"],
+        ["ink", "note-1"], ["ink", "note-2"], ["ink", "note-3"], ["ink", "note-4"],
+      ]) expect(contrast(t[ink], t[paper]), `${ink} on ${paper}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("uses the pixel/mono/sans font stacks and accessible motion states", () => {
     const css = read("src/app/globals.css");
     const layout = read("src/app/layout.tsx");
 
-    for (const token of [
-      "--bg: #0f1012",
-      "--surface: #16171a",
-      "--surface-2: #1c1d21",
-      "--border: #2a2b30",
-      "--border-strong: #3a3b41",
-      "--ink: #f2f2f3",
-      "--ink-muted: #a3a3a8",
-      "--accent: #00ef65",
-      "--accent-ink: #04140a",
-      "--caveat: #ff6b4a",
-      "--pink: #ff3c5e",
-      "--orange: #ff8a3c",
-      "--radius-sm: 6px",
-      "--radius: 10px",
-      "--radius-lg: 14px",
-      "--content-max: clamp(1080px, 74vw, 1400px)",
-      "--glass-bg: rgb(20 21 24 / 0.62)",
-      "--glass-bg-strong: rgb(20 21 24 / 0.82)",
-      "--glass-blur: 16px",
-    ]) expect(css).toContain(token);
-
-    // Font stacks plus legacy aliases pointing at the new next/font variables.
     expect(css).toContain("--font-sans-stack");
     expect(css).toContain("--font-pixel-stack");
     expect(css).toContain("--font-mono-stack");
-    expect(css).toContain("--font-display-stack");
-    expect(css).toMatch(/--font-body:\s*var\(--font-sans\)/);
-    expect(css).toMatch(/--font-display:\s*var\(--font-pixel\)/);
 
-    // Base styles: body on the bg colour with no grid texture, 2px focus ring, coarse-pointer tap targets.
+    // Base styles: squared paper on the body, a visible focus ring, coarse-pointer tap targets.
     expect(css).toMatch(/body\s*{[^}]*background-color:\s*var\(--bg\)/);
-    expect(css).not.toContain("background-image");
-    expect(css).toMatch(/outline:\s*2px solid var\(--accent\)/);
-    expect(css).toContain("outline-offset: 2px");
+    expect(css).toMatch(/:focus-visible\s*{\s*outline:\s*3px solid var\(--accent-text\)/);
     expect(css).toContain("pointer: coarse");
     expect(css).toContain("44px");
     expect(css).toContain("prefers-reduced-motion: reduce");
@@ -64,27 +66,11 @@ describe("pixel-dither visual system", () => {
     expect(layout).toContain("skip-link");
   });
 
-  it("makes the header and footer full-bleed, defines .glass, and fits the hero to the viewport", () => {
-    const css = read("src/app/globals.css");
-    const home = read("src/components/home/home.module.css");
-
-    expect(css).not.toMatch(/\.site-content-layer\s*{[^}]*max-width/);
-    expect(css).toMatch(/\.glass\s*{[^}]*backdrop-filter:\s*blur\(var\(--glass-blur\)\)/);
-    expect(css).toContain("@supports not (backdrop-filter");
-    expect(css).not.toMatch(/main\s+\[data-bg-quiet\]/);
-
-    expect(home).not.toMatch(/\.(siteHeader|siteFooter)\s*{[^}]*max-width/);
-    expect(home).toMatch(/\.hero\s*{[^}]*min-height:\s*calc\(100svh - var\(--header-h\)\)/);
-  });
-
-  it("mounts the interactive grid background and no old ambient layers", () => {
-    const css = read("src/app/globals.css");
+  it("mounts the paper and sets the theme before first paint", () => {
     const layout = read("src/app/layout.tsx");
-
-    expect(css).not.toMatch(/ambient|hero-curve|radial-gradient\(rgb\(244 243 245/);
-    expect(layout).toContain("GridSwitcher");
-    expect(layout).not.toContain("PixelGarden");
-    expect(layout).not.toContain("AmbientMLBackground");
+    expect(layout).toContain("<Paper />");
+    expect(layout).toContain("themeScript");
+    expect(layout).toContain("suppressHydrationWarning");
   });
 
   it("draws the grid on one animation loop with a DPR cap and reduced-motion support", () => {

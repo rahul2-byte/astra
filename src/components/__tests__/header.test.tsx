@@ -2,6 +2,14 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { navItems } from "@/content/site";
+import { THEME_KEY } from "@/lib/theme";
+
+// Node's own localStorage shadows jsdom's and is off by default, so give the tests a small one.
+const stored = new Map<string, string>();
+vi.stubGlobal("localStorage", {
+  getItem: (key: string) => stored.get(key) ?? null,
+  setItem: (key: string, value: string) => void stored.set(key, value),
+});
 
 describe("site header", () => {
   it("shows the pixel wordmark and the mono nav with the section anchors", () => {
@@ -39,6 +47,17 @@ describe("site header", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
     expect(menuButton).toHaveFocus();
+  });
+
+  it("switches between light and dark paper and remembers the choice", () => {
+    render(<Header />);
+    expect(document.documentElement).not.toHaveAttribute("data-theme", "dark");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    fireEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(localStorage.getItem(THEME_KEY)).toBe("light");
   });
 
   it("starts with no section underlined (no scroll position yet)", () => {

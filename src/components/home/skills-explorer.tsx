@@ -38,7 +38,7 @@ export function SkillsExplorer() {
 
   return (
     <div className={styles.explorer} data-active={selection ? true : undefined}>
-      <ul className={`glass ${styles.groups}`}>
+      <ul className={`sheet ${styles.groups}`}>
         {technologyGroups.map((group) => (
           <li className={styles.group} key={group.title}>
             <h3 className={styles.groupTitle}>{group.title}</h3>
@@ -65,7 +65,7 @@ export function SkillsExplorer() {
         ))}
       </ul>
 
-      <div className={`glass ${styles.work}`}>
+      <div className={`sheet ${styles.work}`}>
         <p className={styles.summary} role="status">{summary(selection)}</p>
         <ul className={styles.workList} aria-label="Where these skills were used">
           {workAreas.map(({ id, label, href }) => (

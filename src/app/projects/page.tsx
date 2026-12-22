@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content" className={styles.page}>
-      <header data-bg-quiet>
+      <header>
         <h1 className={styles.indexTitle}>Projects</h1>
         <p className={styles.indexSub}>Three case studies, each with its evaluation and its limits.</p>
       </header>
