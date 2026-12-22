@@ -126,7 +126,7 @@ export function FuelDemo() {
       </dl>
 
       <figcaption className={styles.caption}>
-        <span className={styles.verdict}>{message}</span> Moving-average smoothing cut monthly theft alerts by 15% in{" "}
+        <span className={styles.verdict}>{message}</span> On real vehicles, smoothing cut monthly theft alerts by 15%: see{" "}
         <a href="#fuel-analytics">Fuel Analytics</a>.
       </figcaption>
     </figure>
