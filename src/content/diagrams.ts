@@ -60,10 +60,10 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Every call gets an opponent", detail: "A random market is drawn at the same moment and judged by the same rules, so the score always has something to beat." },
-      { title: "The line was drawn first", detail: "The 80% threshold was fixed before any result was read, so it couldn’t be tuned to look better." },
-      { title: "One set of code", detail: "The live system and the research use the same code for moves and features, so their numbers agree." },
-      { title: "Go to the source", detail: "When the public data disagreed with itself, the blockchain’s own clock settled it." },
+      { title: "Every call gets an opponent", detail: "A random market is drawn at the same moment and judged by the same rules, so there is always a score to beat." },
+      { title: "The line was drawn first", detail: "I fixed the 80% threshold before reading any result." },
+      { title: "One set of code", detail: "The live system and the research share the code for moves and features, so their numbers agree." },
+      { title: "The chain’s clock decides", detail: "When the public data disagreed with itself, I took the time from the blockchain." },
     ],
   },
 
@@ -122,10 +122,10 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Compare behaviour, not descriptions", detail: "The postmark-mcp attack changed what the code did and left its description alone, so Tripline looks at what a server does." },
-      { title: "Let the kernel do the blocking", detail: "The server is untrusted, so the limits sit outside it, in Linux Landlock and a closed network." },
-      { title: "Learn the policy, don’t write it", detail: "Nobody writes a file-by-file policy by hand. It comes from a recording, and stays short enough to read: 25 rules in the middle case." },
-      { title: "Fix the alarm rule first", detail: "What counts as an alarm was written down before any results existed, so it couldn’t be adjusted to look better." },
+      { title: "Watch behaviour", detail: "The postmark-mcp attack changed the code and left its description alone, so Tripline looks at what a server does." },
+      { title: "Let the kernel do the blocking", detail: "The server can’t be trusted, so its limits are set outside it, by Linux Landlock and a closed network." },
+      { title: "Record the policy", detail: "Nobody wants to write a file-by-file policy by hand. A recorded one has 25 rules in the middle case." },
+      { title: "Fix the alarm rule first", detail: "I wrote down what counts as an alarm before there were any results." },
     ],
   },
 
@@ -160,10 +160,8 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Calculations stay in Python", detail: "Numbers are computed by Python code, so the model never does the arithmetic." },
-      { title: "Publication fails closed", detail: "A report with missing citations, unsupported major claims, or unverified numeric facts is not published. It becomes a limited-evidence result." },
-      { title: "Tool use is bounded", detail: "The model works through nine schema-defined tools under bounded execution rather than open-ended calls." },
-      { title: "Any run can be replayed", detail: "Provider snapshots and transcripts are saved, so a run can be repeated without live provider calls." },
+      { title: "Say so when there isn’t enough", detail: "If a report can’t pass the checks, you get a plain summary of the evidence that was found." },
+      { title: "Test on saved data", detail: "The 150 cases use saved market data, so a change can be tested on the same evidence as before." },
     ],
   },
 
@@ -255,10 +253,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Same settings for every method", detail: "All methods used three epochs and the same learning rate." },
-      { title: "Only adapters are trained", detail: "Base weights stay frozen; adapters sit on the query and value projections." },
-      { title: "Reports come from saved artifacts", detail: "Tables and figures are rebuilt from the files each run saved, and each run’s settings are saved with it." },
-      { title: "Checked against the library", detail: "The same weights give the same output in my layer and in Hugging Face’s, to the last digit." },
+      { title: "Three runs of everything", detail: "Each comparison uses three random seeds, so the tables show the spread as well as the average." },
+      { title: "One change at a time", detail: "Eight extra runs change only the rank, the scaling or which layers get an adapter." },
+      { title: "Tables come from the runs", detail: "Every table and figure is rebuilt from the files each run saved." },
     ],
   },
 
@@ -343,10 +340,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Rerank a shortlist, not the catalog", detail: "Candidates are retrieved first and LightGBM reranks only the shortlist, instead of scoring every film." },
-      { title: "Four retrievers, fused", detail: "ALS, item-graph, two-tower, and content models each retrieve films; reciprocal-rank fusion combines their lists." },
-      { title: "One immutable bundle", detail: "Models, indexes, and feature data ship together in one immutable bundle." },
-      { title: "Merge by place, not by score", detail: "The four models score on different scales, so only the order of each list is used." },
+      { title: "Rank 300, not 86,007", detail: "The slower model only orders the shortlist. The median request takes about 27 ms on one machine." },
+      { title: "Smaller indexes", detail: "Storing the indexes as INT8 cut the bundle by 41% and kept the same top 300 as the reference." },
+      { title: "One file set", detail: "Models and indexes are versioned together, so a request never mixes old and new parts." },
     ],
   },
 
@@ -361,7 +357,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         filled: 10,
         filledLabel: "Passed",
         restLabel: "Failed",
-        note: "8 answers cited an expected page and 2 trick questions were turned down.",
+        note: "It cited the right page 8 times and turned down 2 trick questions.",
       },
       {
         id: "first-token",
@@ -381,10 +377,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Two searches are better than one", detail: "Meaning-based search is weak on codes and exact names. Keyword search is weak on paraphrases. Together they cover both." },
-      { title: "Refuse rather than guess", detail: "A missing answer costs a minute. A confident wrong one can cost far more." },
-      { title: "No agent framework", detail: "The pipeline is plain Python, so every step can be read and tested." },
-      { title: "The model can be swapped", detail: "It sits behind one function that works with OpenRouter, Anthropic or OpenAI." },
+      { title: "Two searches", detail: "Searching by meaning is weak on codes and exact names. Searching by keyword is weak on rewording. Together they cover both." },
+      { title: "No agent framework", detail: "The steps are plain Python functions, so each one can be read and tested." },
+      { title: "Swap the model", detail: "The model sits behind one function that works with OpenRouter, Anthropic or OpenAI." },
     ],
   },
 };

@@ -10,8 +10,8 @@ export const lora: CaseStudy = {
   ],
   accentColumn: 1,
   background: [
-    "LoRA (low-rank adaptation) keeps a trained model frozen and learns a small correction beside some of its layers. It is how many people fine-tune large models on modest hardware.",
-    "I wanted to understand it properly. So I wrote the layer myself, instead of importing it, and tested it on a laptop GPU with 6 GB of memory.",
+    "LoRA (low-rank adaptation) keeps a trained model frozen and learns a small correction beside some of its layers. Many people use it to fine-tune large models on modest hardware.",
+    "I wanted to understand it properly, so I wrote the layer myself and tested it on a laptop GPU with 6 GB of memory.",
   ],
   steps: [
     { title: "Freeze RoBERTa", text: "None of the original 124 million weights change. Only the adapters and a small classifier on top are trained.", source: "docs/architecture.md" },

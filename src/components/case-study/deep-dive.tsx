@@ -117,7 +117,7 @@ export function Receipt({ study, origin, title }: { study: CaseStudy; origin: Or
           ))}
         </ol>
         <p className={styles.receiptTotal}>
-          <span>{study.receipts.length} claims, {files} files</span>
+          <span>{study.receipts.length} claims, {files} {files === 1 ? "file" : "files"}</span>
           {origin.repository
             ? <a href={`${origin.repository}/tree/${origin.commit}`} target="_blank" rel="noopener noreferrer">commit {origin.commit.slice(0, 7)} <span aria-hidden="true">↗</span></a>
             : <span>commit {origin.commit.slice(0, 7)}</span>}

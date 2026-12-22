@@ -4,7 +4,6 @@ import { PixelSprite } from "@/components/pixel/pixel-sprite";
 import { QuestMap } from "@/components/quest-map";
 import { stickerFor } from "@/content/art";
 import { experience } from "@/content/experience";
-import { site } from "@/content/site";
 import styles from "./home.module.css";
 
 type Comparison = { label: string; value: number; display: string }[];
@@ -32,7 +31,7 @@ export function WorkSection() {
   return (
     <Band id="experience" index="01" title="Work" paper="white" seed={7}>
       <div className={styles.employer}>
-        <h3 className={styles.workRole}>Machine Learning Engineer · Intangles · {site.location}</h3>
+        <h3 className={styles.workRole}>Machine Learning Engineer at Intangles</h3>
         <time className={styles.workDate} dateTime="2022-04">
           {experience.dates}
         </time>
@@ -62,7 +61,7 @@ export function WorkSection() {
               </div>
             </div>
             <details className={styles.flowDetails}>
-              <summary className={styles.detailsSummary}>Pipeline</summary>
+              <summary className={styles.detailsSummary}>See how it works</summary>
               <div className={styles.pipeline}>
                 <QuestMap label={`${workstream.title} pipeline`} stops={workstream.flow.map(({ label, detail }) => ({ title: label, text: detail }))} />
               </div>

@@ -3,14 +3,14 @@ import type { CaseStudy } from "./types";
 export const movies: CaseStudy = {
   commit: "ea637af97421406876f3b9dcde2d9422df91d82f",
   stats: [
-    { value: "+57%", label: "better ranking (NDCG@10) than popularity", accent: true },
+    { value: "+57%", label: "ranking score (NDCG@10) over a popularity list", accent: true },
     { value: "31.9M", label: "ratings in the dataset" },
     { value: "4", label: "models, merged into one list" },
     { value: "26.7 ms", label: "median model time, on one machine" },
   ],
   accentColumn: 3,
   background: [
-    "A new visitor has no history, so there is nothing to learn from except the films they pick right now. Five titles have to be enough.",
+    "A new visitor has no history, so the only clue is the films they pick right now, five at most.",
     "The catalog has 86,007 films. Scoring all of them carefully for every request is slow, so the work is split: four quick models find a few hundred candidates, and a slower one puts them in order.",
   ],
   steps: [
@@ -43,7 +43,7 @@ export const movies: CaseStudy = {
         ["Content", "0.004477", "0.019587", "0.332 ms"],
         ["Popularity (baseline)", "0.037519", "0.212952", "not listed"],
       ],
-      note: "ALS is the strongest on its own. The popularity row comes from the evaluation page of the same wiki.",
+      note: "ALS is the strongest on its own.",
       source: "docs/wiki/05-retrieval-and-ranking.md",
     },
     {

@@ -10,8 +10,8 @@ export const finAi: CaseStudy = {
   ],
   accentColumn: 1,
   background: [
-    "A language model will happily write a price it never looked up. In a stock report, one invented number is enough to make the whole thing useless, and it looks exactly like the real ones.",
-    "So the rule in FIN-AI is simple: the model may write the words, but every number has to come from a tool, and code checks that before you see the report.",
+    "A language model will happily write a price it never looked up. One invented number is enough to make a stock report useless.",
+    "In FIN-AI a number can only come from a tool. Code checks that before the report is published.",
   ],
   steps: [
     { title: "Work out which company you mean", text: "A full ticker is accepted as it is. A name is looked up on NSE and BSE. If several companies match, it asks you to pick one and never guesses.", source: "docs/architecture.md" },
@@ -23,7 +23,7 @@ export const finAi: CaseStudy = {
   ],
   excerpt: {
     title: "The rule that stops invented numbers",
-    note: "The model writes a marker where a number should go, and code fills in the verified value. Take the markers out, and any digit left over was made up. The report is refused.",
+    note: "The model writes a marker where a number should go, and code fills in the value it looked up. If any other number is left in the text, the report is refused.",
     source: "backend/app/core/agent_loop/publication.py#L359-L363",
     code: `    unbound_numbers = _NUMBER.findall(_FACT_MARKER.sub("", all_text))
     if unbound_numbers:
@@ -46,7 +46,7 @@ export const finAi: CaseStudy = {
         ["Running tools", "110 ms", "1,164 ms"],
         ["Everything else", "21 ms", "33 ms"],
       ],
-      note: "The code around the model adds about a tenth of a second. Everything else is the model thinking.",
+      note: "Almost all of the time is spent waiting for the model. The tools take about a tenth of a second.",
       source: "perf-audit/a4-measured-timings.md",
       accentColumn: 1,
     },
@@ -54,9 +54,8 @@ export const finAi: CaseStudy = {
   receipts: [
     { claim: "143 of 150 runs finished", quote: "Terminal success 143/150 (95.3%)", source: "docs/evaluation.md" },
     { claim: "45.7 s median, 110.3 s p95", quote: "End-to-end latency 45.7 s p50, 110.3 s p95", source: "docs/evaluation.md" },
-    { claim: "150 cases from 26 snapshots", quote: "150 cases derived from 26 private-evaluation-authorized Upstox snapshots", source: "docs/evaluation.md" },
     { claim: "Indicators agree with TA-Lib", quote: "to about 1e-12 on all 26 snapshots", source: "docs/evaluation.md" },
-    { claim: "Every number is tied to a fact", quote: "Fact check (every number bound to a verified fact)", source: "docs/ml-system.md" },
+    { claim: "Published numbers are checked against facts", quote: "Fact check (every number bound to a verified fact)", source: "docs/ml-system.md" },
     { claim: "It never guesses the company", quote: "The system does not silently choose a company from an ambiguous name.", source: "docs/architecture.md" },
   ],
 };

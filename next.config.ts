@@ -17,6 +17,7 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
+  poweredByHeader: false,
   async redirects() {
     return [
       { source: "/contact", destination: "/#contact", permanent: true },

@@ -85,7 +85,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
           </section>
           <section className={`${styles.panel} ${styles.ending}`} aria-labelledby={`${slug}-result`}>
             <PixelSprite art={robot("happy")} scale={5} className={styles.panelArt} />
-            <h3 id={`${slug}-result`} className={styles.panelTitle}>What came of it</h3>
+            <h3 id={`${slug}-result`} className={styles.panelTitle}>The result</h3>
             <p>{result}</p>
           </section>
         </div>

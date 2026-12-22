@@ -10,7 +10,7 @@ export const undercurrent: CaseStudy = {
   ],
   accentColumn: 1,
   background: [
-    "Polymarket is a market where people trade on what will happen next: elections, matches, prices. Every trade is written to a public blockchain, so the record is complete. The hard part is reading it fast enough to matter.",
+    "Polymarket is a market where people trade on what will happen next: elections, matches, prices. Every trade is written to a public blockchain, so the record is complete. The hard part is reading it in time.",
     "Undercurrent reads each trade seconds after it lands, says when a market is about to jump, and comes back later to mark its own prediction.",
   ],
   steps: [

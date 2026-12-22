@@ -30,8 +30,9 @@ describe("demo rules", () => {
   it("refuses loose numbers and unknown facts, and leaves names with digits alone", () => {
     const facts = { "price.close": "412.30" };
     expect(checkDraft("Closed at [[fact:price.close]].", facts).refused).toBe(false);
-    expect(checkDraft("The CSF2 group had no news.", facts).refused).toBe(false);
-    for (const draft of ["Profit grew 40%.", "Worth 3bn", "It fell -2.5 today", "Down .5", "Closed at [[fact:price.open]]."]) expect(checkDraft(draft, facts).refused).toBe(true);
+    for (const draft of ["The CSF2 group had no news.", "See rule_7 and x86."]) expect(checkDraft(draft, facts).refused).toBe(false);
+    expect(checkDraft("Up 3bn-5 or 5%6", facts).pieces.filter(({ kind }) => kind === "loose").map(({ text }) => text)).toEqual(["3bn", "5", "5%", "6"]);
+    for (const draft of ["Profit grew 40%.", "Worth 3bn", "It fell -2.5 today", "Down .5", "Closed at [[fact:price.open]].", "It went a+5", "5%6"]) expect(checkDraft(draft, facts).refused).toBe(true);
   });
 
   it("counts LoRA weights the way the study does", () => {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ProjectCaseStudy } from "@/components/project-case-study";
 import { ReadingProgress } from "@/components/case-study/reading-progress";
 import { getProject, projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/page-metadata";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -18,11 +19,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject(slug);
   if (!project) return {};
 
-  return {
-    title: project.title,
-    description: project.summary,
-    openGraph: { title: project.title, description: project.summary, type: "article" },
-  };
+  return pageMetadata({ title: project.title, description: project.summary, path: `/projects/${slug}`, image: slug, type: "article" });
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {

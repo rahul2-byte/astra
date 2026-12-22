@@ -24,7 +24,6 @@ export function HomePage() {
               </span>
             </h1>
             <p className={styles.heroSummary}>{site.intro}</p>
-            <p className={styles.heroWhere}>Machine Learning Engineer at Intangles, {site.location}</p>
             <div className={styles.heroActions}>
               <Button href="#projects" variant="primary">
                 See projects ↓

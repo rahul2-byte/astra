@@ -10,7 +10,7 @@ export const docQa: CaseStudy = {
   ],
   accentColumn: 2,
   background: [
-    "Ask a chatbot about a long PDF and it will usually answer, whether or not the answer is in there. You then have to read the PDF anyway to find out.",
+    "Ask a chatbot about a long PDF and it will usually answer, whether or not the answer is in there. You end up reading the PDF to check.",
     "This one has to show the page. If it can’t, it says it couldn’t find the answer.",
   ],
   steps: [

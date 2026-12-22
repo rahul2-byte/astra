@@ -2,7 +2,7 @@ export const site = {
   name: "Rahul Singh",
   title: "Applied AI / Machine Learning Engineer",
   summary:
-    "Rahul Singh is an Applied AI / Machine Learning Engineer with 4+ years of experience building production vehicle-telemetry models and an internal RAG recommender at Intangles. He has also built a financial research agent with bounded tool execution, evidence checks, and replayable evaluation.",
+    "Portfolio of Rahul Singh, a machine learning engineer at Intangles in Pune, India. 4+ years of production vehicle analytics and LLM tools, plus six AI projects you can try.",
   location: "Pune, India",
   github: "https://github.com/rahul2-byte",
   linkedin: "https://www.linkedin.com/in/-rahul-singh22/",
@@ -12,7 +12,7 @@ export const site = {
   resume: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf",
   role: "Applied AI / Machine Learning Engineer at Intangles",
   intro:
-    "I have 4+ years of experience building production vehicle-telemetry models and an internal RAG recommender. My projects include a financial research agent with bounded tool execution, evidence checks, and replayable evaluation.",
+    "I’m a machine learning engineer at Intangles in Pune, India. I build models that work on data from 150,000 vehicles, and an LLM tool that suggests vehicle tags to our team. In my own time I build AI agents and test how far they can be trusted.",
 };
 
 export const education = {

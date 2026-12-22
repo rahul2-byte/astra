@@ -25,39 +25,7 @@
   color: var(--ink-muted);
 }
 
-.filterRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  /* padding, not just margin, so the chips never sit flush on the row's top
-     edge where the ground changes */
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-}
-
-.filterChip {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 0;
-  background: var(--surface);
-  box-shadow: var(--pixel-frame);
-  color: var(--ink);
-  font-family: var(--font-mono-stack);
-  font-size: 0.875rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-
-.filterChip:hover { background: var(--surface-2); }
-
-.filterChip[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-
-.deck { margin-top: 2.5rem; }
+.deck { margin-top: 0; }
 
 /* ---------- Reading progress, notes and tables ---------- */
 
@@ -282,4 +250,4 @@
   line-height: 1.5;
 }
 
-@media (prefers-reduced-motion: reduce) { .filterChip, .tab, .segment { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tab, .segment { transition: none; } }

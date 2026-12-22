@@ -20,8 +20,8 @@ describe("home page content", () => {
     expect(within(hero).getByText(site.intro)).toBeInTheDocument();
     expect(within(hero).getByRole("link", { name: /see projects/i })).toHaveAttribute("href", "#projects");
     expect(within(hero).getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/resume");
-    expect(within(hero).getByText(/Intangles, Pune, India/)).toBeInTheDocument();
-    for (const stat of ["4+", "150,000", "97%", "p95 < 1 s"]) {
+    expect(site.intro).toContain("Intangles in Pune, India");
+    for (const stat of ["4+", "150,000", "97%", "< 1 s"]) {
       expect(within(hero).getByText(stat)).toBeInTheDocument();
     }
   });
@@ -55,13 +55,13 @@ describe("home page content", () => {
     render(<Home />);
     const work = screen.getByRole("region", { name: /work/i });
 
-    expect(within(work).getByText(/Machine Learning Engineer · Intangles/i)).toBeInTheDocument();
+    expect(within(work).getByText("Machine Learning Engineer at Intangles")).toBeInTheDocument();
     expect(within(work).getByText(experience.dates)).toBeInTheDocument();
-    expect(within(work).getAllByText("Pipeline")).toHaveLength(experience.workstreams.length);
+    expect(within(work).getAllByText("See how it works")).toHaveLength(experience.workstreams.length);
 
     for (const workstream of experience.workstreams) {
       expect(within(work).getByRole("heading", { name: workstream.title })).toBeInTheDocument();
-      expect(within(work).getByText(workstream.metric.value)).toBeInTheDocument();
+      expect(within(work).getAllByText(workstream.metric.value)[0]).toBeInTheDocument();
       for (const tag of workstream.tags) expect(within(work).getAllByText(tag).length).toBeGreaterThan(0);
       const diagram = within(work).getByRole("tablist", { name: `${workstream.title} pipeline` });
       const nodes = within(diagram).getAllByRole("tab");
@@ -84,9 +84,8 @@ describe("home page content", () => {
     }
     expect(within(projectsSection).getByText("143/150")).toBeInTheDocument();
     expect(within(projectsSection).getByText("99.29%")).toBeInTheDocument();
-    expect(within(projectsSection).getByText(/rose 57% over a popularity baseline/)).toBeInTheDocument();
+    expect(within(projectsSection).getByText(/rose 57% over a plain popularity list/)).toBeInTheDocument();
     expect(within(projectsSection).getByRole("link", { name: /live demo/i })).toHaveAttribute("href", projects.find(({ liveDemo }) => liveDemo)?.liveDemo);
-    expect(within(projectsSection).getByRole("link", { name: /browse all projects/i })).toHaveAttribute("href", "/projects");
   });
 
   it("keeps the skills to four short groups", () => {
@@ -154,7 +153,7 @@ describe("home page content", () => {
     expect(within(contact).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", site.linkedin);
     expect(within(contact).getByRole("link", { name: /github/i })).toHaveAttribute("href", site.github);
     expect(within(contact).getByRole("link", { name: site.phone })).toHaveAttribute("href", site.phoneHref);
-    expect(within(contact).getByText(/measurable/i)).toBeInTheDocument();
+    expect(within(contact).getByText(/write to me/i)).toBeInTheDocument();
   });
 
   it("orders the five numbered sections", () => {
@@ -172,7 +171,9 @@ describe("home page content", () => {
   });
 
   it("publishes concise, current homepage metadata", () => {
-    expect(metadata.title).toBe("Rahul Singh | Applied AI / Machine Learning Engineer at Intangles");
-    expect(metadata.description).toMatch(/4\+ years.*vehicle-telemetry models.*financial research agent/i);
+    expect(metadata.title).toEqual({ absolute: "Rahul Singh | Applied AI / Machine Learning Engineer at Intangles" });
+    expect(metadata.description).toMatch(/machine learning engineer at Intangles.*4\+ years/i);
+    expect(metadata.description!.length).toBeLessThan(175);
+    expect(metadata.alternates?.canonical).toBe("/");
   });
 });

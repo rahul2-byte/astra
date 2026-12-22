@@ -10,10 +10,14 @@ import styles from "./skills-explorer.module.css";
 
 const allSkills = technologyGroups.flatMap(({ items }) => items);
 
+/** Enough places to make the point; Python alone would list nine. */
+const SHOWN = 4;
+
 /** A small sticker collection. Pick a skill and the card beside it says what I did with it, and where. */
 export function SkillsExplorer() {
   const [picked, setPicked] = useState("PyTorch");
   const skill = allSkills.find(({ name }) => name === picked)!;
+  const places = workAreas.filter(({ id }) => skill.usedIn.includes(id));
 
   return (
     <div className={styles.explorer}>
@@ -46,7 +50,7 @@ export function SkillsExplorer() {
           <p className={styles.cardHow}>{skill.how}</p>
         </div>
         <ul className={styles.used} aria-label={`Where I used ${skill.short ?? skill.name}`}>
-          {workAreas.filter(({ id }) => skill.usedIn.includes(id)).map(({ id, short, href }) => (
+          {places.slice(0, SHOWN).map(({ id, short, href }) => (
             <li key={id}>
               <Link href={href}>
                 <PixelSprite art={stickerFor[id]} scale={2} sticker />
@@ -55,6 +59,7 @@ export function SkillsExplorer() {
               </Link>
             </li>
           ))}
+          {places.length > SHOWN ? <li className={styles.rest}>and {places.length - SHOWN} more</li> : null}
         </ul>
       </div>
     </div>

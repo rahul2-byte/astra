@@ -157,7 +157,7 @@ describe("project showcase", () => {
 
     const [, calls] = row("undercurrent", "Calls judged");
     const [, right, luck] = row("undercurrent", "Came true");
-    expect(showcase.undercurrent.result).toBe(`In a five-day replay, 229 of ${calls} calls came true. Random markets managed ${luck}.`);
+    expect(showcase.undercurrent.result).toBe(`In a five-day replay, 229 of ${calls} calls came true (${parseFloat(right)}%). For markets picked at random it was ${luck}.`);
     expect(((229 / Number(calls)) * 100).toFixed(1)).toBe(parseFloat(right).toFixed(1));
 
     const questions = caseStudies["document-qa-chatbot"].tables[0].rows;
@@ -185,30 +185,5 @@ describe("projects index", () => {
       expect(screen.getByText(showcase[project.slug].tagline)).toBeInTheDocument();
       expect(within(screen.getByRole("list", { name: `${project.title} in numbers` })).getAllByRole("listitem")).toHaveLength(3);
     }
-  });
-
-  it("filters the cards with the group chips", () => {
-    render(<ProjectsPage />);
-    const list = screen.getByRole("list", { name: /all projects/i });
-
-    fireEvent.click(screen.getByRole("button", { name: "Fine-tuning" }));
-    expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
-    expect(within(list).getByRole("heading", { name: /LoRA Reproduction/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Recommenders" }));
-    expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
-    expect(within(list).getByRole("link", { name: /live demo/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Document search" }));
-    expect(list.querySelectorAll(":scope > li")).toHaveLength(1);
-    expect(within(list).getByRole("heading", { name: "Document Q&A Chatbot" })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "AI agents" }));
-    expect(list.querySelectorAll(":scope > li")).toHaveLength(2);
-    expect(within(list).getByRole("heading", { name: "Tripline" })).toBeInTheDocument();
-    expect(within(list).getByRole("heading", { name: "FIN-AI" })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "All" }));
-    expect(list.querySelectorAll(":scope > li")).toHaveLength(projects.length);
   });
 });

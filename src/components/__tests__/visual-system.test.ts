@@ -89,6 +89,6 @@ describe("pixel art on paper", () => {
   it("keeps the previous profile introduction and Intangles experience", () => {
     const home = read("src/components/home-page.tsx");
     expect(home).toContain("Hi, I’m Rahul.");
-    expect(home).toContain("Intangles");
+    expect(read("src/content/site.ts")).toContain("Intangles");
   });
 });

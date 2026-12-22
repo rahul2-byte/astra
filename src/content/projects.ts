@@ -38,7 +38,7 @@ export const projects: Project[] = [
       "Prediction markets often jump without warning. The trades before the jump are public, but there are millions of them, and by the time a person has read them the move is over.",
     approach: [
       "I built both halves. A research side works through 147.7 million past trades to learn what comes before a jump. A live side reads new blocks as they are made and uses what it learned.",
-      "Every call goes on a permanent record. It is posted before the move, matched with a random market for comparison, and closed as right or wrong by a referee that knows nothing about the prediction.",
+      "Every call is posted before the move and sealed, so a later edit shows. It is paired with a random market for comparison, then marked right or wrong by a separate detector.",
       "Along the way I found that a public dataset’s clock was wrong, worked out why, and repaired 14.6 million timestamps from the blockchain.",
     ],
     evidence: {
@@ -49,7 +49,7 @@ export const projects: Project[] = [
         ["Came true", "70.0%", "3.4%"],
         ["95% range", "64–76%", "1.5–5.5%"],
       ],
-      note: "It calls that a price will jump within six hours, not which way.",
+      note: "It predicts that a price will jump within six hours. It doesn’t predict the direction.",
     },
   },
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     category: "AI agent security · developer tools",
     group: "AI agents",
     summary:
-      "Checks an update to an AI agent’s tools before the agent trusts it. It records what the trusted version does, turns that into a policy, and runs the update inside it.",
+      "It records what the version you trust does, turns that into a list of allowed actions, and runs every update against the list before your agent uses it.",
     tools: ["Python", "C", "MCP", "Docker", "Landlock", "strace", "pytest"],
     repository: "https://github.com/rahul2-byte/tripline-mcp",
     showcaseLink: { href: "https://rahul2-byte.github.io/tripline-mcp/", label: "Watch the demo ↗" },
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       "Coding agents get their tools from MCP servers: small programs that read files, run commands and call the web for the agent. They update like any other package, and one bad update can read your keys and send them away.",
     approach: [
       "Tripline runs the version you already trust in a sandbox and records every file, program and connection it uses. That record becomes a short policy file you can read.",
-      "The update then runs under that policy. Anything new is blocked and listed, worst first. It works on any npm or PyPI package.",
+      "The update then runs under that policy. Anything outside it is listed, worst first, and blocked where the Linux kernel can block it. It takes any npm or PyPI package.",
       "To see whether it helps, I built a benchmark: 10 real servers, 19 real upgrades and 11 malicious updates, compared with two existing approaches and with no defence at all.",
     ],
     evidence: {
@@ -89,13 +89,13 @@ export const projects: Project[] = [
     category: "Financial research · applied AI",
     group: "AI agents",
     summary:
-      "A research agent for Indian stocks that runs in the terminal. The model writes the report. Code does the maths and checks every number before you see it.",
+      "Ask about an Indian stock in the terminal and get a report with its sources. An LLM drafts the text, Python does the calculations, and code checks the draft before you see it.",
     tools: ["Python", "TypeScript", "Ink", "FastAPI", "TA-Lib", "YFinance", "Upstox", "TinyFish"],
     repository: "https://github.com/rahul2-byte/financial-analyst-system",
     problem:
-      "Stock research combines prices, company data, news, calculations, and model-written summaries. I built FIN-AI to keep sources visible so a polished report cannot hide missing evidence.",
+      "A stock report pulls together prices, company data, news and calculations. When an LLM writes it, you can’t see which parts were looked up.",
     approach: [
-      "You ask about an NSE or BSE stock in the terminal. Simple lookups follow fixed rules. A report on one stock starts from a standard set of evidence, fetched all at once. For other questions a language model picks from nine tools, within set limits. Python does all the calculations.",
+      "You ask about an NSE or BSE stock in the terminal. Simple lookups follow fixed rules. A report on one stock starts from a standard set of data, fetched all at once. For other questions a language model picks from nine tools, within set limits.",
       "Before a report is shown, code looks for missing citations, unsupported claims and numbers with no verified source. If the problems can’t be fixed, you get a plain summary of the evidence instead.",
       "I tested it on 150 cases. The data behind each one is saved, so any run can be replayed later without calling the live services.",
     ],
@@ -117,11 +117,11 @@ export const projects: Project[] = [
     category: "Parameter-efficient fine-tuning · research engineering",
     group: "Fine-tuning",
     summary:
-      "I wrote LoRA, the technique for fine-tuning big models cheaply, from scratch in PyTorch. Then I measured it against full training in 27 experiments on a laptop.",
+      "LoRA is a cheap way to fine-tune big models. I wrote it from scratch in PyTorch, then compared it with full training in 27 experiments.",
     tools: ["PyTorch", "RoBERTa", "Hugging Face", "PEFT", "CUDA", "pytest"],
     repository: "https://github.com/rahul2-byte/lora-reproduction",
     problem:
-      "Fine-tuning a language model normally means updating every weight and saving a full copy for each task. LoRA promises to do it with under 1% of the weights.",
+      "Fine-tuning a language model normally means updating every weight and saving a full copy for each task. LoRA trains under 1% of them.",
     approach: [
       "I wrote the LoRA layer in PyTorch and added it to RoBERTa’s query and value layers, with the original weights frozen. Tests check it against Hugging Face’s PEFT library, and it can be merged back into the model for use.",
       "Then I ran 27 experiments: 18 compare three training methods on two tasks with three seeds each, one repeats a run with PEFT, and eight change the rank, the scaling or which layers get an adapter.",
@@ -147,16 +147,15 @@ export const projects: Project[] = [
     category: "Recommendation systems · full-stack ML",
     group: "Recommenders",
     summary:
-      "A movie recommender seeded with up to five films. Four retrieval models generate candidates; rank fusion combines their lists, and LightGBM reranks the shortlist.",
+      "Four models each look for films close to the ones you picked. Their lists are merged, and a ranking model puts the best matches first.",
     tools: ["Python", "PyTorch", "FAISS", "LightGBM", "FastAPI", "Next.js", "AWS Lambda"],
     repository: "https://github.com/rahul2-byte/movie-recommendation-system",
     liveDemo: "https://movie-recommendation-system-phi-eight.vercel.app/",
     problem:
-      "I wanted recommendations to reflect a few films someone picked, rather than just popularity. I also wanted to rerank a shortlist instead of scoring the full catalog.",
+      "I wanted film suggestions that start from a few titles you like.",
     approach: [
-      "MovieLens and TMDB data feed a two-stage pipeline. ALS, item-graph, two-tower, and content models retrieve films; reciprocal-rank fusion combines their lists, and LightGBM reranks the shortlist.",
-      "Models, indexes, and feature data ship in an immutable bundle. FastAPI serves requests locally or in Docker on AWS Lambda. The Next.js interface lets people search, choose up to five films, and review recommendations.",
-      "You pick up to five films and get a ranked list. No account is needed.",
+      "The models learn from 31.9 million MovieLens ratings, joined with film details from TMDB. I trained four of them to look for matches in different ways, and a LightGBM model to put the shortlist in order.",
+      "FastAPI serves the results from Docker on AWS Lambda. In the Next.js site you search for films, pick up to five and get a ranked list, with no account needed.",
     ],
     evidence: {
       caption: "Offline ranking metrics. Latency was measured across 50 warm requests on a local machine.",
@@ -184,9 +183,9 @@ export const projects: Project[] = [
     problem:
       "A chatbot that answers from documents is only useful if you can trust where the answer came from. A wrong page number is worse than none, because it looks checked.",
     approach: [
-      "Each question runs a keyword search and a meaning-based search over the documents. The model sees only the best passages and must cite a file and page for what it says.",
+      "Each question runs a keyword search and a meaning-based search over the documents. The model gets only the best passages and has to cite a file and page for what it says.",
       "Code then compares every citation with the passages that were retrieved. Made-up ones are removed, and an answer with none left is refused.",
-      "It is two small web apps: a chat for readers, and a console where the owner manages documents. There is no agent framework: searching, answering and checking are plain Python you can read end to end.",
+      "It is two small web apps: a chat for readers, and a console where the owner manages documents. Searching, answering and checking are plain Python, with no agent framework in between.",
     ],
     evidence: {
       caption: "One run of the evaluation on 11 November 2026: ten questions about three public NIST documents.",

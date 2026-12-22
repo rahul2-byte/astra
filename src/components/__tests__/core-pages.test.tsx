@@ -15,7 +15,7 @@ describe("site structure", () => {
     for (const title of ["Spec Tag recommender", "Fuel Analytics", "EV battery coolant temperature"]) {
       expect(within(work).getByRole("heading", { name: title })).toBeInTheDocument();
     }
-    expect(within(work).getByText(/Machine Learning Engineer · Intangles/i)).toBeInTheDocument();
+    expect(within(work).getByText("Machine Learning Engineer at Intangles")).toBeInTheDocument();
   });
 
   it("lists all projects and links each to its own case-study page", () => {

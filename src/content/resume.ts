@@ -72,7 +72,7 @@ export const resume = {
   /** The home page printout: what a recruiter asks first. */
   short: [
     { label: "Now", value: "Machine Learning Engineer at Intangles" },
-    { label: "Since", value: "April 2022, 4+ years" },
+    { label: "Since", value: "April 2022" },
     { label: "Based in", value: site.location },
     { label: "Builds", value: "RAG and LLM workflows, vehicle-telemetry models, recommenders" },
     { label: "Reach", value: "Fuel analytics across 150,000 vehicles" },

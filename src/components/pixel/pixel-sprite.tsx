@@ -26,13 +26,14 @@ export function paths(rows: string[]) {
   return Object.entries(out);
 }
 
-/** The art grown by one pixel in every direction. */
+/** The art grown by one pixel in every direction, as rows one wider on each side. */
 function margin(rows: string[]) {
-  let d = "";
-  rows.forEach((row, y) => [...row].forEach((pixel, x) => {
-    if (pixel !== ".") d += `M${x - 1} ${y - 1}h3v3h-3z`;
-  }));
-  return d;
+  const filled = (x: number, y: number) => (rows[y]?.[x] ?? ".") !== ".";
+  const width = Math.max(...rows.map((row) => row.length));
+  return Array.from({ length: rows.length + 2 }, (_, y) => Array.from({ length: width + 2 }, (_, x) => {
+    for (let dy = -2; dy <= 0; dy += 1) for (let dx = -2; dx <= 0; dx += 1) if (filled(x + dx, y + dy)) return "w";
+    return ".";
+  }).join(""));
 }
 
 export function PixelSprite({ art, scale = 4, sticker = false, className }: Props) {
@@ -50,7 +51,7 @@ export function PixelSprite({ art, scale = 4, sticker = false, className }: Prop
       aria-hidden="true"
       focusable="false"
     >
-      {sticker ? <path d={margin(rows)} fill="#fff" /> : null}
+      {sticker ? <path d={paths(margin(rows))[0][1]} transform="translate(-1 -1)" fill="#fff" /> : null}
       {paths(rows).map(([key, d]) => <path key={key} d={d} fill={PALETTE[key]} />)}
     </svg>
   );
