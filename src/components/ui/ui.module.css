@@ -67,10 +67,12 @@
 }
 .chip-accent {
   color: var(--accent-text);
+  border-color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 .chip-live {
   color: var(--accent-text);
+  border-color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
   font-size: 11px;
   text-transform: uppercase;
@@ -208,6 +210,7 @@
 .caveat {
   padding: 1rem 1.25rem;
   background: var(--surface);
+  border: 1px solid var(--caveat);
   border: 1px solid color-mix(in srgb, var(--caveat) 45%, var(--border));
   border-radius: var(--radius);
 }
@@ -255,12 +258,13 @@
   overflow-x: auto;
   border: 2px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  --cue: var(--surface);
+  background-color: var(--surface);
   overscroll-behavior-inline: contain;
 }
+.tableWide { min-width: 34rem; }
 .table {
   width: 100%;
-  min-width: 34rem;
   border-collapse: collapse;
   font-family: var(--font-mono-stack);
   font-size: 13px;
@@ -278,6 +282,13 @@
   border-bottom: 1px solid var(--border);
   font-weight: 400;
   white-space: nowrap;
+}
+/* Up to three columns fit on a phone if the words may wrap. */
+@media (max-width: 640px) {
+  .table:not(.tableWide) :is(th, td) { padding: 0.75rem 0.5rem; white-space: normal; vertical-align: top; }
+  /* "45.7 s" stays in one piece. */
+  .table:not(.tableWide) .cellShort.cellShort { white-space: nowrap; }
+  .table:not(.tableWide) thead th { letter-spacing: 0; }
 }
 .table thead th {
   color: var(--ink-muted);

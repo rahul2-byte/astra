@@ -31,6 +31,8 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
   const { Demo, title: demoTitle, note, source } = demos[slug];
   const origin = { repository: project.repository, commit: study.commit };
   const hintId = `${slug}-evidence-scroll-hint`;
+  // Tables of four or more columns scroll sideways on a phone; smaller ones wrap.
+  const wide = [evidence, ...study.tables].some((table) => (table?.headings.length ?? 0) > 3);
   const evidenceRows: DataTableCell[][] | undefined = evidence?.rows.map((row) =>
     row.map((cell, i) => (i === study.accentColumn ? { text: cell, accent: true } : cell)),
   );
@@ -106,7 +108,7 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
       <Band id={`${slug}-map`} index="03" title="How it works" paper="pad">
         <QuestMap
           label={`How ${title} works, step by step`}
-          stops={study.steps.map((step) => ({ title: step.title, text: step.text, source: <SourceLink source={step.source} origin={origin} /> }))}
+          stops={study.steps.map((step) => ({ title: step.title, icon: step.icon, text: step.text, source: <SourceLink source={step.source} origin={origin} /> }))}
         />
         <h3 className={styles.subhead}>Choices I made</h3>
         <ul className={styles.choices}>
@@ -124,9 +126,9 @@ export function ProjectCaseStudy({ project, nextProject }: { project: Project; n
         <ProjectChart title={`${title} results`} tabs={tabs} />
         {evidence && evidenceRows ? (
           <>
-            <p id={hintId} className="table-hint">Scroll the tables sideways to see every column.</p>
+            {wide ? <p id={hintId} className="table-hint">Scroll the wide tables sideways to see every column.</p> : null}
             <div className={styles.table}>
-              <EvidenceTableScroll title={title} hintId={hintId} bare>
+              <EvidenceTableScroll title={title} hintId={wide ? hintId : undefined} bare>
                 <DataTable columns={evidence.headings} rows={evidenceRows} caption={evidence.caption} />
               </EvidenceTableScroll>
             </div>

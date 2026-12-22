@@ -2,19 +2,18 @@
 
 import { useId, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { mapIcons, type MapIcon } from "@/components/pixel/map-icons";
 import { robot, type SpriteName } from "@/components/pixel/sprites";
 import styles from "./quest-map.module.css";
 
-export type Stop = { title: string; text: string; source?: ReactNode };
+export type Stop = { title: string; icon: MapIcon; text: string; source?: ReactNode };
 
-const LANDMARKS: SpriteName[] = ["house", "tower", "tree", "chest"];
 /** Where the road runs, in percent of the map's height. Stops take turns on the two levels. */
 const HIGH = 40;
 const LOW = 68;
 const level = (i: number) => (i % 2 ? HIGH : LOW);
-/** Scenery for the empty grass above every low stop. */
-const SCENERY: SpriteName[] = ["hill", "pond", "tree"];
-const landmark = (i: number, count: number): SpriteName => (i === count - 1 ? "castle" : LANDMARKS[i % LANDMARKS.length]);
+/** Scenery for the empty grass above every low stop. Each map starts at a different place in the list. */
+const SCENERY: SpriteName[] = ["hill", "pond", "tree", "house", "tower", "castle"];
 
 /** An elbow road through the first `until` stops, on a grid 100 units tall and 10 per stop wide. */
 function road(until: number) {
@@ -31,6 +30,7 @@ export function QuestMap({ label, stops }: { label: string; stops: Stop[] }) {
   const id = useId();
   const [at, setAt] = useState(0);
   const count = stops.length;
+  const land = label.length;
 
   function go(next: number, focus = false) {
     const to = Math.max(0, Math.min(count - 1, next));
@@ -54,11 +54,11 @@ export function QuestMap({ label, stops }: { label: string; stops: Stop[] }) {
         </svg>
         {stops.map(({ title }, i) => i % 2 ? null : (
           <span key={title} className={styles.scenery} style={{ left: `${((i + 0.5) / count) * 100}%` }} aria-hidden="true">
-            <PixelSprite art={SCENERY[(i / 2) % SCENERY.length]} scale={4} />
+            <PixelSprite art={SCENERY[(land + i / 2) % SCENERY.length]} scale={4} />
           </span>
         ))}
         <div className={styles.stops} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
-          {stops.map(({ title }, i) => (
+          {stops.map(({ title, icon }, i) => (
             <button
               key={title}
               id={`${id}-stop-${i}`}
@@ -72,7 +72,7 @@ export function QuestMap({ label, stops }: { label: string; stops: Stop[] }) {
               data-walked={i <= at || undefined}
               onClick={() => go(i)}
             >
-              <PixelSprite art={landmark(i, count)} scale={4} className={styles.landmark} />
+              <PixelSprite art={mapIcons[icon]} scale={mapIcons[icon].length > 13 ? 3 : 4} className={styles.landmark} />
               <span className={styles.tile} aria-hidden="true">{i + 1}</span>
               <span className={styles.name}>{title}</span>
             </button>

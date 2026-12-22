@@ -8,6 +8,9 @@
 
 .face { grid-area: 1 / 1; display: grid; min-width: 0; backface-visibility: hidden; filter: drop-shadow(7px 9px 0 var(--shade)); }
 .back { transform: rotateY(180deg); }
+/* Also hide the face that turned away, for browsers that ignore backface-visibility on a filtered box. The face
+   turning in shows at once, so focus can move onto it. */
+.card:not([data-flipped]) .back, .card[data-flipped] .face:not(.back) { visibility: hidden; transition: visibility 0s 240ms; }
 
 /* The outline is the outer shape showing around the inner one, so the stepped corners keep their line. */
 .body {
@@ -24,8 +27,8 @@
 .body::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#12211a, #12211a) 0 0, linear-gradient(#12211a, #12211a) 100% 0, linear-gradient(#12211a, #12211a) 0 100%, linear-gradient(#12211a, #12211a) 100% 100%; background-size: 12px 12px; background-repeat: no-repeat; }
 
 .top { display: flex; justify-content: space-between; gap: 1rem; padding: 0.125rem 0.5rem 0; font-family: var(--font-pixel-stack); font-size: 1.25rem; line-height: 1; }
-.title { display: grid; align-items: end; min-height: 2.1em; padding: 0.25rem 0.5rem 0.625rem; font-family: var(--font-pixel-stack); font-size: clamp(1.875rem, 1.7rem + 0.6vw, 2.25rem); font-weight: 400; line-height: 0.9; text-wrap: balance; }
-.title[data-long] { min-height: 2.4em; font-size: 1.75rem; }
+.title { display: grid; align-items: end; min-height: 4.75rem; padding: 0.25rem 0.5rem 0.625rem; font-family: var(--font-pixel-stack); font-size: clamp(1.875rem, 1.7rem + 0.6vw, 2.25rem); font-weight: 400; line-height: 0.9; text-wrap: balance; }
+.title[data-long] { font-size: 1.625rem; }
 @media (hover: hover) and (pointer: fine) { .title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; } }
 .title a:focus-visible { outline-color: #12211a; }
 
@@ -50,5 +53,5 @@
 .story dd { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); text-wrap: pretty; }
 .tools { margin-top: auto; padding-top: 1rem; font-family: var(--font-mono-stack); font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted); }
 
-@media (prefers-reduced-motion: reduce) { .card, .slot:hover .screen::after { transition: none; } .slot:hover .card { translate: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .face, .slot:hover .screen::after { transition: none; } .slot:hover .card { translate: none; } }
 @media (forced-colors: active) { .body { border: 2px solid CanvasText; clip-path: none; } }

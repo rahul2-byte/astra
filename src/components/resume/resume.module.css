@@ -1,6 +1,7 @@
 /* ---------- Printer and green-bar paper ---------- */
 .printout { --hole: 2.5rem; position: relative; }
 @media (max-width: 639px) { .printout { --hole: 1.25rem; } }
+@media (max-width: 479px) { .printout { --hole: 1rem; } }
 
 .printer {
   position: relative;

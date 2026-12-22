@@ -10,12 +10,12 @@ type DataTableProps = {
 
 export function DataTable({ columns, rows, caption }: DataTableProps) {
   return (
-    <div className={styles.tableWrap}>
+    <div className={`${styles.tableWrap} scroll-cue`}>
       {/* The caption sits outside the <table> on purpose: a <caption> is as wide as
           the table, so on a phone the scroll container would clip its line. As a
           block of the scroll wrap it wraps at the visible width instead. */}
       {caption ? <p className={styles.tableCaption}>{caption}</p> : null}
-      <table className={styles.table} aria-label={caption}>
+      <table className={columns.length > 3 ? `${styles.table} ${styles.tableWide}` : styles.table} aria-label={caption}>
         <thead>
           <tr>
             {columns.map((column) => (
@@ -29,7 +29,7 @@ export function DataTable({ columns, rows, caption }: DataTableProps) {
               {row.map((cell, j) => {
                 const { text, accent } = typeof cell === "string" ? { text: cell, accent: false } : cell;
                 return (
-                  <td key={j} className={accent ? styles.cellAccent : undefined}>
+                  <td key={j} className={[accent ? styles.cellAccent : "", j > 0 && text.length < 13 ? styles.cellShort : ""].filter(Boolean).join(" ") || undefined}>
                     {text}
                   </td>
                 );

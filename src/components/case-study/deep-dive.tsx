@@ -29,7 +29,7 @@ export function SourceLink({ source, origin, prefix = "Source: " }: { source: So
 
 function Transcript({ text, label }: { text: string; label: string }) {
   // Focusable so the keyboard can scroll it sideways.
-  return <pre className={styles.code} role="region" aria-label={label} tabIndex={0}><code>{text}</code></pre>;
+  return <pre className={`${styles.code} scroll-cue`} role="region" aria-label={label} tabIndex={0}><code>{text}</code></pre>;
 }
 
 /** Drops the indentation every line shares, so a piece cut from inside a class starts at the margin. */
@@ -64,14 +64,14 @@ export function Shots({ shots, origin }: { shots: Shot[]; origin: Origin }) {
                 <Transcript text={shot.text} label={`Terminal output: ${shot.title}`} />
               </>
             ) : (
-              <span className={styles.photo}><span className="tape" aria-hidden="true" /><Image
+              <span className={styles.photo}><span className="tape" aria-hidden="true" /><a className={styles.zoom} href={shot.src} target="_blank" rel="noopener" title="Open full size"><Image
                 className={styles.image}
                 src={shot.src}
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}
                 sizes={shot.wide ? "(max-width: 1023px) 90vw, 1000px" : "(max-width: 767px) 90vw, 640px"}
-              /></span>
+              /></a></span>
             )}
             <figcaption>{shot.caption}</figcaption>
             {shot.kind === "terminal" ? <SourceLink source={shot.source} origin={origin} /> : null}

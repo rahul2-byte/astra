@@ -8,7 +8,7 @@
 .green { --sheet: var(--paper-green); }
 .green > .inner > h2 { --accent-text: var(--paper-green-ink); color: var(--paper-green-ink); }
 
-/* The last sheet is the opposite of the page: black in light, green in dark. */
+/* The last sheet is the opposite of the page: black in light, deep green in dark. */
 .last {
   --sheet: var(--paper-last);
   --ink: var(--paper-last-ink);
@@ -17,7 +17,7 @@
   /* The frame is built from --line on :root, so it has to be rebuilt here in this sheet's ink. */
   --pixel-frame: 0 -2px 0 0 var(--paper-last-ink), 0 2px 0 0 var(--paper-last-ink), -2px 0 0 0 var(--paper-last-ink), 2px 0 0 0 var(--paper-last-ink);
   --surface: transparent;
-  --surface-2: color-mix(in srgb, var(--paper-last-ink) 14%, transparent);
+  --surface-2: rgb(242 248 242 / 0.14);
 }
 .last > .inner { padding-bottom: clamp(6rem, 9vw, 8rem); }
 .last :focus-visible { outline-color: var(--paper-last-accent); }

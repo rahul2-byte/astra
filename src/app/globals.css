@@ -107,10 +107,10 @@
   --bar-tint: #1a2620;
   --paper-green: #0b3f24;
   --paper-green-ink: #eef5ef;
-  --paper-last: #00ef65;
-  --paper-last-ink: #04140a;
-  --paper-last-muted: #0b3b1f;
-  --paper-last-accent: #04140a;
+  --paper-last: #0b3f24;
+  --paper-last-ink: #eef5ef;
+  --paper-last-muted: #b3d1be;
+  --paper-last-accent: #00ef65;
   --note-1: #0f4429;
   --note-2: #46390d;
   --note-3: #511f2b;
@@ -135,6 +135,15 @@ html {
   scrollbar-color: var(--border-strong) var(--bg);
 }
 p, li, figcaption { text-wrap: pretty; }
+
+/* A shadow on whichever side of a scrolling box still has something to see. --cue is the box's own colour. */
+.scroll-cue {
+  background-image: linear-gradient(to right, var(--cue) 40%, transparent), linear-gradient(to left, var(--cue) 40%, transparent), linear-gradient(to right, var(--shade), transparent), linear-gradient(to left, var(--shade), transparent);
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-size: 3rem 100%, 3rem 100%, 0.75rem 100%, 0.75rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
 
 body {
   margin: 0;

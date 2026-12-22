@@ -101,11 +101,11 @@ export const projects: Project[] = [
     ],
     evidence: {
       caption: "One live run of the 150-case evaluation. A success means the run finished and returned a report.",
-      headings: ["Measure", "Observed result", "Context"],
+      headings: ["Measure", "Result"],
       rows: [
-        ["Runs that finished", "143 / 150 (95.3%)", "One live run"],
-        ["Median time", "45.7 s", "One live run"],
-        ["95th percentile time", "110.3 s", "One live run"],
+        ["Runs that finished", "143 / 150 (95.3%)"],
+        ["Median time", "45.7 s"],
+        ["95th percentile time", "110.3 s"],
       ],
       note: "Times are from question to finished report.",
     },

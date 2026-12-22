@@ -14,11 +14,11 @@ export const movies: CaseStudy = {
     "The catalog has 86,007 films. Scoring all of them carefully for every request is slow, so the work is split: four quick models find a few hundred candidates, and a slower one puts them in order.",
   ],
   steps: [
-    { title: "Clean the data and split it by time", text: "31.9 million MovieLens ratings are matched to TMDB details. For each person, the oldest ratings train the models and later ones test them, so a model never sees that person’s future.", source: "docs/wiki/03-data-and-features.md" },
-    { title: "Find candidates four ways", text: "ALS finds films with the same audience pattern. An item graph finds films liked together. A two-tower network learns it from pairs. A content model compares the metadata. Each offers up to 200 films per pick.", source: "docs/wiki/04-training-and-models.md" },
-    { title: "Merge the lists by position", text: "The four models score on different scales, so the raw numbers can’t be compared. Each film earns 1 / (60 + its position) from every list it is on, and the best 300 go through.", source: "docs/wiki/05-retrieval-and-ranking.md" },
-    { title: "Rank the shortlist", text: "LightGBM orders the 300 using 11 signals, such as how many models agreed, where each one placed the film and how popular it is.", source: "docs/wiki/05-retrieval-and-ranking.md" },
-    { title: "Pack it all into one file set", text: "Models, search indexes and feature data ship as one bundle with a hash for every part. The loader rejects a damaged or mixed bundle.", source: "docs/wiki/07-compression-and-artifacts.md" },
+    { title: "Clean the data and split it by time", icon: "scissors", text: "31.9 million MovieLens ratings are matched to TMDB details. For each person, the oldest ratings train the models and later ones test them, so a model never sees that person’s future.", source: "docs/wiki/03-data-and-features.md" },
+    { title: "Find candidates four ways", icon: "search", text: "ALS finds films with the same audience pattern. An item graph finds films liked together. A two-tower network learns it from pairs. A content model compares the metadata. Each offers up to 200 films per pick.", source: "docs/wiki/04-training-and-models.md" },
+    { title: "Merge the lists by position", icon: "funnel", text: "The four models score on different scales, so the raw numbers can’t be compared. Each film earns 1 / (60 + its position) from every list it is on, and the best 300 go through.", source: "docs/wiki/05-retrieval-and-ranking.md" },
+    { title: "Rank the shortlist", icon: "podium", text: "LightGBM orders the 300 using 11 signals, such as how many models agreed, where each one placed the film and how popular it is.", source: "docs/wiki/05-retrieval-and-ranking.md" },
+    { title: "Pack it all into one file set", icon: "box", text: "Models, search indexes and feature data ship as one bundle with a hash for every part. The loader rejects a damaged or mixed bundle.", source: "docs/wiki/07-compression-and-artifacts.md" },
   ],
   excerpt: {
     title: "Adding up four opinions",

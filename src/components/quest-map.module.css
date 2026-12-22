@@ -8,7 +8,7 @@
   min-width: 0;
   color: var(--ink);
 }
-:global([data-theme="dark"]) .quest { --grass: #14432a; --grass-2: #1f5f3b; --sand: #b89a4e; --kerb: #06110b; }
+:global([data-theme="dark"]) .quest { --grass: #216b41; --grass-2: #2f8452; --sand: #b89a4e; --kerb: #06110b; }
 
 .map {
   position: relative;

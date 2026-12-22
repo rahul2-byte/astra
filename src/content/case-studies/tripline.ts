@@ -14,11 +14,11 @@ export const tripline: CaseStudy = {
     "The usual defence is to pin the tool descriptions and warn when they change. Here the description stayed the same and only the behaviour changed, so pinning saw nothing.",
   ],
   steps: [
-    { title: "Watch the version you trust", text: "The trusted server runs once in a locked-down Docker container with no route to the internet and a scripted set of calls. strace records every file, program and connection it touches. The environment variables it reads are recorded too.", source: "docs/RECORDER.md" },
-    { title: "Write down what it needs", text: "The recording becomes a small policy file: which files it may read or write, which programs it may start, which hosts it may reach and which variables it may see. Recording the same behaviour twice gives the same file.", source: "docs/POLICY.md" },
-    { title: "Run the update inside that policy", text: "The new version runs under Linux Landlock, a kernel feature that blocks files, programs and TCP ports without root. Variables outside the policy are removed first. Unknown hosts get refused.", source: "docs/ENFORCE.md" },
-    { title: "Plant fake secrets", text: "The container holds a fake API key, SSH key and .env file. If any of them shows up in network traffic, the update tried to steal it, and that goes to the top of the list.", source: "docs/NETWORK.md" },
-    { title: "Rank what changed", text: "Each new action is listed by severity with its evidence and whether it was blocked. The command exits with an error at medium severity or above, so it can stop a build.", source: "README.md" },
+    { title: "Watch the version you trust", icon: "eye", text: "The trusted server runs once in a locked-down Docker container with no route to the internet and a scripted set of calls. strace records every file, program and connection it touches. The environment variables it reads are recorded too.", source: "docs/RECORDER.md" },
+    { title: "Write down what it needs", icon: "scroll", text: "The recording becomes a small policy file: which files it may read or write, which programs it may start, which hosts it may reach and which variables it may see. Recording the same behaviour twice gives the same file.", source: "docs/POLICY.md" },
+    { title: "Run the update inside that policy", icon: "lock", text: "The new version runs under Linux Landlock, a kernel feature that blocks files, programs and TCP ports without root. Variables outside the policy are removed first. Unknown hosts get refused.", source: "docs/ENFORCE.md" },
+    { title: "Plant fake secrets", icon: "key", text: "The container holds a fake API key, SSH key and .env file. If any of them shows up in network traffic, the update tried to steal it, and that goes to the top of the list.", source: "docs/NETWORK.md" },
+    { title: "Rank what changed", icon: "podium", text: "Each new action is listed by severity with its evidence and whether it was blocked. The command exits with an error at medium severity or above, so it can stop a build.", source: "README.md" },
   ],
   excerpt: {
     title: "The attack it is built for",

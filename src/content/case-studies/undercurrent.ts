@@ -14,12 +14,12 @@ export const undercurrent: CaseStudy = {
     "Undercurrent reads each trade seconds after it lands, says when a market is about to jump, and comes back later to mark its own prediction.",
   ],
   steps: [
-    { title: "Read the chain", text: "Trades come straight from Polygon’s blocks through free public nodes. Each range of blocks is checked against a second node.", source: "docs/methods/live.md" },
-    { title: "Sum up the day", text: "For every market, 21 facts about its last day are kept in memory: how fast it is trading, how much money, how far the price has moved.", source: "docs/methods/live.md" },
-    { title: "Work out the chance", text: "Boosted trees turn those facts into the chance of a sudden move within six hours.", source: "docs/methods/live.md" },
-    { title: "Make the call", text: "At 80% or more, a prediction is posted. At the same moment a random market is drawn as its opponent, so luck has a score too.", source: "docs/decisions/0021-live-predictions.md" },
-    { title: "Check the call", text: "A separate move detector is the referee. The jump has to be large, sudden and still standing ten minutes later.", source: "docs/methods/live.md" },
-    { title: "Seal the record", text: "Every post carries a fingerprint of itself and the post before it. Change an old one and the chain breaks.", source: "docs/decisions/0021-live-predictions.md" },
+    { title: "Read the chain", icon: "blocks", text: "Trades come straight from Polygon’s blocks through free public nodes. Each range of blocks is checked against a second node.", source: "docs/methods/live.md" },
+    { title: "Sum up the day", icon: "calculator", text: "For every market, 21 facts about its last day are kept in memory: how fast it is trading, how much money, how far the price has moved.", source: "docs/methods/live.md" },
+    { title: "Work out the chance", icon: "dial", text: "Boosted trees turn those facts into the chance of a sudden move within six hours.", source: "docs/methods/live.md" },
+    { title: "Make the call", icon: "speech", text: "At 80% or more, a prediction is posted. At the same moment a random market is drawn as its opponent, so luck has a score too.", source: "docs/decisions/0021-live-predictions.md" },
+    { title: "Check the call", icon: "shield", text: "A separate move detector is the referee. The jump has to be large, sudden and still standing ten minutes later.", source: "docs/methods/live.md" },
+    { title: "Seal the record", icon: "lock", text: "Every post carries a fingerprint of itself and the post before it. Change an old one and the chain breaks.", source: "docs/decisions/0021-live-predictions.md" },
   ],
   shots: [
     { kind: "image", src: "/images/projects/undercurrent-board.png", width: 1440, height: 500, wide: true, alt: "The live board: each traded market is a dot in water. The likelier a sudden move, the higher it floats, and markets above the 80% line become paper boats.", caption: "The live board. Each dot is a market. When one passes 80% it reaches the surface and becomes a boat." },

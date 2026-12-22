@@ -40,7 +40,7 @@ export function ChainDemo() {
           return (
             <li key={time} data-ok={ok}>
               <span className={styles.time}>{time}</span>
-              <input value={texts[i]} onChange={(event) => edit(i, event.target.value)} aria-label={`Post at ${time}`} spellCheck={false} />
+              <textarea rows={2} value={texts[i]} onChange={(event) => edit(i, event.target.value.replaceAll("\n", ""))} aria-label={`Post at ${time}`} spellCheck={false} />
               <span className={styles.hash}><span className="sr-only">Fingerprint </span>{now[i].slice(0, 12)}<strong>{ok ? "sealed" : "broken"}</strong></span>
             </li>
           );

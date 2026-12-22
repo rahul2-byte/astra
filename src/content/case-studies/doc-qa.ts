@@ -14,11 +14,11 @@ export const docQa: CaseStudy = {
     "This one has to show the page. If it can’t, it says it couldn’t find the answer.",
   ],
   steps: [
-    { title: "Cut the documents into passages", text: "Text is split into 800-character pieces that overlap by 100. A piece never crosses a page break, so every piece has one exact page to cite.", source: "README.md" },
-    { title: "Search two ways", text: "A keyword search I wrote (BM25) finds exact terms such as RC.RP. A vector search running on your own machine finds the same idea in other words. The two lists are merged by position.", source: "src/retrieve.py" },
-    { title: "Ask the model with only those passages", text: "The best 8 passages go in for a detailed answer, or 4 for a brief one. Document text is marked as data, so an instruction hidden inside a PDF isn’t treated as one.", source: "src/answer.py#L252-L277" },
-    { title: "Check every citation in code", text: "Each cited file and page must match a passage that was really retrieved. Invalid citations are removed. An answer with none left is thrown away.", source: "src/answer.py#L301-L312" },
-    { title: "Show the page", text: "Each citation opens the original PDF at that page. A separate console lets the owner add documents, rebuild the index and see which questions got no answer.", source: "README.md" },
+    { title: "Cut the documents into passages", icon: "scissors", text: "Text is split into 800-character pieces that overlap by 100. A piece never crosses a page break, so every piece has one exact page to cite.", source: "README.md" },
+    { title: "Search two ways", icon: "search", text: "A keyword search I wrote (BM25) finds exact terms such as RC.RP. A vector search running on your own machine finds the same idea in other words. The two lists are merged by position.", source: "src/retrieve.py" },
+    { title: "Ask the model with only those passages", icon: "speech", text: "The best 8 passages go in for a detailed answer, or 4 for a brief one. Document text is marked as data, so an instruction hidden inside a PDF isn’t treated as one.", source: "src/answer.py#L252-L277" },
+    { title: "Check every citation in code", icon: "shield", text: "Each cited file and page must match a passage that was really retrieved. Invalid citations are removed. An answer with none left is thrown away.", source: "src/answer.py#L301-L312" },
+    { title: "Show the page", icon: "page", text: "Each citation opens the original PDF at that page. A separate console lets the owner add documents, rebuild the index and see which questions got no answer.", source: "README.md" },
   ],
   excerpt: {
     title: "Don’t trust the citation, look it up",

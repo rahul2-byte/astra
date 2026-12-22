@@ -14,12 +14,12 @@ export const finAi: CaseStudy = {
     "In FIN-AI a number can only come from a tool. Code checks that before the report is published.",
   ],
   steps: [
-    { title: "Work out which company you mean", text: "A full ticker is accepted as it is. A name is looked up on NSE and BSE. If several companies match, it asks you to pick one and never guesses.", source: "docs/architecture.md" },
-    { title: "Skip the model when it isn’t needed", text: "Prices, market status and holidays go straight to the right tool through fixed rules. Other questions can go to an optional router model. If that fails or is unsure, a safe default route is used.", source: "docs/architecture.md" },
-    { title: "Gather evidence, inside limits", text: "A report on one stock fetches a standard set of evidence at once. Otherwise the model picks the tools. A run gets at most 12 model rounds, 300 seconds, 128 tool calls and about 32,000 input tokens. Every tool call is checked against a schema before it runs.", source: "docs/architecture.md" },
-    { title: "Do the maths in Python", text: "RSI, MACD and moving averages come from TA-Lib, and the ratios come from a fixed scanner. The model gets the results and never does the arithmetic.", source: "docs/ml-system.md" },
-    { title: "Check the report three times", text: "First the format, citations and sections. Then every number against a verified fact. Then a safety review. A failed check sends its exact reasons back to the model for a limited number of fixes.", source: "docs/ml-system.md" },
-    { title: "Save the run so it can be replayed", text: "Data from each provider is stored under its SHA-256 hash. A replay uses those files with no network calls, and stops if a hash doesn’t match.", source: "docs/architecture.md" },
+    { title: "Work out which company you mean", icon: "search", text: "A full ticker is accepted as it is. A name is looked up on NSE and BSE. If several companies match, it asks you to pick one and never guesses.", source: "docs/architecture.md" },
+    { title: "Skip the model when it isn’t needed", icon: "sign", text: "Prices, market status and holidays go straight to the right tool through fixed rules. Other questions can go to an optional router model. If that fails or is unsure, a safe default route is used.", source: "docs/architecture.md" },
+    { title: "Gather evidence, inside limits", icon: "page", text: "A report on one stock fetches a standard set of evidence at once. Otherwise the model picks the tools. A run gets at most 12 model rounds, 300 seconds, 128 tool calls and about 32,000 input tokens. Every tool call is checked against a schema before it runs.", source: "docs/architecture.md" },
+    { title: "Do the maths in Python", icon: "calculator", text: "RSI, MACD and moving averages come from TA-Lib, and the ratios come from a fixed scanner. The model gets the results and never does the arithmetic.", source: "docs/ml-system.md" },
+    { title: "Check the report three times", icon: "shield", text: "First the format, citations and sections. Then every number against a verified fact. Then a safety review. A failed check sends its exact reasons back to the model for a limited number of fixes.", source: "docs/ml-system.md" },
+    { title: "Save the run so it can be replayed", icon: "chest", text: "Data from each provider is stored under its SHA-256 hash. A replay uses those files with no network calls, and stops if a hash doesn’t match.", source: "docs/architecture.md" },
   ],
   excerpt: {
     title: "The rule that stops invented numbers",

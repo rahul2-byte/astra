@@ -63,7 +63,7 @@ export function WorkSection() {
             <details className={styles.flowDetails}>
               <summary className={styles.detailsSummary}>See how it works</summary>
               <div className={styles.pipeline}>
-                <QuestMap label={`${workstream.title} pipeline`} stops={workstream.flow.map(({ label, detail }) => ({ title: label, text: detail }))} />
+                <QuestMap label={`${workstream.title} pipeline`} stops={workstream.flow.map(({ label, icon, detail }) => ({ title: label, icon, text: detail }))} />
               </div>
             </details>
           </article>

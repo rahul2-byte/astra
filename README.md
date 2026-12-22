@@ -35,7 +35,7 @@ node scripts/check-site-routes.mjs http://localhost:3000
 
 ## Stack
 
-Next.js App Router, React, TypeScript, semantic HTML, and global CSS. Tests use Vitest, Testing Library, and jsdom. No component library, animation dependency, or remote font is used.
+Next.js App Router, React, TypeScript, semantic HTML, and global CSS. Tests use Vitest, Testing Library, and jsdom. No component library or animation dependency is used, and every font is served from the site itself.
 
 ## Contact
 

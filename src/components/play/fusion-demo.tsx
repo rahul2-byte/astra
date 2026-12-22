@@ -39,13 +39,13 @@ export function FusionDemo() {
         ))}
       </ul>
       <div className={styles.merged} role="status">
-        <p>{merged.length ? "Watch next" : "No models, no list. Switch one on."}</p>
+        <p>{merged.length ? "Watch next, by score" : "No models, no list. Switch one on."}</p>
         <ol>
-          {merged.map(({ name, score, votes }) => (
+          {merged.map(({ name, score }) => (
             <li key={name}>
               <span>{name}</span>
               <span className={styles.meter} aria-hidden="true"><i style={{ width: `${(score / best) * 100}%` }} /></span>
-              <span className={styles.votes}>{votes} {votes === 1 ? "vote" : "votes"}</span>
+              <span className={styles.votes}><span className="sr-only">Score </span>{score.toFixed(4)}</span>
             </li>
           ))}
         </ol>

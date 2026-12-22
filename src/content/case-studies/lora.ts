@@ -14,12 +14,12 @@ export const lora: CaseStudy = {
     "I wanted to understand it properly, so I wrote the layer myself and tested it on a laptop GPU with 6 GB of memory.",
   ],
   steps: [
-    { title: "Freeze RoBERTa", text: "None of the original 124 million weights change. Only the adapters and a small classifier on top are trained.", source: "docs/architecture.md" },
-    { title: "Add two thin matrices beside each target layer", text: "Every query and value layer gets a pair of matrices of rank 8. Twelve blocks, two layers each and 768-wide weights come to 294,912 adapter values. The classifier adds 592,130.", source: "docs/results.md" },
-    { title: "Start from exactly the original model", text: "One matrix starts random and the other starts at zero, so the correction is zero on the first step. The adapted model begins as the same model.", source: "src/lora_study/lora.py#L67-L69" },
-    { title: "Train three ways on equal terms", text: "Classifier only, everything, and LoRA. All three use the same data, three epochs, batch settings and learning rate, over three random seeds and two tasks: MRPC (do two sentences mean the same?) and SST-2 (is a review positive?).", source: "docs/results.md" },
-    { title: "Check it against the library", text: "With the same weights loaded, my layer and Hugging Face PEFT gave identical outputs: the largest difference was 0.0.", source: "docs/reference_parity.md" },
-    { title: "Fold it back in", text: "For use, the correction can be added into the frozen weights, leaving an ordinary layer with no extra cost per request.", source: "src/lora_study/lora.py#L84-L98" },
+    { title: "Freeze RoBERTa", icon: "ice", text: "None of the original 124 million weights change. Only the adapters and a small classifier on top are trained.", source: "docs/architecture.md" },
+    { title: "Add two thin matrices beside each target layer", icon: "matrices", text: "Every query and value layer gets a pair of matrices of rank 8. Twelve blocks, two layers each and 768-wide weights come to 294,912 adapter values. The classifier adds 592,130.", source: "docs/results.md" },
+    { title: "Start from exactly the original model", icon: "twins", text: "One matrix starts random and the other starts at zero, so the correction is zero on the first step. The adapted model begins as the same model.", source: "src/lora_study/lora.py#L67-L69" },
+    { title: "Train three ways on equal terms", icon: "scales", text: "Classifier only, everything, and LoRA. All three use the same data, three epochs, batch settings and learning rate, over three random seeds and two tasks: MRPC (do two sentences mean the same?) and SST-2 (is a review positive?).", source: "docs/results.md" },
+    { title: "Check it against the library", icon: "shield", text: "With the same weights loaded, my layer and Hugging Face PEFT gave identical outputs: the largest difference was 0.0.", source: "docs/reference_parity.md" },
+    { title: "Fold it back in", icon: "box", text: "For use, the correction can be added into the frozen weights, leaving an ordinary layer with no extra cost per request.", source: "src/lora_study/lora.py#L84-L98" },
   ],
   excerpt: {
     title: "The whole idea in five lines",

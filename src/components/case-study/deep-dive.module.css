@@ -26,7 +26,8 @@
   overscroll-behavior-inline: contain;
   margin: 0;
   padding: 1.125rem 1.25rem;
-  background: var(--term);
+  --cue: var(--term);
+  background-color: var(--term);
   box-shadow: var(--pixel-frame);
   color: var(--ink);
   font-family: var(--font-mono-stack);
@@ -55,12 +56,14 @@
 .photo :global(.tape) { top: -0.75rem; left: calc(50% - 2.25rem); }
 .shots li:not(.wide):nth-child(odd) .photo { rotate: -0.6deg; }
 .shots li:not(.wide):nth-child(even) .photo { rotate: 0.6deg; }
+.zoom { display: block; cursor: zoom-in; }
 .image { display: block; width: 100%; height: auto; }
 
 /* Extra tables */
 .detail { margin-top: 2.75rem; }
 .detail > .blockTitle { margin-bottom: 1rem; }
-.detail td:first-child { min-width: 13rem; white-space: normal; }
+.detail td:first-child { white-space: normal; }
+@media (min-width: 641px) { .detail td:first-child { min-width: 13rem; } }
 .tableNote { max-width: 45rem; margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
 
 /* The receipt: a strip of till paper with a zigzag end, above the commands. */

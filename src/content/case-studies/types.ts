@@ -1,9 +1,11 @@
+import type { MapIcon } from "@/components/pixel/map-icons";
+
 import type { EvidenceTable } from "@/content/projects";
 
 /** A file in the project's repository, with an optional line range: "docs/results.md" or "src/lora.py#L78-L82". */
 export type SourcePath = string;
 
-export type Step = { title: string; text: string; source: SourcePath };
+export type Step = { title: string; icon: MapIcon; text: string; source: SourcePath };
 
 export type Excerpt = { title: string; note: string; source: SourcePath; code: string };
 
