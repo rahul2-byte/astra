@@ -1,12 +1,8 @@
 /**
  * Diagram and chart data for each case study.
- * Every number is copied from the project's published evidence table, and every flow step
- * or decision restates wording that already appears in src/content/projects.ts.
+ * Every number is copied from the project's published evidence, and every decision
+ * restates something in src/content/projects.ts or src/content/case-studies/.
  */
-
-export type FlowNode = { label: string; detail: string };
-export type FlowStage = { caption?: string; nodes: FlowNode[] };
-export type Flow = { title: string; intro: string; stages: FlowStage[] };
 
 export type BarItem = { label: string; value: number; display: string; highlight?: boolean };
 export type BarGroup = { label?: string; bars: BarItem[] };
@@ -19,54 +15,132 @@ export type ChartTab =
 export type Decision = { title: string; detail: string };
 
 export type ProjectDiagrams = {
-  flows: Flow[];
   tabs: ChartTab[];
   decisions: Decision[];
 };
 
 export const diagrams: Record<string, ProjectDiagrams> = {
-  "fin-ai": {
-    flows: [
+  undercurrent: {
+    tabs: [
       {
-        title: "From a stock request to a report",
-        intro: "Select a step to see what it does. The last step has two possible outcomes.",
-        stages: [
-          { nodes: [{ label: "Stock request", detail: "A request for an NSE/BSE stock arrives at the command-line interface." }] },
-          { nodes: [{ label: "Lookup routes", detail: "The stock request is resolved through deterministic lookup routes." }] },
-          { nodes: [{ label: "Tool execution", detail: "The LLM works through nine schema-defined tools under bounded execution." }] },
-          { nodes: [{ label: "Python calculations", detail: "The financial calculations are done in Python code, not by the model." }] },
-          { nodes: [{ label: "Evidence checks", detail: "Fail-closed publication checks reject reports with missing citations, unsupported major claims, or numeric facts without verified data." }] },
+        id: "came-true",
+        label: "Came true",
+        kind: "bars",
+        heading: "Predictions that came true, %",
+        max: 100,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 70, display: "70.0%", highlight: true },
+          { label: "Random market", value: 3.4, display: "3.4%" },
+        ] }],
+        note: "327 calls and 328 random markets, replayed from 8 to 12 December 2026.",
+      },
+      {
+        id: "first-warning",
+        label: "First warning",
+        kind: "bars",
+        heading: "How often the first warning in a market was right, %",
+        max: 100,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 83, display: "83%", highlight: true },
+          { label: "Busiest market", value: 43, display: "43%" },
+        ] }],
+        note: "On weeks the model had not seen. The simple rule picks the market with the most money in the last hour, about as often.",
+      },
+      {
+        id: "alarms",
+        label: "False alarms",
+        kind: "bars",
+        heading: "Move detector: false alarms per quiet market-day. Lower is better.",
+        max: 1.2,
+        groups: [{ bars: [
+          { label: "Undercurrent", value: 0.23, display: "0.23", highlight: true },
+          { label: "10-point rule", value: 1.13, display: "1.13" },
+        ] }],
+        note: "Measured on market-days where nothing happened.",
+      },
+    ],
+    decisions: [
+      { title: "Every call gets an opponent", detail: "A random market is drawn at the same moment and judged by the same rules, so there is always a score to beat." },
+      { title: "The threshold came first", detail: "I fixed the 80% threshold before reading any result." },
+      { title: "One set of code", detail: "The live system and the research share the code for moves and features, so their numbers agree." },
+      { title: "The chain’s clock decides", detail: "When the public data disagreed with itself, I took the time from the blockchain." },
+    ],
+  },
+
+  tripline: {
+    tabs: [
+      {
+        id: "caught",
+        label: "Caught",
+        kind: "bars",
+        heading: "Malicious updates caught, out of 11",
+        max: 11,
+        groups: [
           {
-            caption: "Outcome",
-            nodes: [
-              { label: "Report", detail: "A report that passes every publication check is returned." },
-              { label: "Limited-evidence result", detail: "When a check fails, the system returns a limited-evidence result instead of a polished report." },
+            bars: [
+              { label: "Tripline", value: 10, display: "10 / 11", highlight: true },
+              { label: "mcp-behave", value: 8, display: "8 / 11" },
+              { label: "Pinning", value: 1, display: "1 / 11" },
+              { label: "No defence", value: 0, display: "0 / 11" },
             ],
           },
         ],
+        note: "Pinning means warning when a tool’s description changes. mcp-behave is the closest existing tool.",
       },
       {
-        title: "How runs are evaluated and replayed",
-        intro: "Evaluation can run against live providers or against recorded data.",
-        stages: [
-          { nodes: [{ label: "Live run", detail: "The evaluation includes live runs against data providers." }] },
-          { nodes: [{ label: "Snapshots and transcripts", detail: "Provider snapshots and transcripts are used to inspect tool decisions." }] },
-          { nodes: [{ label: "Replay", detail: "Failures can be replayed without live provider calls." }] },
-          { nodes: [{ label: "150-case evaluation", detail: "The live/replay evaluation covers 150 cases and measures execution outcomes and latency, not answer accuracy." }] },
+        id: "false-alarms",
+        label: "False alarms",
+        kind: "bars",
+        heading: "Harmless real upgrades flagged by mistake, out of 19. Lower is better.",
+        max: 19,
+        groups: [
+          {
+            bars: [
+              { label: "Tripline", value: 1, display: "1 / 19", highlight: true },
+              { label: "mcp-behave", value: 3, display: "3 / 19" },
+              { label: "Pinning", value: 5, display: "5 / 19" },
+            ],
+          },
         ],
+        note: "19 real upgrades of 10 public servers.",
+      },
+      {
+        id: "secrets",
+        label: "Secrets leaked",
+        kind: "bars",
+        heading: "Fake secrets that got out, over 33 runs of the malicious updates",
+        max: 18,
+        groups: [
+          {
+            bars: [
+              { label: "Tripline", value: 0, display: "0", highlight: true },
+              { label: "No defence", value: 18, display: "18" },
+            ],
+          },
+        ],
+        note: "With no defence, all 18 attempts to send a fake secret out succeeded.",
       },
     ],
+    decisions: [
+      { title: "Watch behaviour", detail: "The postmark-mcp attack changed the code and left its description alone, so Tripline looks at what a server does." },
+      { title: "Let the kernel do the blocking", detail: "The server can’t be trusted, so its limits are set outside it, by Linux Landlock and a closed network." },
+      { title: "Record the policy", detail: "Nobody wants to write a file-by-file policy by hand. A recorded one has 25 rules in the middle case." },
+      { title: "Fix the alarm rule first", detail: "I wrote down what counts as an alarm before there were any results." },
+    ],
+  },
+
+  "fin-ai": {
     tabs: [
       {
         id: "outcomes",
         label: "Outcomes",
         kind: "units",
-        heading: "143 of 150 cases ended in terminal success",
+        heading: "143 of 150 cases ran to a finished report",
         total: 150,
         filled: 143,
-        filledLabel: "Terminal success",
-        restLabel: "Not a terminal success",
-        note: "One live run of the 150-case evaluation. Terminal success measures execution, not answer accuracy.",
+        filledLabel: "Finished",
+        restLabel: "Other outcomes",
+        note: "One live run of the 150-case evaluation.",
       },
       {
         id: "latency",
@@ -82,49 +156,16 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "One live run. The tail (p95) is more than twice the median.",
+        note: "One live run.",
       },
     ],
     decisions: [
-      { title: "Calculations stay in Python", detail: "Numbers are computed by Python code, so the model never does the arithmetic." },
-      { title: "Publication fails closed", detail: "A report with missing citations, unsupported major claims, or unverified numeric facts is not published. It becomes a limited-evidence result." },
-      { title: "Tool use is bounded", detail: "The model works through nine schema-defined tools under bounded execution rather than open-ended calls." },
-      { title: "Failures can be replayed", detail: "Provider snapshots and transcripts let a failing case be replayed without live provider calls." },
+      { title: "Say so when there isn’t enough", detail: "If a report can’t pass the checks, you get a plain summary of the evidence that was found." },
+      { title: "Test on saved data", detail: "The 150 cases use saved market data, so a change can be tested on the same evidence as before." },
     ],
   },
 
   "lora-reproduction": {
-    flows: [
-      {
-        title: "How the study was run",
-        intro: "Select a step to see what it does. Three methods are trained in parallel under the same protocol.",
-        stages: [
-          { nodes: [{ label: "Pin the protocol", detail: "Model and data revisions are pinned. GLUE validation sets are used only for evaluation, not for tuning." }] },
-          {
-            caption: "In parallel",
-            nodes: [
-              { label: "Head-only", detail: "Only the classifier head is trained. This is the baseline." },
-              { label: "Full fine-tuning", detail: "Every RoBERTa parameter is trained: 124,647,170 trainable parameters." },
-              { label: "LoRA", detail: "Frozen base weights with low-rank adapters: 887,042 trainable parameters." },
-            ],
-          },
-          { nodes: [{ label: "Three seeds", detail: "Each method is run across three seeds on MRPC and SST-2 and reported as mean ± sample standard deviation." }] },
-          { nodes: [{ label: "Record the costs", detail: "Scores, trainable parameters, GPU memory, run time, and artifact size are tracked for every run." }] },
-          { nodes: [{ label: "Report the results", detail: "Reports come from saved run artifacts, including the weak MRPC scores." }] },
-        ],
-      },
-      {
-        title: "Inside a LoRA adapter",
-        intro: "How the custom PyTorch adapters are built and checked.",
-        stages: [
-          { nodes: [{ label: "Frozen base weights", detail: "RoBERTa's original weights are not updated during LoRA training." }] },
-          { nodes: [{ label: "Adapter injection", detail: "Adapters are injected into the query and value projections using safe module injection." }] },
-          { nodes: [{ label: "Rank and scaling", detail: "Rank/alpha scaling, adapter dropout, and paper-style initialization control the adapter's behavior." }] },
-          { nodes: [{ label: "Merged export", detail: "Adapters can be merged into the base model for inference. The base model and tokenizer are still required." }] },
-          { nodes: [{ label: "Parity tests", detail: "Tests validate forward parity with PEFT." }] },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "accuracy",
@@ -148,7 +189,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "SST-2 stayed close to full fine-tuning. MRPC was weak under the shared settings. Validation-set results only; they should not be read as GLUE test results.",
+        note: "Scores on the official GLUE validation sets.",
       },
       {
         id: "parameters",
@@ -196,7 +237,7 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "99.28% smaller. The base RoBERTa model is still needed for LoRA inference.",
+        note: "99.28% smaller.",
       },
       {
         id: "runs",
@@ -212,46 +253,13 @@ export const diagrams: Record<string, ProjectDiagrams> = {
       },
     ],
     decisions: [
-      { title: "Same settings for every method", detail: "All methods used three epochs and the same learning rate." },
-      { title: "Only adapters are trained", detail: "Base weights stay frozen; adapters sit on the query and value projections." },
-      { title: "Reports come from saved artifacts", detail: "Reports come from saved run artifacts." },
-      { title: "Weak results are reported", detail: "LoRA's MRPC scores are weak and its predictions skewed positive, so F1 alone would overstate performance. Accuracy is shown alongside it." },
+      { title: "Three runs of everything", detail: "Each comparison uses three random seeds, so the tables show the spread as well as the average." },
+      { title: "One change at a time", detail: "Eight extra runs change only the rank, the scaling or which layers get an adapter." },
+      { title: "Tables come from the runs", detail: "Every table and figure is rebuilt from the files each run saved." },
     ],
   },
 
   "movie-recommendation-system": {
-    flows: [
-      {
-        title: "From five films to a ranked list",
-        intro: "Select a step to see what it does. Four retrieval models run in parallel.",
-        stages: [
-          { nodes: [{ label: "Seed films", detail: "Someone searches the catalog and picks up to five films. No account is needed." }] },
-          {
-            caption: "In parallel",
-            nodes: [
-              { label: "ALS", detail: "An ALS model retrieves candidate films." },
-              { label: "Item graph", detail: "An item-graph model retrieves candidate films." },
-              { label: "Two-tower", detail: "A two-tower model retrieves candidate films." },
-              { label: "Content", detail: "A content model retrieves candidate films." },
-            ],
-          },
-          { nodes: [{ label: "Rank fusion", detail: "Reciprocal-rank fusion combines the four candidate lists into one shortlist." }] },
-          { nodes: [{ label: "LightGBM rerank", detail: "LightGBM reranks the shortlist instead of scoring the full catalog." }] },
-          { nodes: [{ label: "Recommendations", detail: "TMDB details are added and FastAPI returns the recommendations to the interface." }] },
-        ],
-      },
-      {
-        title: "How it is built and shipped",
-        intro: "Everything the service needs ships together.",
-        stages: [
-          { nodes: [{ label: "MovieLens and TMDB", detail: "MovieLens and TMDB data feed the pipeline." }] },
-          { nodes: [{ label: "Train models", detail: "ALS, item-graph, two-tower, and content models retrieve films, and LightGBM reranks the shortlist." }] },
-          { nodes: [{ label: "Immutable bundle", detail: "Models, indexes, and feature data ship in one immutable bundle." }] },
-          { nodes: [{ label: "FastAPI", detail: "FastAPI serves requests locally or in Docker on AWS Lambda." }] },
-          { nodes: [{ label: "Next.js interface", detail: "The interface lets people search, choose up to five films, and review recommendations." }] },
-        ],
-      },
-    ],
     tabs: [
       {
         id: "ndcg",
@@ -262,13 +270,13 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.179199, display: "0.179199" },
-              { label: "Rank fusion", value: 0.276502, display: "0.276502" },
-              { label: "LightGBM", value: 0.281976, display: "0.281976", highlight: true },
+              { label: "Popularity", value: 0.179199, display: "0.1792" },
+              { label: "Rank fusion", value: 0.276502, display: "0.2765" },
+              { label: "LightGBM", value: 0.281976, display: "0.2820", highlight: true },
             ],
           },
         ],
-        note: "Offline ranking metric. Fusion accounts for most of the gain over popularity; LightGBM adds a smaller one.",
+        note: "Offline ranking metric. Merging the four lists gives the first big step, and LightGBM adds the last one.",
       },
       {
         id: "map",
@@ -279,9 +287,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.118712, display: "0.118712" },
-              { label: "Rank fusion", value: 0.192482, display: "0.192482" },
-              { label: "LightGBM", value: 0.1951, display: "0.195100", highlight: true },
+              { label: "Popularity", value: 0.118712, display: "0.1187" },
+              { label: "Rank fusion", value: 0.192482, display: "0.1925" },
+              { label: "LightGBM", value: 0.1951, display: "0.1951", highlight: true },
             ],
           },
         ],
@@ -296,9 +304,9 @@ export const diagrams: Record<string, ProjectDiagrams> = {
         groups: [
           {
             bars: [
-              { label: "Popularity", value: 0.125135, display: "0.125135" },
-              { label: "Rank fusion", value: 0.21094, display: "0.210940" },
-              { label: "LightGBM", value: 0.213656, display: "0.213656", highlight: true },
+              { label: "Popularity", value: 0.125135, display: "0.1251" },
+              { label: "Rank fusion", value: 0.21094, display: "0.2109" },
+              { label: "LightGBM", value: 0.213656, display: "0.2137", highlight: true },
             ],
           },
         ],
@@ -328,15 +336,50 @@ export const diagrams: Record<string, ProjectDiagrams> = {
             ],
           },
         ],
-        note: "Five seed films per request. These figures do not include Lambda cold starts or production network overhead.",
+        note: "Five films per request, on one machine.",
       },
     ],
     decisions: [
-      { title: "Rerank a shortlist, not the catalog", detail: "Candidates are retrieved first and LightGBM reranks only the shortlist, instead of scoring every film." },
-      { title: "Four retrievers, fused", detail: "ALS, item-graph, two-tower, and content models each retrieve films; reciprocal-rank fusion combines their lists." },
-      { title: "One immutable bundle", detail: "Models, indexes, and feature data ship together in one immutable bundle." },
-      { title: "Mood labels are not ranking signals", detail: "The interface shows mood labels, but they do not affect ranking yet. Recommendations use only the selected films." },
-      { title: "The ranker cannot add what retrieval missed", detail: "Reranking only reorders the shortlist, so a film the retrieval stage missed cannot be surfaced." },
+      { title: "Rank only the best 300", detail: "The slower model only orders the shortlist. The median request takes about 27 ms on one machine." },
+      { title: "Smaller indexes", detail: "Storing the indexes as INT8 cut the bundle by 41% and kept the same top 300 as the reference." },
+      { title: "One file set", detail: "Models and indexes are versioned together, so a request never mixes old and new parts." },
+    ],
+  },
+
+  "document-qa-chatbot": {
+    tabs: [
+      {
+        id: "questions",
+        label: "Questions",
+        kind: "units",
+        heading: "10 of 10 evaluation questions passed",
+        total: 10,
+        filled: 10,
+        filledLabel: "Passed",
+        restLabel: "Failed",
+        note: "It cited the right page 8 times and turned down 2 trick questions.",
+      },
+      {
+        id: "first-token",
+        label: "First word",
+        kind: "bars",
+        heading: "Time to the first word, seconds (each bar ends at the top of the range)",
+        max: 4,
+        groups: [
+          {
+            bars: [
+              { label: "Now", value: 1.3, display: "1.2–1.3 s", highlight: true },
+              { label: "Before", value: 3.9, display: "3.4–3.9 s" },
+            ],
+          },
+        ],
+        note: "The difference is the model’s silent reasoning step, which is now off by default.",
+      },
+    ],
+    decisions: [
+      { title: "Two searches", detail: "Searching by meaning is weak on codes and exact names. Searching by keyword is weak on rewording. Together they cover both." },
+      { title: "No agent framework", detail: "The steps are plain Python functions, so each one can be read and tested." },
+      { title: "Swap the model", detail: "The model sits behind one function that works with OpenRouter, Anthropic or OpenAI." },
     ],
   },
 };

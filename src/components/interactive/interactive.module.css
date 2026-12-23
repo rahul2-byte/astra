@@ -1,0 +1,43 @@
+/* Interactive layer: every effect is pointer-gated, fast, and static under reduced motion. */
+
+/* Previews. Final state is the default; animation classes are added by script only. */
+.grow {
+  transform-origin: left center;
+  animation: grow 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes grow {
+  from { transform: scaleX(0.02); }
+  to { transform: scaleX(1); }
+}
+
+/* Copy-link button on headings. */
+.copyLink {
+  align-self: center;
+  margin-left: 0.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-muted);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 140ms ease-out, color 140ms ease-out;
+}
+.copyLink:focus-visible,
+.copyLink[data-copied] { opacity: 1; outline-offset: 2px; }
+.copyLink[data-copied] { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  :is(h1, h2, h3):hover .copyLink { opacity: 1; }
+  .copyLink:hover { color: var(--accent-text); }
+}
+@media (hover: none) { .copyLink { opacity: 0.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .grow { animation: none; }
+  .copyLink { transition: none; }
+}

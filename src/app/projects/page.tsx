@@ -1,49 +1,24 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { siGithub } from "simple-icons";
+import { GameCard } from "@/components/projects/game-card";
+import cards from "@/components/projects/game-card.module.css";
+import styles from "@/components/case-study/case-study.module.css";
 import { projects } from "@/content/projects";
-import { ArrowUpRightIcon, BrandIcon } from "@/components/brand-icon";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
-  description: "Independent projects in financial research, model fine-tuning, and recommendations, with implementation details, available evaluation, and limitations.",
-};
+  description: "Six personal AI projects by Rahul Singh: market prediction, AI agent security, stock research, fine-tuning, film recommendations and document search. Each has a demo to try.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="shell projects-page">
-      <header className="page-intro">
-        <h1>Projects</h1>
-        <p>Projects in financial research, model fine-tuning, and recommendation systems. Each write-up covers the implementation, available evidence, and known limitations.</p>
+    <main id="main-content" className={styles.page}>
+      <header>
+        <h1 className={styles.indexTitle}>Personal projects</h1>
+        <p className={styles.indexSub}>Pick a card. Flip it for the short story, or open it to try the demo and see how it works.</p>
       </header>
-      <ol className="project-index" aria-label="All projects">
-        {projects.map((project) => (
-          <li key={project.slug}>
-            <div className="project-index-copy">
-              <p className="project-category">{project.category}</p>
-              <h2><Link href={`/projects/${project.slug}`}>{project.title}</Link></h2>
-              <p>{project.summary}</p>
-              <ul className="skill-list" aria-label={`${project.title} technologies`}>
-                {project.tools.slice(0, 5).map((tool) => <li key={tool}>{tool}</li>)}
-              </ul>
-            </div>
-            <div className="project-index-actions">
-              <Link className="project-link" href={`/projects/${project.slug}`} aria-label={`Read ${project.title} case study`}>
-                Read case study <ArrowUpRightIcon className="icon" />
-              </Link>
-              <a
-                className="project-link"
-                href={project.repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} repository on GitHub`}
-              >
-                <BrandIcon className="icon" icon={siGithub} />
-                GitHub
-              </a>
-            </div>
-          </li>
-        ))}
+      <ol className={`${cards.deck} ${styles.deck}`} aria-label="All projects">
+        {projects.map((project) => <GameCard key={project.slug} project={project} level={2} />)}
       </ol>
     </main>
   );

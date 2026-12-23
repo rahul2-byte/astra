@@ -40,3 +40,6 @@ Object.defineProperties(globalThis.HTMLElement.prototype, {
   offsetWidth: { get() { return parseFloat((this as HTMLElement).style.width) || 1; } },
 });
 (globalThis.SVGElement.prototype as unknown as { getBBox: () => DOMRect }).getBBox = () => ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
+
+// jsdom has no canvas; the hero backdrop skips drawing when there is no 2D context.
+globalThis.HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;

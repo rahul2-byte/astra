@@ -1,0 +1,254 @@
+/* Projects index + case-study pages, styled from the tokens in globals.css. */
+
+/* ---------- Projects index ---------- */
+
+.page {
+  padding: clamp(3rem, 8vw, 6rem) var(--edge) 6rem;
+}
+
+.indexTitle {
+  margin-top: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+
+.indexSub {
+  max-width: 36rem;
+  margin: 1.5rem 0 3rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.deck { margin-top: 0; }
+
+/* ---------- Reading progress, notes and tables ---------- */
+
+.progressTrack {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 2px;
+  background: var(--border);
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.note {
+  max-width: 45rem;
+  margin-top: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.tableRegion { overflow-x: auto; }
+@media (min-width: 1024px) { .tableRegion td:last-child { min-width: 8rem; white-space: normal; } }
+
+/* ---------- Evidence chart (project-chart) ---------- */
+
+.chart { margin-top: 1.5rem; }
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.tab {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--pixel-frame);
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.tab:hover { background: var(--surface-2); }
+
+.tabActive,
+.tabActive:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tabPanel {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface-2);
+  box-shadow: var(--pixel-sheet);
+}
+
+.chartHeading {
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-family: var(--font-pixel-stack);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.chartNote {
+  max-width: 60ch;
+  margin-top: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.bars { display: grid; gap: 1.25rem; }
+
+.barGroup { display: grid; gap: 0.5rem; }
+
+.barGroupLabel {
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) var(--value-w);
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.barLabel { color: var(--ink-muted); }
+
+.barTrack {
+  display: block;
+  height: 1.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--border);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--border-strong);
+  /* cut into blocks, like an energy bar */
+  mask: linear-gradient(to right, #000 9px, transparent 9px) 0 0 / 12px 100%;
+}
+
+.barFillAccent { background: var(--accent); }
+
+.barValue {
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.barValueAccent { color: var(--accent-text); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .barRow { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; }
+  .barTrack { grid-column: 1 / -1; grid-row: 2; }
+  .barLabel { grid-row: 1; grid-column: 1; }
+  .barValue { grid-row: 1; grid-column: 2; }
+  .tabPanel { padding: 1rem; }
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@media (max-width: 640px) {
+  .units { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+}
+
+.unit {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 0;
+  background: var(--border);
+}
+
+.unitOn { background: var(--accent); }
+
+.unitLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+
+.unitLegend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+.unitLegend .unit { width: 0.75rem; height: 0.75rem; }
+
+.segments { display: flex; gap: 4px; }
+
+.segment {
+  display: grid;
+  min-width: 3.5rem;
+  min-height: 4.5rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.125rem;
+  padding: 0.5rem 0.25rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.segment:hover { background: var(--border-strong); }
+
+.segment[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.segmentCount {
+  font-family: var(--font-pixel-stack);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.segmentLabel {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.segmentDetail {
+  max-width: 52ch;
+  margin-top: 1rem;
+  color: var(--muted-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) { .tab, .segment { transition: none; } }

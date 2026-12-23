@@ -1,126 +1,167 @@
-import Image from "next/image";
-import type { Project } from "@/content/projects";
-import { ArrowUpRightIcon } from "@/components/brand-icon";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { Button, Chip, DataTable, type DataTableCell } from "@/components/ui";
+import { CodeExcerpt, DetailTables, Receipt, Shots, SourceLink } from "@/components/case-study/deep-dive";
 import { EvidenceTableScroll } from "@/components/evidence-table-scroll";
+import { CountUp } from "@/components/interactive/count-up";
+import { Band } from "@/components/pixel/band";
+import { DraggableSticker } from "@/components/pixel/draggable-sticker";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { robot } from "@/components/pixel/sprites";
+import { demos } from "@/components/play";
 import { ProjectChart } from "@/components/project-chart";
-import { ProjectFlowchart } from "@/components/project-flowchart";
+import { Scene } from "@/components/projects/scene";
+import { QuestMap } from "@/components/quest-map";
+import { cardColor, stickerFor } from "@/content/art";
+import { caseStudies } from "@/content/case-studies";
 import { diagrams } from "@/content/diagrams";
+import type { Project } from "@/content/projects";
+import { showcase } from "@/content/showcase";
+import home from "@/components/home/home.module.css";
+import caseStudy from "@/components/case-study/case-study.module.css";
+import deep from "@/components/case-study/deep-dive.module.css";
+import styles from "@/components/case-study/project-page.module.css";
 
-export function ProjectCaseStudy({ project }: { project: Project }) {
-  const titleId = `${project.slug}-title`;
-  const workflowId = `${project.slug}-workflow-title`;
-  const evidenceId = `${project.slug}-evidence-title`;
-  const evidenceHintId = `${project.slug}-evidence-scroll-hint`;
-  const visuals = diagrams[project.slug];
+/** One project, told on the same torn sheets of paper as the home page. */
+export function ProjectCaseStudy({ project, nextProject }: { project: Project; nextProject: Project }) {
+  const { slug, title, evidence } = project;
+  const study = caseStudies[slug];
+  const { tabs, decisions } = diagrams[slug];
+  const { tagline, result } = showcase[slug];
+  const { Demo, title: demoTitle, note, source } = demos[slug];
+  const origin = { repository: project.repository, commit: study.commit };
+  const hintId = `${slug}-evidence-scroll-hint`;
+  // Tables of four or more columns scroll sideways on a phone; smaller ones wrap.
+  const wide = [evidence, ...study.tables].some((table) => (table?.headings.length ?? 0) > 3);
+  const evidenceRows: DataTableCell[][] | undefined = evidence?.rows.map((row) =>
+    row.map((cell, i) => (i === study.accentColumn ? { text: cell, accent: true } : cell)),
+  );
 
   return (
-    <article id={project.slug} className="project-page project-detail" aria-labelledby={titleId}>
-      <header className="project-heading">
-        <p className="project-category">{project.category}</p>
-        <h1 id={titleId}>{project.title}</h1>
-        <p className="project-deck">{project.summary}</p>
-        <div className="project-meta"><span>{project.role}</span><span>Independent project</span></div>
-        <ul className="tag-list project-tools" aria-label={`${project.title} tools`}>
-          {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
-        </ul>
-        <div className="project-actions">
-          <a className="text-link text-link-primary" href={project.repository} target="_blank" rel="noopener noreferrer">Source code <ArrowUpRightIcon className="icon" /></a>
-          {project.liveDemo ? <a className="text-link" href={project.liveDemo} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRightIcon className="icon" /></a> : null}
-          <a className="text-link" href={project.evidenceLink} target="_blank" rel="noopener noreferrer">{project.evidenceLabel} <ArrowUpRightIcon className="icon" /></a>
-        </div>
-      </header>
-
-      <CaseSection id={`${project.slug}-context`} title="Why I built it">
-        <p>{project.problem}</p>
-      </CaseSection>
-
-      <CaseSection id={`${project.slug}-build`} title="What I built">
-        {project.approach.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      </CaseSection>
-
-      {visuals ? (
-        <section className="case-content case-wide case-feature" aria-labelledby={`${project.slug}-flows-title`}>
-          <div className="case-copy">
-            <h3 id={`${project.slug}-flows-title`}>How it fits together</h3>
-            {visuals.flows.map((flow) => <ProjectFlowchart key={flow.title} flow={flow} />)}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="case-content" aria-labelledby={workflowId}>
-        <div className="case-copy">
-          <h3 id={workflowId}>How it works</h3>
-          <ol className="workflow-list">
-            {project.workflow.map((step) => <li key={step.title}><strong>{step.title}</strong><span>{step.detail}</span></li>)}
-          </ol>
-        </div>
-      </section>
-
-      {visuals ? (
-        <section className="case-content case-feature" aria-labelledby={`${project.slug}-decisions-title`}>
-          <div className="case-copy">
-            <h3 id={`${project.slug}-decisions-title`}>Design decisions</h3>
-            <ul className="decision-list">
-              {visuals.decisions.map(({ title, detail }) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
+    <article id={slug} aria-labelledby={`${slug}-title`} style={{ "--card": cardColor[slug] } as CSSProperties}>
+      <header className={styles.hero}>
+        <div className={styles.heroMain}>
+          <div className={styles.heroText}>
+            <h1 id={`${slug}-title`} className={styles.title} data-long={title.length > 18 || undefined}><span className={home.marker}>{title}</span></h1>
+            <p className={styles.tagline}>{tagline}</p>
+            <p className={styles.summary}>{project.summary}</p>
+            <div className={styles.actions}>
+              <Button href={`#${slug}-play`} variant="primary">Try it ↓</Button>
+              {project.repository ? <Button href={project.repository} external variant="secondary">View code ↗</Button> : null}
+              {project.liveDemo ? <Button href={project.liveDemo} external variant="secondary">Live demo ↗</Button> : null}
+              {project.showcaseLink ? <Button href={project.showcaseLink.href} external variant="secondary">{project.showcaseLink.label}</Button> : null}
+            </div>
+            <ul className={styles.tools} aria-label={`${title} tools`}>
+              {project.tools.map((tool) => <li key={tool}><Chip>{tool}</Chip></li>)}
             </ul>
           </div>
-        </section>
-      ) : null}
-
-      {visuals ? (
-        <section className="case-content case-wide case-feature" aria-labelledby={`${project.slug}-results-title`}>
-          <div className="case-copy">
-            <h3 id={`${project.slug}-results-title`}>Results at a glance</h3>
-            <ProjectChart title={`${project.title} results`} tabs={visuals.tabs} />
+          <div className={styles.poster} data-live>
+            <div className={styles.posterScreen}><Scene slug={slug} /></div>
+            <p className={styles.posterFoot}><span>No. {project.number}</span><span>{project.group}</span></p>
+            <DraggableSticker art={stickerFor[slug]} scale={6} className={styles.sticker} />
           </div>
-        </section>
-      ) : null}
+        </div>
+        <ul className={home.notes} aria-label={`${title} in numbers`}>
+          {study.stats.map(({ value, label }) => (
+            <li key={label} data-sheet>
+              <span className="tape" aria-hidden="true" />
+              <CountUp value={value} className={home.noteValue} />
+              <span className={home.noteLabel}>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </header>
 
-      {project.evidence ? (
-        <section className="case-content" aria-labelledby={evidenceId}>
-          <div className="case-copy">
-            <h3 id={evidenceId}>Evaluation and evidence</h3>
-            <p className="evidence-caption">{project.evidence.caption}</p>
-            {project.resultFigure ? (
-              <figure className="project-figure">
-                <Image
-                  src={project.resultFigure.src}
-                  alt={project.resultFigure.alt}
-                  width={project.resultFigure.width}
-                  height={project.resultFigure.height}
-                  sizes="(max-width: 48rem) calc(100vw - 4rem), 41rem"
-                />
-                <figcaption>{project.resultFigure.caption}</figcaption>
-              </figure>
-            ) : null}
-            <p id={evidenceHintId} className="table-hint">Scroll horizontally to see every column.</p>
-            <EvidenceTableScroll title={project.title} hintId={evidenceHintId}>
-              <table className="evidence-table">
-                <caption className="sr-only">{project.evidence.caption}</caption>
-                <thead><tr>{project.evidence.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-                <tbody>{project.evidence.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody>
-              </table>
-            </EvidenceTableScroll>
-            <p className="caveat">{project.evidence.note}</p>
+      <Band id={`${slug}-story`} index="01" title="The story" paper="white" seed={11}>
+        <div className={styles.comic}>
+          <section className={styles.panel} aria-labelledby={`${slug}-problem`}>
+            <PixelSprite art={robot("unsure")} scale={5} className={styles.panelArt} />
+            <h3 id={`${slug}-problem`} className={styles.panelTitle}>The problem</h3>
+            <p>{project.problem}</p>
+            {study.background.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <section className={styles.panel} aria-labelledby={`${slug}-built`}>
+            <PixelSprite art={robot("idle")} scale={5} className={styles.panelArt} />
+            <h3 id={`${slug}-built`} className={styles.panelTitle}>What I built</h3>
+            {project.approach.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <section className={`${styles.panel} ${styles.ending}`} aria-labelledby={`${slug}-result`}>
+            <PixelSprite art={robot("happy")} scale={5} className={styles.panelArt} />
+            <h3 id={`${slug}-result`} className={styles.panelTitle}>The result</h3>
+            <p>{result}</p>
+          </section>
+        </div>
+        {study.shots.length ? <Shots shots={study.shots} origin={origin} /> : null}
+      </Band>
+
+      <Band id={`${slug}-play`} index="02" title="Try it" paper="green" seed={31} tornBottom>
+        <div className={styles.play}>
+          <div className={styles.playText}>
+            <h3 className={styles.playTitle}>{demoTitle}</h3>
+            <p>{note}</p>
+            <SourceLink source={source} origin={origin} />
           </div>
-        </section>
-      ) : (
-        <CaseSection id={`${project.slug}-evidence`} title="What the repo shows">
-          <p>There is no published evaluation of financial-answer accuracy or investment performance. The repository shows how the workflow works, not whether its conclusions are right.</p>
-        </CaseSection>
-      )}
+          <Demo />
+        </div>
+      </Band>
 
-      <CaseSection id={`${project.slug}-scope`} title="Limits">
-        <p>{project.limitation}</p>
-      </CaseSection>
+      <Band id={`${slug}-map`} index="03" title="How it works" paper="pad">
+        <QuestMap
+          label={`How ${title} works, step by step`}
+          stops={study.steps.map((step) => ({ title: step.title, icon: step.icon, text: step.text, source: <SourceLink source={step.source} origin={origin} /> }))}
+        />
+        <h3 className={styles.subhead}>Choices I made</h3>
+        <ul className={styles.choices}>
+          {decisions.map((decision) => (
+            <li key={decision.title}>
+              <h4>{decision.title}</h4>
+              <p>{decision.detail}</p>
+            </li>
+          ))}
+        </ul>
+        {study.excerpt ? <div className={`sheet ${styles.code}`}><span className={`tape ${styles.tape}`} aria-hidden="true" /><CodeExcerpt excerpt={study.excerpt} origin={origin} /></div> : null}
+      </Band>
+
+      <Band id={`${slug}-results`} index="04" title="Results" paper="white" seed={47}>
+        <ProjectChart title={`${title} results`} tabs={tabs} />
+        {evidence && evidenceRows ? (
+          <>
+            {wide ? <p id={hintId} className="table-hint">Scroll the wide tables sideways to see every column.</p> : null}
+            <div className={styles.table}>
+              <EvidenceTableScroll title={title} hintId={wide ? hintId : undefined} bare>
+                <DataTable columns={evidence.headings} rows={evidenceRows} caption={evidence.caption} />
+              </EvidenceTableScroll>
+            </div>
+            <p className={caseStudy.note}>{evidence.note}</p>
+          </>
+        ) : null}
+        <div className={styles.tables}><DetailTables tables={study.tables} origin={origin} /></div>
+      </Band>
+
+      <Band id={`${slug}-receipts`} index="05" title="Receipts" paper="last" seed={63}>
+        <div className={styles.last}>
+          <p className={deep.receiptIntro}>
+            {project.repository
+              ? "The main figures on this page, the words in the repository behind them, and the file to check."
+              : "The main figures on this page, with the words and the file in the project behind them. The repository is private for now."}
+          </p>
+          <Receipt study={study} origin={origin} title={title} />
+          <NextProjectLink project={nextProject} />
+        </div>
+      </Band>
     </article>
   );
 }
 
-function CaseSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function NextProjectLink({ project }: { project: Project }) {
   return (
-    <section className="case-content" aria-labelledby={`${id}-title`}>
-      <div className="case-copy"><h3 id={`${id}-title`}>{title}</h3>{children}</div>
-    </section>
+    <Link href={`/projects/${project.slug}`} className={styles.next} style={{ "--card": cardColor[project.slug] } as CSSProperties} aria-label={`Next project: ${project.title}`} data-card>
+      <span className={styles.nextScreen}><Scene slug={project.slug} /></span>
+      <span className={styles.nextText}>
+        <span>Next project</span>
+        <strong>{project.title}{"\u00a0"}<span aria-hidden="true">→</span></strong>
+        <span>{showcase[project.slug].tagline}</span>
+      </span>
+    </Link>
   );
 }

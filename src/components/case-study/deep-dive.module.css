@@ -1,0 +1,96 @@
+/* The long half of a case study: code, pictures, tables and the receipt. */
+
+.source {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.25rem;
+  color: var(--accent-text);
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) and (pointer: fine) { .source:hover { text-decoration-color: currentColor; } }
+
+.blockTitle { font-family: var(--font-pixel-stack); font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem); font-weight: 400; line-height: 1.05; color: var(--ink); text-wrap: balance; }
+
+.file { color: var(--ink-muted); font-family: var(--font-mono-stack); font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.receipt .file, .receiptTotal span { color: var(--receipt-ink); }
+
+/* Code and terminal output */
+.code {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  --cue: var(--term);
+  background-color: var(--term);
+  box-shadow: var(--pixel-frame);
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 4;
+}
+.code:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+
+.excerpt { display: grid; gap: 1.125rem; margin: 2.75rem 0 0; }
+.excerpt figcaption { display: grid; gap: 0.375rem; max-width: 44rem; }
+.excerpt strong { font-family: var(--font-pixel-stack); font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem); font-weight: 400; line-height: 1.05; color: var(--ink); }
+.excerpt figcaption span { font-size: 1rem; line-height: 1.6; color: var(--muted-2); }
+.excerpt .source { justify-self: start; }
+
+/* Pictures of it working */
+.shots { display: grid; gap: 3rem clamp(1.75rem, 4vw, 3rem); margin-top: clamp(3.5rem, 6vw, 4.5rem); }
+@media (min-width: 768px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide { grid-column: 1 / -1; } }
+.shots li { min-width: 0; }
+.shots figure { margin: 0; }
+.shots figcaption { max-width: 44rem; margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
+.shotTitle { margin-bottom: 0.75rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+/* A print, taped to the page. */
+.photo { position: relative; display: block; padding: 0.625rem 0.625rem 1rem; background: #fff; box-shadow: 0 0 0 1px #93a896, 6px 8px 0 0 var(--shade); }
+.photo :global(.tape) { top: -0.75rem; left: calc(50% - 2.25rem); }
+.shots li:not(.wide):nth-child(odd) .photo { rotate: -0.6deg; }
+.shots li:not(.wide):nth-child(even) .photo { rotate: 0.6deg; }
+.zoom { display: block; cursor: zoom-in; }
+.image { display: block; width: 100%; height: auto; }
+
+/* Extra tables */
+.detail { margin-top: 2.75rem; }
+.detail > .blockTitle { margin-bottom: 1rem; }
+.detail td:first-child { white-space: normal; }
+@media (min-width: 641px) { .detail td:first-child { min-width: 13rem; } }
+.tableNote { max-width: 45rem; margin-top: 0.875rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-2); }
+
+/* The receipt: a strip of till paper with a zigzag end, above the commands. */
+.receiptIntro { max-width: 44rem; color: var(--ink-muted); line-height: 1.6; }
+.receiptShadow { max-width: 58rem; margin-top: 1.75rem; filter: drop-shadow(5px 7px 0 var(--shade)); }
+.receipt {
+  --tooth: 8px;
+  padding: 1.75rem clamp(1.125rem, 3vw, 1.75rem) calc(1.5rem + var(--tooth));
+  background: var(--receipt);
+  color: var(--receipt-ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
+.receipt a { color: var(--receipt-link); text-decoration-color: currentColor; }
+.receiptHead { padding-bottom: 1rem; border-bottom: 2px dashed var(--receipt-rule); font-family: var(--font-pixel-stack); font-size: 1.75rem; line-height: 1; text-align: center; }
+.receipt li { display: grid; gap: 0.25rem; padding-block: 0.875rem; border-bottom: 1px dashed var(--receipt-rule); }
+@media (min-width: 900px) {
+  .receipt li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0.125rem 1.5rem; }
+  .receipt li strong { grid-row: span 2; }
+}
+.receipt li strong { font-size: 0.875rem; font-weight: 700; }
+.receipt q { overflow-wrap: anywhere; }
+.receipt .source { justify-self: start; }
+.receiptTotal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding-top: 1rem; font-weight: 700; }
+.receiptTotal a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+@media (forced-colors: active) { .receipt { border: 1px solid CanvasText; } }

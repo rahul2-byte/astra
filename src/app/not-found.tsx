@@ -1,15 +1,19 @@
-import { ArrowUpRightIcon } from "@/components/brand-icon";
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Button } from "@/components/ui";
+import { PixelSprite } from "@/components/pixel/pixel-sprite";
+import { robot } from "@/components/pixel/sprites";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="shell not-found">
-      <p className="not-found-label">404 | Page not found</p>
+    <main id="main-content" className="not-found">
+      <PixelSprite art={robot("unsure")} scale={8} sticker />
       <h1>This page isn’t here.</h1>
-      <p>That link may be old. Return home or browse the projects.</p>
-      <div className="not-found-actions">
-        <Link className="resume-link" href="/">Return home</Link>
-        <Link className="text-link" href="/projects">Browse projects <ArrowUpRightIcon className="icon" /></Link>
+      <p>404. That link may be old. Return home or browse the projects.</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        <Button href="/" variant="primary">Return home</Button>
+        <Button href="/projects" variant="secondary">Browse projects</Button>
       </div>
     </main>
   );

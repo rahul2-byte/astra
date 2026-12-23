@@ -1,0 +1,119 @@
+/* ---------- Printer and green-bar paper ---------- */
+.printout { --hole: 2.5rem; position: relative; }
+@media (max-width: 639px) { .printout { --hole: 1.25rem; } }
+@media (max-width: 479px) { .printout { --hole: 1rem; } }
+
+.printer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  margin-inline: calc(var(--hole) * -0.4);
+  padding: 0 1.25rem 0.625rem;
+  background: linear-gradient(#0b1510, #0b1510) 50% 100% / calc(100% - 1.5rem) 10px no-repeat, #c3d0c6;
+  box-shadow: 0 -2px 0 0 #12211a, 0 2px 0 0 #12211a, -2px 0 0 0 #12211a, 2px 0 0 0 #12211a, 6px 8px 0 0 var(--shade);
+}
+.vents { width: 6rem; height: 1rem; background: repeating-linear-gradient(to right, #12211a 0 4px, transparent 4px 10px); }
+.lights { display: flex; gap: 0.5rem; }
+.lights i { width: 10px; height: 10px; background: #ff8a3c; box-shadow: 0 0 0 2px #12211a; }
+.lights i:first-child { background: #00ef65; animation: blink 900ms steps(2, jump-none) 3; }
+@keyframes blink { from { background: #0a7a3c; } }
+
+/* Clips the paper at the slot while it feeds, and draws the torn edge and shadow around it. */
+.feed { padding-bottom: 1rem; clip-path: inset(0 -1rem -1rem -1rem); filter: drop-shadow(0 2px 0 var(--line)) drop-shadow(5px 7px 0 var(--shade)); }
+.form {
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 3rem) calc(var(--hole) + clamp(0.875rem, 3vw, 2.5rem)) clamp(2.5rem, 5vw, 3.5rem);
+  background:
+    linear-gradient(var(--border-strong), var(--border-strong)) var(--hole) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) calc(100% - var(--hole)) 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--surface) 0 3rem, var(--bar-tint) 3rem 6rem);
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--line), inset -2px 0 0 var(--line);
+  /* The end is torn off in pixel steps. */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 94% calc(100% - 6px), 94% 100%, 86% 100%, 86% calc(100% - 12px), 79% calc(100% - 12px), 79% calc(100% - 6px), 68% calc(100% - 6px), 68% 100%, 61% 100%, 61% calc(100% - 6px), 52% calc(100% - 6px), 52% calc(100% - 12px), 43% calc(100% - 12px), 43% calc(100% - 6px), 35% calc(100% - 6px), 35% 100%, 24% 100%, 24% calc(100% - 12px), 15% calc(100% - 12px), 15% calc(100% - 6px), 7% calc(100% - 6px), 7% 100%, 0 100%);
+}
+/* Sprocket holes, both sides */
+.form::before, .form::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 10px;
+  background: repeating-linear-gradient(to bottom, transparent 0 10px, var(--border-strong) 10px 20px, transparent 20px 32px);
+}
+.form::before { left: calc(var(--hole) / 2 - 5px); }
+.form::after { right: calc(var(--hole) / 2 - 5px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .form { animation: feed 900ms steps(18, end); }
+  @keyframes feed { from { transform: translateY(-14rem); } }
+}
+
+/* ---------- The resume itself ---------- */
+.document { font-size: 1rem; line-height: 1.6; }
+.document strong { font-weight: 600; color: var(--ink); }
+.document a { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 0.2em; }
+@media (hover: hover) and (pointer: fine) { .document a:hover { color: var(--accent-text); text-decoration-color: currentColor; } }
+
+.headName { font-family: var(--font-pixel-stack); font-size: clamp(3rem, 2rem + 4vw, 5rem); line-height: 0.85; }
+.headTitle { margin-top: 0.75rem; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); font-weight: 600; }
+.contact { display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; margin-top: 0.75rem; font-family: var(--font-mono-stack); font-size: 0.875rem; color: var(--muted-2); }
+.contact a { overflow-wrap: anywhere; }
+@media (pointer: coarse) { .contact a, .entryLinks a { display: inline-flex; align-items: center; } }
+
+.document section { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.document h2 { margin-bottom: 0.875rem; padding-bottom: 0.5rem; border-bottom: 2px dashed var(--border-strong); font-family: var(--font-pixel-stack); font-size: 2rem; font-weight: 400; line-height: 1; color: var(--accent-text); }
+.summary { max-width: 46rem; font-size: 1.125rem; line-height: 1.6; color: var(--muted-2); text-wrap: pretty; }
+
+.skills { display: grid; gap: 0.625rem; }
+.skills dt { font-weight: 600; color: var(--ink); }
+.skills dd { color: var(--muted-2); }
+@media (min-width: 768px) { .skills > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; } }
+
+.job { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; color: var(--muted-2); }
+.jobTitle { font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+
+.entry { margin-top: 1.75rem; }
+.entry h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.note { display: block; font-size: 1rem; font-weight: 400; color: var(--muted-2); }
+.entry ul { display: grid; gap: 0.5rem; max-width: 50rem; margin-top: 0.625rem; }
+.entry li { position: relative; padding-left: 1.25rem; color: var(--muted-2); text-wrap: pretty; }
+.entry li::before { content: ""; position: absolute; top: 0.6em; left: 0; width: 6px; height: 6px; background: var(--accent-text); }
+.entryLinks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.75rem; padding-left: 1.25rem; font-family: var(--font-mono-stack); font-size: 0.875rem; }
+.entryLinks a { overflow-wrap: anywhere; }
+
+/* ---------- Page ---------- */
+.page { width: min(62rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4rem) clamp(6rem, 10vw, 8rem); }
+.pageTop { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.pageTitle { font-family: var(--font-pixel-stack); font-size: clamp(3.5rem, 9vw, 6.5rem); font-weight: 400; line-height: 0.85; text-transform: lowercase; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* ---------- Home section ---------- */
+.section { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+@media (min-width: 960px) { .section { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.short { max-width: 40rem; }
+.shortName { font-family: var(--font-pixel-stack); font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); line-height: 0.9; }
+.shortTitle { margin-top: 0.375rem; font-weight: 600; line-height: 1.4; }
+.facts { margin-top: 1.25rem; border-top: 2px dashed var(--border-strong); }
+.facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.625rem; border-bottom: 1px solid var(--border-strong); }
+.facts dt { font-family: var(--font-pixel-stack); font-size: 1.25rem; line-height: 1.2; color: var(--accent-text); }
+.facts dd { font-size: 1rem; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+
+.pdf { position: relative; display: block; width: min(100%, 19rem); rotate: 2deg; transition: rotate 200ms var(--ease-out), translate 200ms var(--ease-out); }
+.pdfTape { top: -0.75rem; left: calc(50% - 2.25rem); }
+.pdfCrop { display: block; aspect-ratio: 1 / 1.1; overflow: hidden; background: #fff; }
+.pdfCrop img { display: block; width: 100%; height: auto; }
+@media (hover: hover) and (pointer: fine) { .pdf:hover { rotate: 0deg; translate: 0 -4px; } }
+.lead { max-width: 26rem; margin-top: 2rem; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; text-wrap: pretty; }
+.section .actions { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) { .lights i:first-child { animation: none; } .pdf { transition: none; } .pdf:hover { translate: none; } }
+@media print {
+  .printer, .pageTop, .form::before, .form::after { display: none; }
+  .form { padding: 0; background: none; box-shadow: none; clip-path: none; animation: none; }
+  .page { width: 100%; padding: 0; }
+  .feed { clip-path: none; filter: none; }
+  .entry li, .job { break-inside: avoid; }
+}

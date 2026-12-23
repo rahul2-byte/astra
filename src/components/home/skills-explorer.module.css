@@ -1,0 +1,72 @@
+.explorer { display: grid; gap: 2rem 1.75rem; }
+@media (min-width: 960px) { .explorer { grid-template-columns: minmax(0, 1fr) 18.5rem; } }
+
+/* The album */
+.album { display: grid; align-content: space-evenly; gap: 1.75rem; padding: 2rem clamp(1rem, 2.2vw, 2rem) 1.25rem; }
+.albumTape { top: -0.75rem; left: 2rem; }
+.groupTitle { margin-bottom: 0.75rem; font-family: var(--font-pixel-stack); font-size: 1.625rem; font-weight: 400; line-height: 1; color: var(--ink); }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+/* Two groups side by side once there is room for eight icons across. */
+@media (min-width: 1200px) { .album { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; padding-bottom: 2rem; } }
+.slots li { display: grid; grid-template-columns: minmax(0, 1fr); }
+.slot {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: 7rem;
+  min-width: 0;
+  padding: 0.75rem 0 0.625rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+.icon { transition: transform 160ms steps(3, end), opacity 160ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .slot:not([aria-pressed="true"]):hover { background: var(--surface-2); }
+  .slot:hover .icon { transform: translateY(-4px) rotate(-4deg); }
+}
+.slot[aria-pressed="true"] { background: var(--accent); box-shadow: var(--pixel-frame); color: var(--accent-ink); }
+
+/* The card for whatever is picked */
+.card { padding: 1.5rem; }
+.cardTape { top: -0.75rem; left: calc(50% - 2.25rem); }
+.cardArt { display: grid; place-items: center; min-height: 11rem; margin: -0.25rem -0.25rem 1.25rem; background: linear-gradient(to right, var(--grid-strong) 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px) 0 0 / 12px 12px, var(--bg); box-shadow: var(--pixel-frame); }
+.pop { animation: pop 260ms steps(4, end); }
+@keyframes pop { from { transform: translateY(12px) scale(0.7); } }
+.cardName { font-family: var(--font-pixel-stack); font-size: 1.875rem; line-height: 0.95; color: var(--ink); text-wrap: balance; }
+.cardHow { margin-top: 0.625rem; font-size: 1rem; line-height: 1.5; color: var(--muted-2); text-wrap: pretty; }
+.used { margin-top: 1.25rem; border-top: 2px dashed var(--border-strong); }
+.used a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; min-height: 3.25rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; line-height: 1.25; color: var(--ink); }
+.used li:last-child a { border-bottom: 0; }
+.rest { padding-top: 0.625rem; font-size: 0.875rem; color: var(--ink-muted); }
+.used svg { justify-self: center; }
+@media (hover: hover) and (pointer: fine) { .used a:hover { color: var(--accent-text); } }
+
+/* Stacked: a short card stays under the header while you tap through the album. */
+@media (max-width: 959px) {
+  /* Flex, not grid: a sticky grid item cannot leave its own row. */
+  .explorer { display: flex; flex-direction: column; align-items: stretch; }
+  /* Two classes, so it wins over the plain .sheet, which is position: relative. */
+  .explorer .card { order: 1; position: sticky; z-index: 5; top: calc(var(--header-h) + 0.5rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; padding: 0.875rem; }
+  .album { order: 2; }
+  .cardTape { display: none; }
+  .cardArt { min-height: 0; width: 4.5rem; height: 4.5rem; margin: 0; }
+  .cardArt svg { width: 3.5rem; height: 3.5rem; }
+  .cardName { font-size: 1.5rem; }
+  .cardHow { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.4; }
+  .used { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; padding-top: 0.75rem; }
+  .used a { display: flex; min-height: 2.75rem; gap: 0.375rem; padding: 0 0.625rem; border: 1px solid var(--border-strong); white-space: nowrap; font-size: 0.875rem; }
+  .used li:last-child a { border-bottom: 1px solid var(--border-strong); }
+  .used svg { display: none; }
+}
+/* Four across even on a phone, so the whole collection fits on one screen. */
+@media (max-width: 479px) { .album { gap: 1.25rem; padding-inline: 0.625rem; } .slots { gap: 0.25rem; } .slot { min-height: 5.5rem; padding-block: 0.5rem; font-size: 0.75rem; } .icon { width: 2.75rem; height: 2.75rem; } }
+
+@media (prefers-reduced-motion: reduce) { .icon { transition: none; } .pop { animation: none; } .slot:hover .icon { transform: none; } }
+@media (forced-colors: active) { .slot[aria-pressed="true"] { outline: 2px solid Highlight; } }
