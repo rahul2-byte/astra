@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "@/app/page";
 import { metadata } from "@/app/page";
-import { education, site } from "@/content/site";
+import { contactLinks, education, site } from "@/content/site";
 import { technologyGroups, workAreas } from "@/content/technologies";
 import { skillIcons } from "@/components/pixel/skill-icons";
 import { stickerFor } from "@/content/art";
@@ -20,6 +20,7 @@ describe("home page content", () => {
     expect(within(hero).getByText(site.intro)).toBeInTheDocument();
     expect(within(hero).getByRole("link", { name: /see projects/i })).toHaveAttribute("href", "#projects");
     expect(within(hero).getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/resume");
+    for (const { label, href } of contactLinks) expect(within(hero).getByRole("link", { name: label })).toHaveAttribute("href", href);
     expect(site.intro).toContain("Intangles in Pune, India");
     for (const stat of ["4+", "150,000", "97%", "< 1 s"]) {
       expect(within(hero).getByText(stat)).toBeInTheDocument();
@@ -144,7 +145,7 @@ describe("home page content", () => {
     expect(resume.getByRole("img", { name: /page 1 of rahul singh's resume/i })).toBeInTheDocument();
   });
 
-  it("contact section has the mailto link, copy button, socials and phone", () => {
+  it("contact section has the mailto link, copy button, GitHub and LinkedIn, and no phone number", () => {
     render(<Home />);
     const contact = screen.getByRole("region", { name: /contact/i });
 
@@ -152,7 +153,7 @@ describe("home page content", () => {
     expect(within(contact).getByRole("button", { name: /copy email/i })).toBeInTheDocument();
     expect(within(contact).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", site.linkedin);
     expect(within(contact).getByRole("link", { name: /github/i })).toHaveAttribute("href", site.github);
-    expect(within(contact).getByRole("link", { name: site.phone })).toHaveAttribute("href", site.phoneHref);
+    expect(document.querySelector("a[href^='tel:']")).toBeNull();
     expect(within(contact).getByText(/write to me/i)).toBeInTheDocument();
   });
 

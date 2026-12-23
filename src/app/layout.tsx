@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -15,7 +14,12 @@ import "./globals.css";
 // Orion session recording: the inline stub queues identify()/stop() calls until the loader arrives.
 const orionStub = `!function(w){var h=w.__orion=w.__orion||{},o=w.orion=w.orion||{};h.q=h.q||[];['identify','stop'].forEach(function(m){var f=function(){h.q.push([m,[].slice.call(arguments)])};f.q=1;if(!o[m])o[m]=f;if(!h[m])h[m]=f})}(window)`;
 
-const sansFont = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+// Every font is cut down to the characters the site uses (README, "Fonts"), to keep slow connections quick.
+const sansFont = localFont({
+  src: [{ path: "./fonts/Inter-400-600.woff2", weight: "400 600", style: "normal" }],
+  variable: "--font-sans",
+  display: "swap",
+});
 // Self-hosted: next/font/google's JetBrains Mono URLs break the Turbopack dev server.
 const monoFont = localFont({
   src: [

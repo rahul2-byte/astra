@@ -7,13 +7,20 @@ export const site = {
   github: "https://github.com/rahul2-byte",
   linkedin: "https://www.linkedin.com/in/-rahul-singh22/",
   email: "rahulchand4299@gmail.com",
-  phone: "+91 9027537314",
-  phoneHref: "tel:+919027537314",
   resume: "/Rahul_Singh_Applied_AI_ML_Engineer_Resume.pdf",
   role: "Applied AI / Machine Learning Engineer at Intangles",
   intro:
     "I’m a machine learning engineer at Intangles in Pune, India. I build models that work on data from 150,000 vehicles, and an LLM tool that suggests vehicle tags to our team. In my own time I build AI agents and test how far they can be trusted.",
 };
+
+/** A profile address the way people write it. */
+export const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, "");
+
+export const contactLinks = [
+  { id: "email", label: "Email", href: `mailto:${site.email}`, text: site.email },
+  { id: "github", label: "GitHub", href: site.github, text: displayUrl(site.github) },
+  { id: "linkedin", label: "LinkedIn", href: site.linkedin, text: displayUrl(site.linkedin) },
+] as const;
 
 export const education = {
   school: "Government Polytechnic Kashipur",

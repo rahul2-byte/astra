@@ -49,11 +49,14 @@ export function WorkSection() {
             </div>
             <div className={styles.workBody}>
               <h3 id={`${workstream.id}-title`} className={styles.workTitle}>{workstream.title}</h3>
-              <div className={styles.workPoints}>
-                {workstream.points.map((point) => (
-                  <p key={point}>{point}</p>
+              <dl className={styles.workPoints}>
+                {workstream.points.map(({ label, text }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{text}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
               <div className={styles.chipRow} role="group" aria-label={`${workstream.title} stack`}>
                 {workstream.tags.map((tag) => (
                   <Chip key={tag}>{tag}</Chip>

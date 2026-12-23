@@ -5,6 +5,7 @@ import { ProjectsSection } from "@/components/home/projects-section";
 import { SkillsSection } from "@/components/home/skills-section";
 import { ResumeSection } from "@/components/resume/resume-section";
 import { ContactSection } from "@/components/home/contact-section";
+import { ContactLinks } from "@/components/home/contact-links";
 import { CountUp } from "@/components/interactive/count-up";
 import { DraggableSticker } from "@/components/pixel/draggable-sticker";
 import { experience } from "@/content/experience";
@@ -31,13 +32,8 @@ export function HomePage() {
               <Button href="/resume" variant="secondary">
                 Resume
               </Button>
-              {/* Phones already have Email in the fixed bottom bar. */}
-              <span className={styles.wideOnly}>
-                <Button href="#contact" variant="secondary">
-                  Contact
-                </Button>
-              </span>
             </div>
+            <ContactLinks />
             <DraggableSticker art="popcorn" scale={5} className={styles.stickerA} />
             <DraggableSticker art="pump" scale={5} className={styles.stickerB} />
           </div>

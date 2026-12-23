@@ -89,7 +89,7 @@ export function resumeText() {
     [note ? `${title} | ${note}` : title, ...(repository ? [repository] : []), ...bullets.map((b) => `- ${plain(b)}`)].join("\n");
   const { job } = resume;
   return [
-    [site.name, site.title, `${site.location} | ${site.phone} | ${site.email}`, site.linkedin, site.github].join("\n"),
+    [site.name, site.title, `${site.location} | ${site.email}`, site.linkedin, site.github].join("\n"),
     `PROFESSIONAL SUMMARY\n${plain(resume.summary)}`,
     `TECHNICAL SKILLS\n${resume.skills.map(({ title, items }) => `${title}: ${items}`).join("\n")}`,
     `PROFESSIONAL EXPERIENCE\n${job.company} | ${job.title} | ${job.dates}\n${job.place}\n\n${resume.work.map(entry).join("\n\n")}`,

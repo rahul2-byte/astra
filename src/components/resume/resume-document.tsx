@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { resume, type ResumeEntry } from "@/content/resume";
-import { education, site } from "@/content/site";
+import { displayUrl, education, site } from "@/content/site";
 import styles from "./resume.module.css";
 
 /** Turns **key facts** into bold text. */
@@ -28,8 +28,6 @@ function Entry({ entry }: { entry: ResumeEntry }) {
   );
 }
 
-const link = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, "");
-
 /** The whole resume as a web page. Same words as the PDF. */
 export function ResumeDocument() {
   const { job } = resume;
@@ -40,10 +38,9 @@ export function ResumeDocument() {
         <p className={styles.headTitle}>{site.title}</p>
         <ul className={styles.contact} aria-label="Contact details">
           <li>{site.location}</li>
-          <li><a href={site.phoneHref}>{site.phone}</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">{link(site.linkedin)}</a></li>
-          <li><a href={site.github} target="_blank" rel="noopener noreferrer">{link(site.github)}</a></li>
+          <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">{displayUrl(site.linkedin)}</a></li>
+          <li><a href={site.github} target="_blank" rel="noopener noreferrer">{displayUrl(site.github)}</a></li>
         </ul>
       </header>
 

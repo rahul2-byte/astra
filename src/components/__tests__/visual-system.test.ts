@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
@@ -31,6 +31,16 @@ describe("pixel art on paper", () => {
         ["paper-green-ink", "paper-green"], ["paper-last-ink", "paper-last"], ["paper-last-muted", "paper-last"], ["paper-last-accent", "paper-last"],
         ["ink", "note-1"], ["ink", "note-2"], ["ink", "note-3"], ["ink", "note-4"],
       ]) expect(contrast(t[ink], t[paper]), `${ink} on ${paper}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("uses only characters the cut-down font files hold", () => {
+    // Punctuation in the files, then arrows and marks left to the visitor's own fonts. See "Fonts" in the README.
+    const known = new Set("\u00a0¢©±·×é–—‘’“”…↑↓−" + "←→↗↻✓✕");
+    const files = readdirSync(join(process.cwd(), "src"), { recursive: true, encoding: "utf8" });
+    for (const file of files.filter((name) => /\.(tsx?|css|json)$/.test(name) && !name.includes("__tests__"))) {
+      const unknown = [...read(join("src", file))].filter((char) => char > "~" && !known.has(char));
+      expect(unknown, file).toEqual([]);
     }
   });
 

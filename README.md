@@ -37,9 +37,19 @@ node scripts/check-site-routes.mjs http://localhost:3000
 
 Next.js App Router, React, TypeScript, semantic HTML, and global CSS. Tests use Vitest, Testing Library, and jsdom. No component library or animation dependency is used, and every font is served from the site itself.
 
+### Fonts
+
+The files in `src/app/fonts` hold only ASCII and the punctuation the site uses, which cuts them from about 110 KB to 65 KB. A test fails if the site starts using a character they lack. To add one, download the full font and cut it again:
+
+```sh
+uvx --from "fonttools[woff]" pyftsubset full.woff2 --flavor=woff2 --layout-features+=tnum,pnum \
+  --unicodes="U+20-7E,U+A0,U+A2,U+A9,U+B1,U+B7,U+D7,U+E9,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+2191,U+2193,U+2212"
+```
+
+Arrows and check marks come from the visitor's own fonts.
+
 ## Contact
 
 - GitHub: <https://github.com/rahul2-byte>
 - LinkedIn: <https://www.linkedin.com/in/-rahul-singh22/>
 - Email: <rahulchand4299@gmail.com>
-- Phone: +91 9027537314
